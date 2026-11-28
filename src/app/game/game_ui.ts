@@ -68,18 +68,20 @@ export function syncGameModeUi(dom: AppDom, state: AppState): void {
   dom.gamePanel.dataset.judgeMode = state.practiceJudgeMode;
   dom.gameStatus.textContent = statusText;
   dom.gameStatus.title = statusText;
-  dom.gameAccuracy.textContent = formatAccuracyPercent(summary.accuracyPercent);
-  dom.gameTimingAccuracy.textContent = formatAccuracyPercent(summary.timingAccuracyPercent);
-  dom.gamePerfectCount.textContent = String(summary.perfectCount);
-  dom.gameOkCount.textContent = String(summary.okCount);
-  dom.gameBadCount.textContent = String(summary.badCount);
-  dom.gameMissCount.textContent = String(summary.missCount);
-  dom.gameGlissBonusCount.textContent = String(summary.glissBonusCount);
-  dom.gameVibBonusCount.textContent = String(summary.vibBonusCount);
-  dom.gameTremBonusCount.textContent = String(summary.tremBonusCount);
-  dom.gameCombo.textContent = String(summary.bestCombo);
-  dom.gameScore.textContent = String(Math.round(summary.score));
-  dom.gameSyncValue.textContent = formatGameSyncOffsetMs(state.gameSyncOffsetMs);
+  // 숫자 영역을 예약하고 긴 값만 축소하여 점수 갱신이 캡슐의 줄 수를 바꾸지 않게 한다.
+  setGamePanelValue(dom.gameAccuracy, formatAccuracyPercent(summary.accuracyPercent));
+  setGamePanelValue(dom.gameTimingAccuracy, formatAccuracyPercent(summary.timingAccuracyPercent));
+  setGamePanelValue(dom.gamePerfectCount, String(summary.perfectCount), 4);
+  setGamePanelValue(dom.gameOkCount, String(summary.okCount), 4);
+  setGamePanelValue(dom.gameBadCount, String(summary.badCount), 4);
+  setGamePanelValue(dom.gameMissCount, String(summary.missCount), 4);
+  setGamePanelValue(dom.gameGlissBonusCount, String(summary.glissBonusCount), 4);
+  setGamePanelValue(dom.gameVibBonusCount, String(summary.vibBonusCount), 4);
+  setGamePanelValue(dom.gameTremBonusCount, String(summary.tremBonusCount), 4);
+  setGamePanelValue(dom.gameCombo, String(summary.bestCombo));
+  setGamePanelValue(dom.gameScore, String(Math.round(summary.score)), 10);
+  dom.gameHitEffectModeInput.value = String(["off", "simple", "glow"].indexOf(state.gameHitEffectMode));
+  dom.gameHitEffectModeInput.setAttribute("aria-valuetext", state.gameHitEffectMode);
   dom.practiceSyncValue.textContent = formatGameSyncOffsetMs(state.gameSyncOffsetMs);
   dom.practiceDisplayValue.textContent = `${state.gameDisplayOffsetMs >= 0 ? "+" : ""}${state.gameDisplayOffsetMs} ms`;
   for (const button of modeButtons) {
@@ -97,6 +99,21 @@ export function syncGameModeUi(dom: AppDom, state: AppState): void {
   dom.practiceModeButton.setAttribute("aria-pressed", String(isOpen));
   dom.practiceModeButton.classList.toggle("on", isOpen);
   dom.practiceModeButton.classList.toggle("off", !isOpen);
+}
+
+/**
+ * 패널의 전체 숫자를 예약 폭 안에 표시하고 긴 값만 글자 크기를 줄인다.
+ * - 인수 : element : 값을 표시할 strong 요소
+ * - 인수 : text : 축약하지 않은 표시 문자열
+ * - 인수 : reservedDigits : playback.css와 공유할 기본 표시 문자 수
+ * - 반환값 : 없음
+ */
+function setGamePanelValue(element: HTMLElement, text: string, reservedDigits = 6): void {
+  element.textContent = text;
+  element.title = text;
+  element.style.setProperty("--game-value-digits", String(reservedDigits));
+  // 고정 폭·줄 높이는 유지하고 글자만 축소한다. 작은 값으로 돌아오면 원래 크기를 복구한다.
+  element.style.setProperty("--game-value-scale", String(Math.min(1, reservedDigits / Math.max(1, text.length))));
 }
 
 /**

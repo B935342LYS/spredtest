@@ -113,6 +113,7 @@
   pointer-events: none;
 }
 
+.game-hit-overlay,
 .game-pitch-overlay,
 .game-judge-overlay,
 .selection-overlay,
@@ -126,6 +127,39 @@
 
 .game-pitch-overlay {
   z-index: 9;
+}
+
+.game-hit-overlay {
+  z-index: 8;
+  overflow: clip;
+}
+
+/* 21px 띠의 양끝과 위아래 가장자리를 부드럽게 감쇠한다. */
+.game-hit-beam {
+  position: absolute;
+  box-sizing: border-box;
+  background: linear-gradient(to right, transparent, currentColor 12%, currentColor 24%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
+  transform: translateY(-50%);
+}
+
+/* glow의 명중 원점은 작고 밝게 유지한다. 확산하는 원형 파동은 사용하지 않는다. */
+.game-hit-beam[data-mode="glow"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translateY(-50%);
+  background: radial-gradient(ellipse at 15% 50%, #fff 0%, currentColor 30%, transparent 72%);
+}
+
+.game-hit-spark {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 4px currentColor;
 }
 
 .game-judge-overlay {

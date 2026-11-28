@@ -18,7 +18,7 @@ import type {
 import type { DefaultNoteEditInput } from "./edit/edit_default";
 import type { ScoreEditSelection } from "../core/score/score_text_edit";
 import type { TupletEditDraft } from "./edit/edit_tuplet";
-import type { GameModeState, PracticeJudgeMode } from "./game/game_types";
+import type { GameModeState, PracticeJudgeMode, GameHitEffectMode } from "./game/game_types";
 import type { LayoutDraftBundle } from "./layout/layout_types";
 
 /** 사용자가 볼 수 있는 짧은 상태 메시지의 중요도. */
@@ -157,6 +157,7 @@ export type AppState = {
   gameSyncOffsetMs: number;
   /** 브라우저 사용자 환경값으로 저장하는 Practice 화면 보정. 입력 판정과 독립적이다. */
   gameDisplayOffsetMs: number;
+  gameHitEffectMode: GameHitEffectMode;
   /** ブ라우저에 저장하는 YouTube 환경 보정값. ScoreFile에 포함하지 않는다. */
   youtubeLocalOffsetMs: number;
   practiceJudgeMode: PracticeJudgeMode;
@@ -181,6 +182,8 @@ export type AppDom = {
   scoreStage: HTMLElement;
   gamePitchOverlay: HTMLElement;
   gameJudgeOverlay: HTMLElement;
+  gameHitOverlay: HTMLElement;
+  gameHitEffectModeInput: HTMLInputElement;
   selectionOverlay: HTMLElement;
   pastePreviewOverlay: HTMLElement;
   layoutStage: HTMLElement;
@@ -249,7 +252,6 @@ export type AppDom = {
   detailsButton: HTMLButtonElement;
   practiceModeButton: HTMLButtonElement;
   gameSyncButton: HTMLButtonElement;
-  gameSyncValue: HTMLElement;
   gameEasyButton: HTMLButtonElement;
   gameStandardButton: HTMLButtonElement;
   gameProButton: HTMLButtonElement;
@@ -262,7 +264,6 @@ export type AppDom = {
   practiceSyncFineMinusButton: HTMLButtonElement;
   practiceSyncFinePlusButton: HTMLButtonElement;
   practiceSyncResetButton: HTMLButtonElement;
-  practiceSyncApplyButton: HTMLButtonElement;
   practiceSyncValue: HTMLElement;
   practiceDisplayMinusButton: HTMLButtonElement;
   practiceDisplayPlusButton: HTMLButtonElement;

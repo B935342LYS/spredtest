@@ -306,6 +306,10 @@
   font-size: 10px;
 }
 
+.game-diagnostic-line[hidden] {
+  display: none;
+}
+
 .game-diagnostic-line span {
   display: inline-flex;
   justify-content: space-between;
@@ -320,14 +324,14 @@
 
 .game-diagnostic-line strong {
   display: inline-block;
-  min-width: 34px;
+  width: 56px;
+  flex: 0 0 56px;
   color: var(--text);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
 .game-diagnostic-line .game-mic-state {
-  min-width: 42px;
   text-align: left;
 }
 
@@ -339,12 +343,14 @@
 }
 
 .game-score-grid span {
+  flex: 0 0 auto;
   min-width: 64px;
   padding: 2px 6px;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: #ffffff;
   text-align: center;
+  white-space: nowrap;
 }
 
 .game-total-grid {
@@ -371,7 +377,47 @@
 }
 
 .game-score-grid strong {
+  /* 숫자 대신 예약한 폭으로 줄바꿈을 결정하여 재생 중 메뉴 높이를 유지한다. */
+  display: inline-block;
+  width: calc(var(--game-value-digits, 6) * 8px);
+  font-family: ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: calc(12px * var(--game-value-scale, 1));
+  line-height: 16px;
+  vertical-align: middle;
+  text-align: right;
   color: var(--text);
+}
+
+.game-score {
+  --game-value-digits: 10;
+}
+
+/* 상세 판정은 진단 표시와 같은 작은 글자와 고정 크기 캡슐로 모은다. */
+.game-detail-grid {
+  gap: 4px;
+  font-size: 10px;
+}
+
+.game-detail-grid > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  flex: 0 0 78px;
+  width: 78px;
+  min-width: 0;
+  height: 20px;
+  padding: 2px 5px;
+  border-radius: 999px;
+}
+
+.game-detail-grid strong {
+  --game-value-digits: 4;
+  flex: 0 0 28px;
+  width: 28px;
+  font-size: calc(10px * var(--game-value-scale, 1));
+  line-height: 14px;
 }
 
 .player-group:has(.game-panel[data-state="preparing"]) .seek-field,

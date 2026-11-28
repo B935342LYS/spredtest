@@ -146,7 +146,7 @@
                 <div class="game-panel" data-state="off" aria-live="polite">
                     <div class="game-panel-head">
                         <button type="button" class="game-rules-button">Rules</button>
-                        <button type="button" class="game-sync-button">Sync <strong class="game-sync-value">+90 ms</strong></button>
+                        <button type="button" class="game-sync-button">Settings</button>
                         <div class="game-mode-control" aria-label="Practice judge mode">
                             <button type="button" class="game-mode-button" data-judge-mode="easy" aria-pressed="false">Easy</button>
                             <button type="button" class="game-mode-button" data-judge-mode="standard" aria-pressed="true">Std</button>
@@ -155,26 +155,28 @@
                         <span class="status-pill game-status">off</span>
                     </div>
                     <p class="game-notice">Pitch judging is a practice aid and may not be exact. Use a microphone in a quiet place.</p>
-                    <div class="game-diagnostic-line" aria-label="Microphone input diagnostics">
+                    <div class="game-diagnostic-line" aria-label="Microphone input diagnostics" hidden>
                         <span>Mic <strong class="game-mic-state">--</strong></span>
                         <span>Hz <strong class="game-raw-frequency">--</strong></span>
                         <span>Clarity <strong class="game-clarity">--</strong></span>
                         <span>RMS <strong class="game-rms">--</strong></span>
                     </div>
-                    <div class="game-score-grid game-count-grid" aria-label="Practice mode judge counts">
+                    <div class="game-score-grid game-count-grid game-detail-grid" aria-label="Practice mode judge counts">
                         <span>Perfect <strong class="game-perfect-count">0</strong></span>
                         <span>Ok <strong class="game-ok-count">0</strong></span>
                         <span>Bad <strong class="game-bad-count">0</strong></span>
                         <span>Miss <strong class="game-miss-count">0</strong></span>
-                        <span>Combo <strong class="game-combo">0</strong></span>
-                        <span>Score <strong class="game-score">0</strong></span>
+                    </div>
+                    <div class="game-score-grid game-detail-grid game-bonus-grid" aria-label="Practice mode effect bonus counts">
+                        <span class="game-effect-gliss">Gliss! <strong class="game-gliss-bonus-count">0</strong></span>
+                        <span class="game-effect-vib">Vib! <strong class="game-vib-bonus-count">0</strong></span>
+                        <span class="game-effect-trem">Trem! <strong class="game-trem-bonus-count">0</strong></span>
                     </div>
                     <div class="game-score-grid game-total-grid" aria-label="Practice mode totals">
                         <span>Accuracy <strong class="game-accuracy">0%</strong></span>
                         <span>Timing <strong class="game-timing-accuracy">0%</strong></span>
-                        <span class="game-effect-gliss">Gliss! <strong class="game-gliss-bonus-count">0</strong></span>
-                        <span class="game-effect-vib">Vib! <strong class="game-vib-bonus-count">0</strong></span>
-                        <span class="game-effect-trem">Trem! <strong class="game-trem-bonus-count">0</strong></span>
+                        <span>Combo <strong class="game-combo">0</strong></span>
+                        <span>Score <strong class="game-score">0</strong></span>
                     </div>
                 </div>
             </section>
@@ -395,6 +397,7 @@
                     <canvas class="score-layer note-marker-layer" width="2400" height="1400"></canvas>
                     <canvas class="score-layer note-layer" width="2400" height="1400"></canvas>
                     <div class="game-pitch-overlay" aria-hidden="true"></div>
+                    <div class="game-hit-overlay" aria-hidden="true"></div>
                     <div class="game-judge-overlay" aria-hidden="true"></div>
                     <div class="selection-overlay" aria-hidden="true"></div>
                     <div class="paste-preview-overlay" aria-hidden="true"></div>
@@ -587,17 +590,26 @@
         </form>
     </dialog>
 
-    <!-- Practice Sync Dialog -->
-    <dialog id="practice-sync" class="practice-sync-dialog">
+    <!-- Practice Settings Dialog -->
+    <dialog id="practice-sync" class="practice-sync-dialog" aria-labelledby="practice-settings-title">
         <form method="dialog" class="practice-sync-form">
             <div class="dialog-title-row">
-                <h2>Sync</h2>
+                <h2 id="practice-settings-title">Settings</h2>
                 <div class="practice-sync-header-controls">
                     <button type="button" class="practice-sync-start-button">Start</button>
-                    <button type="button" class="practice-sync-apply-button">Apply</button>
                     <button type="button" class="practice-sync-close-button" aria-label="Close">Close</button>
                 </div>
             </div>
+            <p class="practice-sync-help">Changes apply immediately and are saved in this browser.</p>
+            <h3>Effects</h3>
+            <div class="practice-effect-setting">
+                <label for="practice-hit-effect">Effect Setting</label>
+                <div class="practice-effect-slider">
+                    <input id="practice-hit-effect" class="game-hit-effect-mode" type="range" min="0" max="2" step="1" value="2" aria-valuetext="glow" aria-describedby="practice-effects-help">
+                    <div class="practice-effect-labels" aria-hidden="true"><span>off</span><span>simple</span><span>glow</span></div>
+                </div>
+            </div>
+            <p id="practice-effects-help" class="practice-sync-help">Glow: rightward light with a bright impact point and lingering sparks. Simple: fading gradient only. Off: no hit effects.</p>
             <h3>Display offset</h3>
             <p class="practice-sync-help">Match notes at the red line to the beep you hear. Positive values make notes arrive later.</p>
             <div class="practice-display-preview practice-sync-meter" aria-label="Test notes approaching the red line">

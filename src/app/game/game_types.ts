@@ -113,6 +113,9 @@ export type GameTimingJudgeResult =
   | { kind: "bad"; direction: "early" | "late"; offsetMs: number }
   | { kind: "miss"; offsetMs: number };
 
+/** 사용자가 선택하는 Practice 명중 파동 표시 방식. */
+export type GameHitEffectMode = "glow" | "simple" | "off";
+
 /** practice mode의 판정 엄격도. */
 export type PracticeJudgeMode = "easy" | "standard" | "pro";
 

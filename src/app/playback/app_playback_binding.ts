@@ -2,6 +2,7 @@
  * playback 버튼, seek input, audio option event를 app playback runtime에 연결한다.
  */
 
+import type { GameHitEffectController } from "../game/game_hit_effect";
 import { createGameInputHistory } from "../game/game_input_history";
 import type {
   AppDom,
@@ -65,6 +66,7 @@ import {
 
 /** playback binding이 app 상태와 runtime을 조회하기 위한 session 입력. */
 export type PlaybackBindingSession = {
+  gameHitEffect: GameHitEffectController;
   getState(): AppState;
   setState(nextState: AppState): void;
   getPlaybackRuntime(): AppPlaybackRuntime;
@@ -113,6 +115,7 @@ export function bindPlaybackControls(
    * - 반환값 : 없음
    */
   const resetPracticeTimingState = (): void => {
+    session.gameHitEffect.clear();
     inputHistory.reset();
     consumedTimingOnsetIds = new Set<number>();
     judgedTimingEventIds = new Set<string>();
@@ -442,6 +445,7 @@ export function bindPlaybackControls(
       session.setState(nextState);
       syncGameModeUi(dom, nextState);
       showGameJudgeOverlay(dom, nextState, sample, nextSummary.currentCombo);
+      session.gameHitEffect.handleSample(sample);
 
       if (effectBonus !== null) {
         showGameEffectBonusOverlay(dom, nextState, effectBonus);
@@ -462,6 +466,7 @@ export function bindPlaybackControls(
     }
 
     clearGameJudgeOverlay(dom);
+    session.gameHitEffect.clear(true);
 
     const nextState = {
       ...state,
@@ -533,6 +538,7 @@ export function bindPlaybackControls(
       resetPracticeTimingState();
     }
     clearGameJudgeOverlay(dom);
+    session.gameHitEffect.clear(true);
   };
 
   const scrollScoreAreaToSeconds = (
@@ -750,6 +756,7 @@ export function bindPlaybackControls(
       createTickTimeMapper(currentState.analysis.timingTimeline),
     );
     clearGameJudgeOverlay(dom);
+    session.gameHitEffect.clear(true);
     session.setState({
       ...currentState,
       gameMode: {

@@ -3,6 +3,7 @@
  */
 
 import {
+  type GameHitEffectMode,
   DEFAULT_GAME_SYNC_OFFSET_MS,
   normalizeGameSyncOffsetMs,
   normalizeGameDisplayOffsetMs,
@@ -10,6 +11,35 @@ import {
 
 const GAME_SYNC_OFFSET_STORAGE_KEY = "regression-code:game-sync-offset-ms";
 const GAME_DISPLAY_OFFSET_STORAGE_KEY = "regression-code:game-display-offset-ms";
+const GAME_HIT_EFFECT_STORAGE_KEY = "regression-code:game-hit-effect-mode";
+
+/**
+ * 사용자 파동 선택을 읽는다. 잘못된 값이나 저장소 실패는 기본 활성 glow로 처리한다.
+ * - 인수 : 없음
+ * - 반환값 : glow/simple/off
+ */
+export function loadGameHitEffectModeFromLocalStorage(): GameHitEffectMode {
+  try {
+    const value = localStorage.getItem(GAME_HIT_EFFECT_STORAGE_KEY);
+    return value === "simple" || value === "off" ? value : "glow";
+  } catch {
+    return "glow";
+  }
+}
+
+/**
+ * 파동 선택을 악보와 독립된 브라우저 환경값으로 저장한다.
+ * - 인수 : mode : 선택한 효과 모드
+ * - 반환값 : 저장 실패 시에도 현재 페이지에서 유지할 선택
+ */
+export function saveGameHitEffectModeToLocalStorage(mode: GameHitEffectMode): GameHitEffectMode {
+  try {
+    localStorage.setItem(GAME_HIT_EFFECT_STORAGE_KEY, mode);
+  } catch {
+    // 저장소 접근 실패가 현재 페이지의 선택 적용을 막지 않게 한다.
+  }
+  return mode;
+}
 
 /**
  * 저장된 화면 보정값을 읽고 범위와 단위를 정규화한다.

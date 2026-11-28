@@ -59,6 +59,7 @@ import {
   bindYoutubeControls,
   type YoutubePlaybackControl,
 } from "./youtube/youtube_binding";
+import { createGameHitEffectController } from "./game/game_hit_effect";
 import { bindGameModeControls } from "./game/game_binding";
 import { isGameModeLocked } from "./game/game_types";
 import {
@@ -104,6 +105,11 @@ async function boot(): Promise<void> {
   }
 
   let state = templateLoadResult.state;
+  const gameHitEffect = createGameHitEffectController(dom, () => state);
+  window.addEventListener("pagehide", (event) => {
+    if (event.persisted) gameHitEffect.clear(true);
+    else gameHitEffect.dispose();
+  });
   let playbackRuntime: AppPlaybackRuntime;
   let notePreviewRuntime: AppNotePreviewRuntime;
   let youtubeControl: YoutubePlaybackControl;
@@ -118,6 +124,7 @@ async function boot(): Promise<void> {
 
     try {
       state = measurePerf("app.render.renderApp", () => renderApp(dom, state));
+      gameHitEffect.updateLayout();
       measurePerf("app.render.syncMusicMetadata", () => syncMusicMetadata(dom, state));
       measurePerf("app.render.syncLeftStatus", () => syncLeftStatus(dom, state));
       measurePerf("app.render.syncUiControls", () => syncUiControls(dom, state));
@@ -615,6 +622,9 @@ async function boot(): Promise<void> {
       menuTheme: state.menuTheme,
       // 악보를 교체해도 저장소 접근 실패 시의 페이지 내 환경 보정을 보존한다.
       youtubeLocalOffsetMs: state.youtubeLocalOffsetMs,
+      gameHitEffectMode: state.gameHitEffectMode,
+      gameSyncOffsetMs: state.gameSyncOffsetMs,
+      gameDisplayOffsetMs: state.gameDisplayOffsetMs,
       practiceJudgeMode: previousPracticeJudgeMode,
       busy: { kind: "idle" },
     };
@@ -627,6 +637,7 @@ async function boot(): Promise<void> {
   };
 
   const appSession = {
+    gameHitEffect,
     getState: () => state,
     setState: (nextState: typeof state): void => {
       if (nextState.document !== state.document) {
@@ -639,7 +650,10 @@ async function boot(): Promise<void> {
         }
         documentGeneration += 1;
       }
+      if (nextState.document !== state.document || nextState.gameMode.kind === "off") gameHitEffect.clear();
+      else if (nextState.gameMode.kind !== "playing") gameHitEffect.clear(true);
       state = nextState;
+      gameHitEffect.updateLayout();
     },
     render,
     loadScoreJsonText,

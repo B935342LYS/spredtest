@@ -8,8 +8,9 @@ import type {
 } from "../app_types";
 import { syncLeftStatus, syncUiControls } from "../app_ui_sync";
 import { fitScoreHeight } from "../app_view_binding";
-import { saveGameSyncOffsetMsToLocalStorage } from "../../infra/game_preferences";
+import { saveGameHitEffectModeToLocalStorage, saveGameSyncOffsetMsToLocalStorage } from "../../infra/game_preferences";
 import { createGameSyncPreview, type GameSyncPreview } from "./game_sync_preview";
+import type { GameHitEffectController } from "./game_hit_effect";
 import { syncGameModeUi } from "./game_ui";
 import { syncGamePitchOverlay } from "./game_pitch_overlay";
 import { createGamePitchInputRuntime, type GamePitchInputRuntime } from "./game_pitch_input";
@@ -26,6 +27,7 @@ export type GameBindingSession = {
   getState(): AppState;
   setState(nextState: AppState): void;
   render(): void;
+  gameHitEffect: GameHitEffectController;
 };
 
 /**
@@ -316,9 +318,11 @@ export function bindGameModeControls(
     dom.practiceSyncMarker.classList.remove("visible");
   });
 
-  dom.practiceSyncApplyButton.addEventListener("click", () => {
-    stopSyncBeepLoop();
-    dom.practiceSyncDialog.close();
+  dom.gameHitEffectModeInput.addEventListener("input", () => {
+    const mode = (["off", "simple", "glow"] as const)[Number(dom.gameHitEffectModeInput.value)] ?? "glow";
+    session.setState({ ...session.getState(), gameHitEffectMode: saveGameHitEffectModeToLocalStorage(mode) });
+    session.gameHitEffect.setMode(mode);
+    syncGameModeUi(dom, session.getState());
   });
 
   dom.practiceModeButton.addEventListener("click", () => {
