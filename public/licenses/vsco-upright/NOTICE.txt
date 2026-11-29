@@ -1,0 +1,19 @@
+VSCO 2 Community Edition — Upright Piano
+
+Sampled by Simon Dalzell / Ivy Audio, Winter 2015–16.
+Provided by Versilian Studios. License: CC0-1.0 (see vsco-LICENSE.txt).
+
+Upstream: https://github.com/sgossner/VSCO-2-CE
+Pinned commit: 440300901dfe9275fd84e0b7763af1f8443ae62e
+Source: Keys/Upright Piano/Player_dyn2_rr1_000.wav through _044.wav,
+even suffixes only (23 samples), using the upstream MappingChart.
+
+SPRED distribution: MP3 192 kbps CBR, 44100 Hz stereo, encoded with FFmpeg
+and libmp3lame. No trimming, EQ, or gain processing of the encoded files.
+The manifest records the encoder version/options, source Git blob hashes,
+MP3 SHA-256 hashes, and fixed gain coefficients for later playback.
+Uncompressed WAV originals remain in the development archive, outside the
+static deployment. Original notices and mapping are included alongside this file.
+
+These are actual redistributed audio assets. No upstream sampler engine code
+was copied. FFmpeg is a development conversion tool, not a browser dependency.

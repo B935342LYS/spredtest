@@ -1,0 +1,3 @@
+*.mp3 binary
+# Preserve upstream notice hashes across checkout platforms.
+public/licenses/vsco-upright/vsco-*.txt -text

@@ -9,6 +9,15 @@ import type {
   TimeFraction,
 } from "../core/analyze/types";
 import type { TrackId } from "../core/score/types";
+import type { PianoSample, SampleLease } from "./sample_bank";
+
+/** 사용자 선택과 선호 저장에서 공유하는 음색 식별자. */
+export type PlaybackTimbreId = "sine" | "square" | "triangle" | "sawtooth" | "piano-vsco";
+
+/** 공통 출력 앞에 연결할 발음 source. sample lease는 호출자가 runtime 수명 동안 보호한다. */
+export type AudioSourceConfig =
+  | { kind: "oscillator"; waveType: OscillatorType }
+  | { kind: "sample"; samples: readonly PianoSample[]; lease: SampleLease };
 
 /** audio schedule 생성에 필요한 analyzer 결과와 track 선택 정보. */
 export type AudioBuildInput = {
@@ -191,7 +200,7 @@ export type AudioSchedulerOptions = {
 /** 실제 음원 구현체가 따라야 할 최소 backend 계약. */
 export type AudioBackend = {
   ensureStarted(): Promise<void>;
-  scheduleEvent(event: AudioScheduleEvent, offsetSeconds: number): void;
+  scheduleEvent(event: AudioScheduleEvent, offsetSeconds: number, sourceContext?: AudioScheduleEvent): void;
   getCurrentTime(): number;
   setMasterVolume(volume: number): void;
   stopAll(): void;

@@ -276,6 +276,7 @@ export function syncPastePreviewOverlay(dom: AppDom, state: AppState): void {
  */
 export function syncUiControls(dom: AppDom, state: AppState): void {
   const isBusy = state.busy.kind !== "idle";
+  if (isBusy || isGameModeLocked(state.gameMode)) dom.waveSelect.disabled = true;
   const isGameLocked = isGameModeLocked(state.gameMode);
   const isEditMode = state.mode.kind === "edit";
   dom.scoreStage.classList.toggle("touch-edit-enabled", isEditMode);

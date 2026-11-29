@@ -1,6 +1,6 @@
 /**
  * src/audio/oscillator_backend.ts
- * AudioScheduleEvent를 Web Audio API의 OscillatorNode와 GainNode로 재생하는 기본 backend이다.
+ * oscillator/sample source를 공통 출력·주법·voice 수명으로 재생한다.
  */
 
 import type {
@@ -11,7 +11,9 @@ import type {
   AudioNoteScheduleEvent,
   AudioScheduleEffect,
   AudioScheduleEvent,
+  AudioSourceConfig,
 } from "./audio_types";
+import { createSamplePlaybackPath, createSamplePlaybackPlan, type SamplePlaybackPath } from "./sample_playback_path";
 
 /** oscillator backend 생성 옵션. */
 export type OscillatorBackendOptions = {
@@ -21,8 +23,11 @@ export type OscillatorBackendOptions = {
   releaseSeconds?: number;
 };
 
-type ActiveOscillatorNode = {
-  oscillator: OscillatorNode;
+/** 공통 backend 옵션. 기존 oscillator 전용 진입점도 이 구현을 사용한다. */
+export type WebAudioBackendOptions = Omit<OscillatorBackendOptions, "waveType"> & { source: AudioSourceConfig };
+
+type ActiveVoice = {
+  source: OscillatorNode | AudioBufferSourceNode;
   gain: GainNode;
   tremoloGain: GainNode | null;
   dynamicsGain: GainNode;
@@ -82,11 +87,22 @@ export function midiToFrequency(midi: number, centOffset = 0): number {
 export function createOscillatorBackend(
   options: OscillatorBackendOptions = {},
 ): AudioBackend {
+  return createWebAudioBackend({ ...options, source: { kind: "oscillator", waveType: options.waveType ?? DEFAULT_WAVE_TYPE } });
+}
+
+/** 준비된 source 설정으로 Web Audio backend를 만든다.
+ * - 인수 : options : source와 공통 출력 설정. sample lease는 dispose 이후 호출자가 해제한다.
+ * - 반환값 : 다운로드 없이 준비된 버퍼만 예약하는 backend
+ */
+export function createWebAudioBackend(options: WebAudioBackendOptions): AudioBackend {
   let context: AudioContext | null = null;
   let masterGain: GainNode | null = null;
   let masterLimiter: DynamicsCompressorNode | null = null;
-  const activeNodes = new Set<ActiveOscillatorNode>();
-  const waveType = options.waveType ?? DEFAULT_WAVE_TYPE;
+  const activeNodes = new Set<ActiveVoice>();
+  const sourceConfig = options.source.kind === "sample"
+    ? { ...options.source, samples: [...options.source.samples] } : { ...options.source };
+  const paths = new WeakMap<AudioScheduleEvent, SamplePlaybackPath | null>();
+  let disposed = false;
   let masterVolume = clamp01(options.masterVolume ?? DEFAULT_MASTER_VOLUME);
   const attackSeconds = normalizePositiveSeconds(
     options.attackSeconds ?? DEFAULT_ATTACK_SECONDS,
@@ -99,13 +115,19 @@ export function createOscillatorBackend(
 
   return {
     async ensureStarted(): Promise<void> {
+      ensureSamplesReady();
       const audioContext = getOrCreateAudioContext();
 
       if (audioContext.state === "suspended") {
         await audioContext.resume();
       }
     },
-    scheduleEvent(event: AudioScheduleEvent, offsetSeconds: number): void {
+    scheduleEvent(event: AudioScheduleEvent, offsetSeconds: number, sourceContext?: AudioScheduleEvent): void {
+      if (disposed) return;
+      if (sourceConfig.kind === "sample") {
+        scheduleSampleEvent(event, offsetSeconds, sourceContext ?? event);
+        return;
+      }
       if (event.sourceEventKind === "glissChain") {
         scheduleGlissChainEvent(event, offsetSeconds);
         return;
@@ -139,7 +161,7 @@ export function createOscillatorBackend(
           activeNode.dynamicsGain.gain.cancelScheduledValues(0);
           activeNode.scaleGain.gain.cancelScheduledValues(0);
           activeNode.gain.gain.setValueAtTime(SILENT_GAIN, audioContext?.currentTime ?? 0);
-          activeNode.oscillator.stop();
+          activeNode.source.stop();
           for (const oscillator of activeNode.auxiliaryOscillators) {
             oscillator.stop();
           }
@@ -153,6 +175,8 @@ export function createOscillatorBackend(
       activeNodes.clear();
     },
     dispose(): void {
+      if (disposed) return;
+      disposed = true;
       this.stopAll();
 
       if (context !== null) {
@@ -165,237 +189,139 @@ export function createOscillatorBackend(
     },
   };
 
-  /**
-   * note schedule event를 oscillator와 envelope로 예약한다.
-   * - 인수 : event : 예약할 note event
-   * - 인수 : offsetSeconds : 현재 audio clock 기준 예약 offset
+  /** 준비 집합의 일부만 발음하지 않도록 확인한다. 인수 없음. 반환값 없음. */
+  function ensureSamplesReady(): void {
+    if (disposed) throw new Error("Audio backend disposed.");
+    if (sourceConfig.kind === "sample" && !sourceConfig.samples.every(sample => sourceConfig.lease.getBuffer(sample))) {
+      throw new Error("Instrument samples are not ready.");
+    }
+  }
+
+  /** source와 공통 gain/주법 노드를 연결하고 voice 수명을 등록한다.
+   * - 인수 : source : oscillator 또는 buffer source
+   * - 인수 : event : 실제 출력 구간의 이벤트
+   * - 인수 : startTime : audio clock 시작
+   * - 인수 : endTime : audio clock 종료
+   * - 인수 : attack : edge attack 초
+   * - 인수 : release : edge release 초
+   * - 인수 : sampleGain : 원음 고정 보정 계수
    * - 반환값 : 없음
    */
-  function scheduleNoteEvent(
-    event: AudioNoteScheduleEvent,
-    offsetSeconds: number,
-  ): void {
-    if (activeNodes.size >= MAX_ACTIVE_VOICES) {
-      return;
-    }
-
+  function connectVoice(source: OscillatorNode | AudioBufferSourceNode, event: AudioScheduleEvent,
+    startTime: number, endTime: number, attack: number, release: number, sampleGain = 1): void {
     const audioContext = getOrCreateAudioContext();
-    const startTime = audioContext.currentTime + Math.max(0, offsetSeconds);
-    const durationSeconds = Math.max(
-      MIN_NOTE_SECONDS,
-      event.endSeconds - event.startSeconds,
-    );
-    const endTime = startTime + durationSeconds;
-    const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
     const dynamicsGain = audioContext.createGain();
     const scaleGain = audioContext.createGain();
-    const hasTremolo = event.effects.some((effect) => effect.kind === "tremolo");
-    const tremoloGain = hasTremolo ? audioContext.createGain() : null;
-    const activeNode: ActiveOscillatorNode = {
-      oscillator,
-      gain,
-      tremoloGain,
-      dynamicsGain,
-      scaleGain,
-      auxiliaryNodes: [],
-      auxiliaryOscillators: [],
+    const tremoloGain = event.effects.some(effect => effect.kind === "tremolo") ? audioContext.createGain() : null;
+    const activeNode: ActiveVoice = {
+      source, gain, dynamicsGain, scaleGain, tremoloGain, auxiliaryNodes: [], auxiliaryOscillators: [],
     };
-
-    oscillator.type = waveType;
-    oscillator.frequency.setValueAtTime(
-      midiToFrequency(event.midi, event.centOffset),
-      startTime,
-    );
-
-    applyVibratoEffects(audioContext, event, oscillator, startTime, endTime, activeNode);
+    applyVibratoEffects(audioContext, event, source, startTime, endTime, activeNode);
     applyTremoloEffects(event, tremoloGain, startTime, endTime);
     applyDynamicsAutomation(event, dynamicsGain, startTime, endTime);
     applyGainScaleAutomation(event, scaleGain, startTime, endTime);
-
-    // 기본 note envelope는 tremolo gate와 분리해 note 전체 attack/release만 담당한다.
-    scheduleEdgeGainEnvelope(
-      gain.gain,
-      startTime,
-      endTime,
-      event.velocity,
-      attackSeconds,
-      releaseSeconds,
-    );
-
-    if (tremoloGain !== null) {
-      oscillator.connect(tremoloGain);
-      tremoloGain.connect(dynamicsGain);
-    } else {
-      oscillator.connect(dynamicsGain);
-    }
-
+    scheduleEdgeGainEnvelope(gain.gain, startTime, endTime, event.velocity * sampleGain, attack, release);
+    if (tremoloGain !== null) { source.connect(tremoloGain); tremoloGain.connect(dynamicsGain); }
+    else source.connect(dynamicsGain);
     dynamicsGain.connect(scaleGain);
     scaleGain.connect(gain);
     gain.connect(getMasterGain());
     activeNodes.add(activeNode);
-    oscillator.addEventListener("ended", () => {
-      cleanupActiveNode(activeNode);
-    }, { once: true });
+    source.addEventListener("ended", () => cleanupActiveNode(activeNode), { once: true });
+  }
+
+  /** 기존 note의 최소 길이와 oscillator 종료 여유를 유지한다.
+   * - 인수 : event : note 이벤트
+   * - 인수 : offsetSeconds : audio clock 예약 지연
+   * - 반환값 : 없음
+   */
+  function scheduleNoteEvent(event: AudioNoteScheduleEvent, offsetSeconds: number): void {
+    if (sourceConfig.kind !== "oscillator" || activeNodes.size >= MAX_ACTIVE_VOICES) return;
+    const audioContext = getOrCreateAudioContext();
+    const startTime = audioContext.currentTime + Math.max(0, offsetSeconds);
+    const endTime = startTime + Math.max(MIN_NOTE_SECONDS, event.endSeconds - event.startSeconds);
+    const oscillator = audioContext.createOscillator();
+    oscillator.type = sourceConfig.waveType;
+    oscillator.frequency.setValueAtTime(midiToFrequency(event.midi, event.centOffset), startTime);
+    connectVoice(oscillator, event, startTime, endTime, attackSeconds, releaseSeconds);
     oscillator.start(startTime);
     oscillator.stop(endTime + 0.02);
   }
 
-  /**
-   * gliss fallback event를 독립 ramp oscillator로 예약한다.
-   * - 인수 : event : 예약할 gliss event
-   * - 인수 : offsetSeconds : 현재 audio clock 기준 예약 offset
+  /** 기존 gliss의 Hz 선형 ramp와 edge fade를 유지한다.
+   * - 인수 : event : gliss 이벤트
+   * - 인수 : offsetSeconds : audio clock 예약 지연
    * - 반환값 : 없음
    */
-  function scheduleGlissEvent(
-    event: AudioGlissScheduleEvent,
-    offsetSeconds: number,
-  ): void {
-    if (activeNodes.size >= MAX_ACTIVE_VOICES) {
-      return;
-    }
-
+  function scheduleGlissEvent(event: AudioGlissScheduleEvent, offsetSeconds: number): void {
+    if (sourceConfig.kind !== "oscillator" || activeNodes.size >= MAX_ACTIVE_VOICES || event.endSeconds <= event.startSeconds) return;
     const audioContext = getOrCreateAudioContext();
     const startTime = audioContext.currentTime + Math.max(0, offsetSeconds);
-    const durationSeconds = event.endSeconds - event.startSeconds;
-
-    if (durationSeconds <= 0) {
-      return;
-    }
-
-    const endTime = startTime + durationSeconds;
-    const fadeSeconds = Math.min(
-      Math.max(0, event.crossfadeSeconds),
-      durationSeconds / 2,
-    );
+    const endTime = startTime + event.endSeconds - event.startSeconds;
+    const fade = Math.min(Math.max(0, event.crossfadeSeconds), (endTime - startTime) / 2);
     const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    const dynamicsGain = audioContext.createGain();
-    const scaleGain = audioContext.createGain();
-    const hasTremolo = event.effects.some((effect) => effect.kind === "tremolo");
-    const tremoloGain = hasTremolo ? audioContext.createGain() : null;
-    const activeNode: ActiveOscillatorNode = {
-      oscillator,
-      gain,
-      tremoloGain,
-      dynamicsGain,
-      scaleGain,
-      auxiliaryNodes: [],
-      auxiliaryOscillators: [],
-    };
-    oscillator.type = waveType;
-    oscillator.frequency.setValueAtTime(
-      midiToFrequency(event.startMidi, event.startCentOffset),
-      startTime,
-    );
-    oscillator.frequency.linearRampToValueAtTime(
-      midiToFrequency(event.endMidi, event.endCentOffset),
-      endTime,
-    );
-    applyVibratoEffects(audioContext, event, oscillator, startTime, endTime, activeNode);
-    applyTremoloEffects(event, tremoloGain, startTime, endTime);
-    applyDynamicsAutomation(event, dynamicsGain, startTime, endTime);
-    applyGainScaleAutomation(event, scaleGain, startTime, endTime);
-
-    // 단독 gliss fallback은 note와 같은 edge fade만 적용하고 내부 overlap은 사용하지 않는다.
-    scheduleEdgeGainEnvelope(
-      gain.gain,
-      startTime,
-      endTime,
-      event.velocity,
-      fadeSeconds,
-      fadeSeconds,
-    );
-
-    if (tremoloGain !== null) {
-      oscillator.connect(tremoloGain);
-      tremoloGain.connect(dynamicsGain);
-    } else {
-      oscillator.connect(dynamicsGain);
-    }
-    dynamicsGain.connect(scaleGain);
-    scaleGain.connect(gain);
-    gain.connect(getMasterGain());
-    activeNodes.add(activeNode);
-    oscillator.addEventListener("ended", () => {
-      cleanupActiveNode(activeNode);
-    }, { once: true });
+    oscillator.type = sourceConfig.waveType;
+    oscillator.frequency.setValueAtTime(midiToFrequency(event.startMidi, event.startCentOffset), startTime);
+    oscillator.frequency.linearRampToValueAtTime(midiToFrequency(event.endMidi, event.endCentOffset), endTime);
+    connectVoice(oscillator, event, startTime, endTime, fade, fade);
     oscillator.start(startTime);
     oscillator.stop(endTime + 0.02);
   }
 
-  /**
-   * 연결된 gliss chain event를 하나의 oscillator와 segment별 frequency ramp로 예약한다.
-   * - 인수 : event : 예약할 gliss chain event
-   * - 인수 : offsetSeconds : 현재 audio clock 기준 예약 offset
+  /** 기존 chain을 하나의 oscillator로 예약한다.
+   * - 인수 : event : chain 이벤트
+   * - 인수 : offsetSeconds : audio clock 예약 지연
    * - 반환값 : 없음
    */
-  function scheduleGlissChainEvent(
-    event: AudioGlissChainScheduleEvent,
-    offsetSeconds: number,
-  ): void {
-    if (activeNodes.size >= MAX_ACTIVE_VOICES) {
-      return;
-    }
-
+  function scheduleGlissChainEvent(event: AudioGlissChainScheduleEvent, offsetSeconds: number): void {
+    if (sourceConfig.kind !== "oscillator" || activeNodes.size >= MAX_ACTIVE_VOICES
+      || event.endSeconds <= event.startSeconds || event.segments.length === 0) return;
     const audioContext = getOrCreateAudioContext();
     const startTime = audioContext.currentTime + Math.max(0, offsetSeconds);
-    const durationSeconds = event.endSeconds - event.startSeconds;
-
-    if (durationSeconds <= 0 || event.segments.length === 0) {
-      return;
-    }
-
-    const endTime = startTime + durationSeconds;
-    const fadeSeconds = Math.min(Math.max(0, event.fadeSeconds), durationSeconds / 2);
+    const endTime = startTime + event.endSeconds - event.startSeconds;
+    const fade = Math.min(Math.max(0, event.fadeSeconds), (endTime - startTime) / 2);
     const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    const dynamicsGain = audioContext.createGain();
-    const scaleGain = audioContext.createGain();
-    const hasTremolo = event.effects.some((effect) => effect.kind === "tremolo");
-    const tremoloGain = hasTremolo ? audioContext.createGain() : null;
-    const activeNode: ActiveOscillatorNode = {
-      oscillator,
-      gain,
-      tremoloGain,
-      dynamicsGain,
-      scaleGain,
-      auxiliaryNodes: [],
-      auxiliaryOscillators: [],
-    };
-
-    oscillator.type = waveType;
+    oscillator.type = sourceConfig.waveType;
     scheduleGlissChainFrequency(event, oscillator, startTime);
-    applyVibratoEffects(audioContext, event, oscillator, startTime, endTime, activeNode);
-    applyTremoloEffects(event, tremoloGain, startTime, endTime);
-    applyDynamicsAutomation(event, dynamicsGain, startTime, endTime);
-    applyGainScaleAutomation(event, scaleGain, startTime, endTime);
-
-    // chain 전체의 시작과 끝에만 fade를 적용해 내부 anchor의 발음 단절을 피한다.
-    scheduleEdgeGainEnvelope(
-      gain.gain,
-      startTime,
-      endTime,
-      event.velocity,
-      fadeSeconds,
-      fadeSeconds,
-    );
-
-    if (tremoloGain !== null) {
-      oscillator.connect(tremoloGain);
-      tremoloGain.connect(dynamicsGain);
-    } else {
-      oscillator.connect(dynamicsGain);
-    }
-    dynamicsGain.connect(scaleGain);
-    scaleGain.connect(gain);
-    gain.connect(getMasterGain());
-    activeNodes.add(activeNode);
-    oscillator.addEventListener("ended", () => {
-      cleanupActiveNode(activeNode);
-    }, { once: true });
+    connectVoice(oscillator, event, startTime, endTime, fade, fade);
     oscillator.start(startTime);
     oscillator.stop(endTime + 0.02);
+  }
+
+  /** 원본 경로에서 sample을 예약하고 짧은 출력 구간도 늘리지 않는다.
+   * - 인수 : event : 실제 출력 구간/주법/음량 이벤트
+   * - 인수 : offsetSeconds : audio clock 예약 지연
+   * - 인수 : original : clip 전 원본 이벤트
+   * - 반환값 : 없음
+   */
+  function scheduleSampleEvent(event: AudioScheduleEvent, offsetSeconds: number, original: AudioScheduleEvent): void {
+    if (sourceConfig.kind !== "sample" || activeNodes.size >= MAX_ACTIVE_VOICES) return;
+    ensureSamplesReady();
+    // 원본 이벤트별 경로를 재사용하므로 loop/seek마다 전체 chain을 다시 적분하지 않는다.
+    if (!paths.has(original)) paths.set(original, createSamplePlaybackPath(original, sourceConfig.samples));
+    const path = paths.get(original);
+    if (!path) return;
+    const buffer = sourceConfig.lease.getBuffer(path.sample);
+    if (!buffer) throw new Error("Instrument sample unavailable.");
+    const plan = createSamplePlaybackPlan(path, event.startSeconds, event.endSeconds, buffer.duration);
+    if (!plan) return;
+    const audioContext = getOrCreateAudioContext();
+    const startTime = audioContext.currentTime + Math.max(0, offsetSeconds);
+    const endTime = startTime + plan.endSeconds - plan.startSeconds;
+    const source = audioContext.createBufferSource();
+    source.buffer = buffer;
+    source.loop = false;
+    for (const segment of plan.segments) {
+      source.playbackRate.setValueAtTime(segment.startRate, startTime + segment.startSeconds - plan.startSeconds);
+      source.playbackRate.linearRampToValueAtTime(segment.endRate, startTime + segment.endSeconds - plan.startSeconds);
+    }
+    const fade = event.sourceEventKind === "gliss" ? event.crossfadeSeconds
+      : event.sourceEventKind === "glissChain" ? event.fadeSeconds : null;
+    connectVoice(source, event, startTime, endTime, fade === null ? attackSeconds : Math.max(0, fade),
+      fade === null ? releaseSeconds : Math.max(0, fade), path.sample.gain);
+    source.start(startTime, plan.bufferOffsetSeconds);
+    source.stop(endTime);
   }
 
   /**
@@ -442,6 +368,7 @@ export function createOscillatorBackend(
    * - 반환값 : AudioContext : backend가 공유하는 audio context
    */
   function getOrCreateAudioContext(): AudioContext {
+    if (disposed) throw new Error("Audio backend disposed.");
     if (context === null) {
       const AudioContextCtor = getAudioContextConstructor();
 
@@ -474,13 +401,14 @@ export function createOscillatorBackend(
   }
 
   /**
-   * 종료된 oscillator node 연결을 정리한다.
-   * - 인수 : activeNode : 정리할 oscillator/gain 묶음
+   * 종료된 source와 보조 LFO 연결을 정리한다.
+   * - 인수 : activeNode : 정리할 source/gain 묶음
    * - 반환값 : 없음
    */
-  function cleanupActiveNode(activeNode: ActiveOscillatorNode): void {
+  function cleanupActiveNode(activeNode: ActiveVoice): void {
+    if (!activeNodes.has(activeNode)) return;
     try {
-      activeNode.oscillator.disconnect();
+      activeNode.source.disconnect();
     } catch {
       // 이미 disconnect된 node는 추가 처리가 필요 없다.
     }
@@ -512,6 +440,7 @@ export function createOscillatorBackend(
     }
 
     for (const oscillator of activeNode.auxiliaryOscillators) {
+      try { oscillator.stop(); } catch { /* 이미 종료한 LFO */ }
       try {
         oscillator.disconnect();
       } catch {
@@ -544,10 +473,10 @@ export function createOscillatorBackend(
 function applyVibratoEffects(
   audioContext: AudioContext,
   event: AudioPlayableScheduleEvent,
-  oscillator: OscillatorNode,
+  oscillator: OscillatorNode | AudioBufferSourceNode,
   startTime: number,
   endTime: number,
-  activeNode: ActiveOscillatorNode,
+  activeNode: ActiveVoice,
 ): void {
   const vibratoEffects = event.effects.filter((effect) => effect.kind === "vibrato");
 

@@ -8,10 +8,11 @@ import { createAudioEventQueue } from "../../audio/audio_event_queue";
 import { createAudioLookaheadScheduler } from "../../audio/audio_scheduler";
 import type {
   AudioBackend,
+  AudioSourceConfig,
   TickTimeMapper,
 } from "../../audio/audio_types";
 import type { PlaybackLoopState } from "../../audio/audio_types";
-import { createOscillatorBackend } from "../../audio/oscillator_backend";
+import { createWebAudioBackend } from "../../audio/oscillator_backend";
 import type { PlaybackController } from "../../audio/playback_controller";
 import { createPlaybackController } from "../../audio/playback_controller";
 import { createTickTimeMapper } from "../../audio/tick_time_mapper";
@@ -29,6 +30,7 @@ export type AppPlaybackRuntime = {
   controller: PlaybackController;
   timeMapper: TickTimeMapper;
   backend: AudioBackend;
+  isReady?: () => boolean;
 };
 
 /** practice mode에서 Loop UI를 구간 연습 범위로 해석한 결과. */
@@ -108,11 +110,15 @@ export function createPracticeRangeStateFromApp(
  * 현재 app 상태와 playback UI 입력값으로 playback runtime을 만든다.
  * - 인수 : dom : playback 설정을 읽을 DOM 묶음
  * - 인수 : state : 현재 score/analyzer 상태
+ * - 인수 : source : 확정된 oscillator/sample 설정
+ * - 인수 : isReady : 현재 레이아웃과 준비 집합의 유효성 검사
  * - 반환값 : AppPlaybackRuntime : controller와 tick mapper 묶음
  */
 export function createAppPlaybackRuntime(
   dom: AppDom,
   state: AppState,
+  source: AudioSourceConfig = { kind: "oscillator", waveType: "sine" },
+  isReady: () => boolean = () => true,
 ): AppPlaybackRuntime {
   const schedule = measurePerf("playbackRuntime.buildAudioSchedule", () =>
     buildAudioSchedule({
@@ -123,12 +129,17 @@ export function createAppPlaybackRuntime(
   const queue = measurePerf("playbackRuntime.createAudioEventQueue", () =>
     createAudioEventQueue(schedule)
   );
-  const backend = measurePerf("playbackRuntime.createOscillatorBackend", () =>
-    createOscillatorBackend({
-      waveType: dom.waveSelect.value as OscillatorType,
+  const backend = measurePerf("playbackRuntime.createWebAudioBackend", () =>
+    createWebAudioBackend({
+      source,
       masterVolume: Number(dom.volumeInput.value) / 100,
     })
   );
+  const ensureStarted = backend.ensureStarted.bind(backend);
+  backend.ensureStarted = async () => {
+    if (!isReady()) throw new Error("Instrument samples are not ready. Retry or select another tone.");
+    await ensureStarted();
+  };
   try {
     const scheduler = measurePerf("playbackRuntime.createAudioLookaheadScheduler", () =>
       createAudioLookaheadScheduler({
@@ -151,6 +162,7 @@ export function createAppPlaybackRuntime(
         createTickTimeMapper(state.analysis.timingTimeline)
       ),
       backend,
+      isReady,
     };
   } catch (error: unknown) {
     // backend 생성 이후 나머지 runtime 준비가 실패하면 후보의 오디오 자원을 회수한다.

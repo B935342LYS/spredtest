@@ -234,7 +234,8 @@ export function syncPlaybackUi(
   syncSeekUi(dom, state, playbackRuntime, currentScoreSeconds);
   syncPlaybackStatus(dom, state.outputSyncError === undefined ? playbackState.kind : "Playback blocked: display/audio update failed.");
   dom.playButton.textContent = playbackState.kind === "playing" ? "❚❚" : "▶";
-  dom.playButton.disabled = state.outputSyncError !== undefined || state.busy.kind !== "idle" || state.activeTrackIds.length === 0;
+  dom.playButton.disabled = state.outputSyncError !== undefined || state.busy.kind !== "idle" || state.activeTrackIds.length === 0 || playbackRuntime.isReady?.() === false;
+  dom.waveSelect.disabled = state.outputSyncError !== undefined || state.busy.kind !== "idle" || playbackState.kind === "playing" || isGameModeLocked(state.gameMode);
   dom.stopButton.disabled = state.busy.kind !== "idle";
   dom.seekInput.disabled = state.outputSyncError !== undefined || state.busy.kind !== "idle" || isGameModeLocked(state.gameMode);
   syncTrackToggleButtons(dom, state, playbackState.kind === "playing");

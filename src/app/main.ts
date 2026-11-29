@@ -47,6 +47,8 @@ import {
   type AppPlaybackRuntime,
 } from "./playback/app_playback";
 import { bindPlaybackControls } from "./playback/app_playback_binding";
+import { bindTimbreControls, type TimbreControl } from "./playback/app_timbre_binding";
+import type { AudioSourceConfig } from "../audio/audio_types";
 import {
   createAppNotePreviewRuntime,
   type AppNotePreviewRuntime,
@@ -112,6 +114,9 @@ async function boot(): Promise<void> {
   });
   let playbackRuntime: AppPlaybackRuntime;
   let notePreviewRuntime: AppNotePreviewRuntime;
+  let timbre: TimbreControl | undefined;
+  const audioSource = (): AudioSourceConfig => timbre?.getSource() ?? { kind: "oscillator", waveType: "sine" };
+  const audioReady = (): boolean => timbre?.isReady() ?? true;
   let youtubeControl: YoutubePlaybackControl;
   let stopPlaybackAnimation = (): void => {};
   let resetRepeatedClickCycle = (): void => {};
@@ -120,6 +125,7 @@ async function boot(): Promise<void> {
   let cancelTouchInteraction = (): boolean => true;
 
   const render = (): void => {
+    timbre?.refreshLayout();
     const perfSession = beginPerfSession("app.render");
 
     try {
@@ -166,15 +172,15 @@ async function boot(): Promise<void> {
     measurePerf("app.editRender.syncPlaybackUi", () => syncPlaybackUi(dom, state, playbackRuntime));
   };
 
-  playbackRuntime = createAppPlaybackRuntime(dom, state);
-  notePreviewRuntime = createAppNotePreviewRuntime(dom);
+  playbackRuntime = createAppPlaybackRuntime(dom, state, audioSource(), audioReady);
+  notePreviewRuntime = createAppNotePreviewRuntime(dom, audioSource(), audioReady);
   youtubeControl = createNoopYoutubeControl();
 
   const resetPlaybackForCurrentState = (): void => {
     measurePerf("playback.reset.stopAnimation", () => stopPlaybackAnimation());
     measurePerf("playback.reset.disposeController", () => playbackRuntime.controller.dispose());
     playbackRuntime = measurePerf("playback.reset.createRuntime", () =>
-      createAppPlaybackRuntime(dom, state)
+      createAppPlaybackRuntime(dom, state, audioSource(), audioReady)
     );
     measurePerf("playback.reset.syncPlaybackUi", () => syncPlaybackUi(dom, state, playbackRuntime));
   };
@@ -182,7 +188,7 @@ async function boot(): Promise<void> {
   const resetPlaybackForCurrentStatePausedAt = (scoreSeconds: number): void => {
     stopPlaybackAnimation();
     playbackRuntime.controller.dispose();
-    playbackRuntime = createAppPlaybackRuntime(dom, state);
+    playbackRuntime = createAppPlaybackRuntime(dom, state, audioSource(), audioReady);
     playbackRuntime.controller.pauseAtSeconds(
       scoreSeconds,
       createPlaybackLoopStateFromApp(state, playbackRuntime),
@@ -199,7 +205,7 @@ async function boot(): Promise<void> {
     const previous = playbackRuntime;
     const wasStopped = previous.controller.getState().kind === "stopped";
     const currentTick = previous.timeMapper.secondsToTick(previous.controller.getCurrentScoreSeconds());
-    const candidate = createAppPlaybackRuntime(dom, state);
+    const candidate = createAppPlaybackRuntime(dom, state, audioSource(), audioReady);
     try {
       if (!wasStopped) {
         candidate.controller.pauseAtSeconds(
@@ -251,7 +257,7 @@ async function boot(): Promise<void> {
 
   const resetNotePreviewForCurrentDom = (): void => {
     notePreviewRuntime.dispose();
-    notePreviewRuntime = createAppNotePreviewRuntime(dom);
+    notePreviewRuntime = createAppNotePreviewRuntime(dom, audioSource(), audioReady);
   };
 
   /**
@@ -640,6 +646,7 @@ async function boot(): Promise<void> {
     gameHitEffect,
     getState: () => state,
     setState: (nextState: typeof state): void => {
+      nextState = timbre?.keepBusy(nextState) ?? nextState;
       if (nextState.document !== state.document) {
         // 외부 비동기 구조 변경이 터치 도중 도착하면 오래된 후보를 적용하지 않는다.
         if (activeHistoryTransaction?.touchOwner !== undefined) {
@@ -653,9 +660,12 @@ async function boot(): Promise<void> {
       if (nextState.document !== state.document || nextState.gameMode.kind === "off") gameHitEffect.clear();
       else if (nextState.gameMode.kind !== "playing") gameHitEffect.clear(true);
       const effectLayoutChanged = nextState.layout !== state.layout || nextState.analysis !== state.analysis;
+      const gameModeChanged = nextState.gameMode.kind !== state.gameMode.kind;
       state = nextState;
+      timbre?.refreshLayout();
       // 마이크 pitch/점수 상태는 효과 좌표를 바꾸지 않으므로 기존 표시 RAF에 맡긴다.
       if (effectLayoutChanged) gameHitEffect.updateLayout();
+      if (gameModeChanged) syncPlaybackUi(dom, state, playbackRuntime);
     },
     render,
     loadScoreJsonText,
@@ -685,6 +695,32 @@ async function boot(): Promise<void> {
     },
   };
 
+  timbre = bindTimbreControls(dom, {
+    getState: () => state,
+    setState: appSession.setState,
+    isPlaying: () => playbackRuntime.controller.isPlaying(),
+    replace: (source) => {
+      const previous = playbackRuntime;
+      const currentTick = previous.timeMapper.secondsToTick(previous.controller.getCurrentScoreSeconds());
+      const candidate = createAppPlaybackRuntime(dom, state, source, audioReady);
+      let preview: AppNotePreviewRuntime | undefined;
+      try {
+        preview = createAppNotePreviewRuntime(dom, source, audioReady);
+        if (previous.controller.getState().kind !== "stopped") candidate.controller.pauseAtSeconds(
+          candidate.timeMapper.tickToSeconds(currentTick), createPlaybackLoopStateFromApp(state, candidate));
+      } catch (error) { candidate.controller.dispose(); preview?.dispose(); throw error; }
+      stopPlaybackAnimation();
+      previous.controller.dispose(); notePreviewRuntime.dispose();
+      playbackRuntime = candidate; notePreviewRuntime = preview;
+    },
+    sync: () => {
+      syncLeftStatus(dom, state); syncUiControls(dom, state); syncPlaybackUi(dom, state, playbackRuntime);
+    },
+  });
+  window.addEventListener("pagehide", (event) => {
+    if (event.persisted) return;
+    playbackRuntime.controller.dispose(); notePreviewRuntime.dispose(); timbre?.dispose();
+  });
   render();
   syncPlaybackUi(dom, state, playbackRuntime);
   setStatus(0, "template auto load: done");
@@ -749,7 +785,8 @@ async function boot(): Promise<void> {
      * - 반환값 : 없음
      */
     reportIdleStatus(text, level) {
-      state = { ...state, busy: { kind: "idle" }, statusMessage: { text, level } };
+      state = timbre?.keepBusy({ ...state, busy: { kind: "idle" }, statusMessage: { text, level } })
+        ?? { ...state, busy: { kind: "idle" }, statusMessage: { text, level } };
       syncLeftStatus(dom, state);
       syncUiControls(dom, state);
     },
@@ -785,6 +822,7 @@ async function boot(): Promise<void> {
     },
   });
   bindGettingStarted();
+  void timbre.restore();
 }
 
 /**

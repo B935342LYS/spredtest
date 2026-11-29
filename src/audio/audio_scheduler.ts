@@ -104,9 +104,11 @@ export function createAudioLookaheadScheduler(
             continue;
           }
 
+          // 재개 DTO가 잃은 첫 음정/진행 경로는 원본 참조로 따로 전달한다.
           input.backend.scheduleEvent(
             clippedEvent,
             window.offsetBaseSeconds + clippedEvent.startSeconds,
+            event,
           );
           scheduledKeys.add(scheduledKey);
           count += 1;
@@ -147,7 +149,8 @@ export function createAudioLookaheadScheduler(
             continue;
           }
 
-          input.backend.scheduleEvent(clippedEvent, offsetSeconds);
+          // 출력은 loop 끝에서 자르되 sample의 선택/감쇠 위치는 원본 경로를 유지한다.
+          input.backend.scheduleEvent(clippedEvent, offsetSeconds, event);
           scheduledKeys.add(scheduledKey);
           count += 1;
         }

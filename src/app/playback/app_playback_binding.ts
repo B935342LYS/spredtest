@@ -644,22 +644,6 @@ export function bindPlaybackControls(
     syncPlaybackUi(dom, state, playbackRuntime);
   };
 
-  const resetPlaybackForAudioOptionChange = (): void => {
-    const playbackState = session.getPlaybackRuntime().controller.getState();
-
-    // 음색/볼륨 변경은 backend 재생성이 필요하므로, 재생 위치를 tick 기준으로 보존해 새 controller에 이식한다.
-    if (playbackState.kind === "playing") {
-      session.youtubeControl?.pause();
-      session.resetPlaybackForCurrentStatePreservingPosition();
-    } else if (playbackState.kind === "paused") {
-      session.resetPlaybackForCurrentStatePreservingPosition();
-    } else {
-      session.resetPlaybackForCurrentState();
-    }
-
-    session.resetNotePreviewForCurrentDom();
-  };
-
   const wait = (milliseconds: number): Promise<void> =>
     new Promise((resolve) => {
       window.setTimeout(resolve, milliseconds);
@@ -911,6 +895,7 @@ export function bindPlaybackControls(
   });
 
   const togglePlayback = (): void => {
+    if (session.getPlaybackRuntime().isReady?.() === false) return;
     if (dom.practiceSyncDialog.open) return;
     const perfSession = beginPerfSession("playback.toggle");
     const state = session.getState();
@@ -1182,9 +1167,7 @@ export function bindPlaybackControls(
   dom.volumeInput.addEventListener("input", updateMasterVolumeFromInput);
   dom.volumeInput.addEventListener("change", updateMasterVolumeFromInput);
 
-  dom.waveSelect.addEventListener("change", () => {
-    resetPlaybackForAudioOptionChange();
-  });
+  // Tone 선택은 준비·선호 저장을 함께 소유하는 app_timbre_binding에서 처리한다.
 
   return {
     stopPlaybackAnimation,

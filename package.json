@@ -5,7 +5,7 @@
   "engines": { "node": ">=24.22.3 <25" },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "node scripts/check-licenses.mjs && tsc --noEmit && vite build && node scripts/check-licenses.mjs --bundle",
+    "build": "node scripts/check-licenses.mjs && node scripts/check-piano-assets.mjs && tsc --noEmit && vite build && node scripts/check-licenses.mjs --bundle && node scripts/check-piano-assets.mjs --bundle",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "test:score": "tsx ./dev/test_score.ts",

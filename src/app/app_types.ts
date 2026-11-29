@@ -37,6 +37,7 @@ export type UiStatusMessage = {
 export type AppBusyState =
   | { kind: "idle" }
   | { kind: "loadingScore"; message: string }
+  | { kind: "loadingSamples"; message: string }
   | { kind: "applyingEdit"; message: string }
   | { kind: "rebuilding"; message: string };
 
