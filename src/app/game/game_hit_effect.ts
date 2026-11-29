@@ -30,6 +30,9 @@ type HitParticle = HitVisual & {
   velocityY: number;
 };
 
+/** DOM 쓰기 전에 한 번 읽어 모든 입자가 공유하는 화면 범위. */
+type HitViewport = { left: number; top: number; bottom: number; visible: boolean };
+
 /** 앱 세션 하나가 소유하는 명중 이펙트 표시 제어기. */
 export type GameHitEffectController = {
   handleSample(sample: GameScoringSampleResult): void;
@@ -112,43 +115,59 @@ export function createGameHitEffectController(
   };
 
   /**
-   * 명중 지점이 보이는 viewport 안에 있는지 확인한다.
+   * DOM 위치·크기를 모아서 읽는다. 입자별 style 쓰기 사이에 레이아웃을 강제하지 않는다.
+   * - 인수 : 없음
+   * - 반환값 : 현재 스크롤 위치와 보이는 세로 범위
+   */
+  const readViewport = (): HitViewport => {
+    const left = dom.scoreArea.scrollLeft;
+    const top = dom.scoreArea.scrollTop;
+    const width = dom.scoreArea.clientWidth;
+    const height = dom.scoreArea.clientHeight;
+    return { left, top, bottom: top + height, visible: width > 0 && height > 0 };
+  };
+
+  /**
+   * 명중 지점이 미리 읽은 viewport 안에 있는지 확인한다.
    * - 인수 : y : stage y 좌표
+   * - 인수 : viewport : 이번 갱신에서 공유하는 화면 범위
    * - 반환값 : 명중 효과를 표시할 수 있는지 여부
    */
-  const isVisibleY = (y: number | null): y is number => y !== null &&
-    dom.scoreArea.clientWidth > 0 && y >= dom.scoreArea.scrollTop &&
-    y < dom.scoreArea.scrollTop + dom.scoreArea.clientHeight;
+  const isVisibleY = (y: number | null, viewport: HitViewport): y is number => y !== null &&
+    viewport.visible && y >= viewport.top && y < viewport.bottom;
 
   /**
    * 절대 경과 시간으로 밝기·위치를 계산한다. 프레임 누락은 입자 수명이나 이동을 늦추지 않는다.
    * - 인수 : now : performance 시계의 현재 ms
+   * - 인수 : preparedViewport : 명중 처리에서 DOM 추가 전에 읽은 화면 범위. 없으면 여기서 조회
    * - 반환값 : 없음
    */
-  const draw = (now: number): void => {
+  const draw = (now: number, preparedViewport?: HitViewport): void => {
     const state = getState();
     if (disposed || mode === "off" || document.hidden || state.gameMode.kind !== "playing" ||
       state.layout === null || (analysis !== null && analysis !== state.analysis)) {
       clear(true);
       return;
     }
+    // 이후의 만료 노드 제거와 style 갱신 중에는 레이아웃 값을 다시 읽지 않는다.
+    const viewport = preparedViewport ?? readViewport();
     if (beam !== null) {
       const y = resolvePitchY(state, beam.midi, beam.cent);
       const fade = Math.max(0, (now - beam.bornAt - BEAM_HOLD_MS) / BEAM_FADE_MS);
-      if (!isVisibleY(y) || fade >= 1) {
+      if (!isVisibleY(y, viewport) || fade >= 1) {
         beam.node.remove();
         beam = null;
       } else {
         // smoothstep 곡선으로 감쇠해 판정 사이의 급격한 점멸을 줄인다.
         beam.node.style.opacity = String(1 - fade * fade * (3 - 2 * fade));
-        beam.node.style.left = `${dom.scoreArea.scrollLeft}px`;
+        beam.node.style.left = `${viewport.left}px`;
         beam.node.style.top = `${y}px`;
       }
     }
     particles = particles.filter((particle) => {
       const age = Math.max(0, now - particle.bornAt);
       const y = resolvePitchY(state, particle.midi, particle.cent);
-      if (age >= particle.lifetimeMs || !isVisibleY(y)) {
+      if (age >= particle.lifetimeMs || !isVisibleY(y, viewport)) {
         particle.node.remove();
         return false;
       }
@@ -157,7 +176,7 @@ export function createGameHitEffectController(
       const travelTime = (1 - Math.exp(-PARTICLE_DRAG * seconds)) / PARTICLE_DRAG;
       const x = particle.startX + particle.velocityX * travelTime;
       const dy = particle.startY + particle.velocityY * travelTime;
-      particle.node.style.left = `${dom.scoreArea.scrollLeft}px`;
+      particle.node.style.left = `${viewport.left}px`;
       particle.node.style.top = `${y}px`;
       particle.node.style.transform = `translate(${x}px, ${dy}px)`;
       // 앞부분은 선명하게 유지하고 수명 후반 45%에서만 부드럽게 사라진다.
@@ -249,8 +268,8 @@ export function createGameHitEffectController(
       mode === "off" || document.hidden || state.gameMode.kind !== "playing") return;
     const successful = sample.label === "Perfect" || sample.label === "Ok";
     const now = performance.now();
-    draw(now);
-    if (!isVisibleY(resolvePitchY(state, sample.targetMidi, sample.targetCentOffset))) return;
+    const viewport = readViewport();
+    if (!isVisibleY(resolvePitchY(state, sample.targetMidi, sample.targetCentOffset), viewport)) return;
     // 같은 DOM 띠의 밝기를 되살리며 이전 불티의 위치·색상·수명은 유지한다.
     const node = beam?.node ?? document.createElement("div");
     node.className = `game-hit-beam game-judge-text-${sample.label.toLowerCase()}`;
@@ -260,7 +279,7 @@ export function createGameHitEffectController(
     if (beam === null) dom.gameHitOverlay.append(node);
     beam = { node, midi: sample.targetMidi, cent: sample.targetCentOffset, bornAt: now, successful };
     if (mode === "glow" && successful) emitParticles(sample, now);
-    draw(now);
+    draw(now, viewport);
     requestFrame();
   };
 
@@ -283,8 +302,9 @@ export function createGameHitEffectController(
    * - 반환값 : 없음
    */
   const onVisibilityChange = (): void => { if (document.hidden) clear(true); };
-  dom.scoreArea.addEventListener("scroll", updateLayout, { passive: true });
-  window.addEventListener("resize", updateLayout);
+  // scroll/resize는 진행 중 RAF에 합쳐 같은 프레임의 전체 입자 재계산을 중복하지 않는다.
+  dom.scoreArea.addEventListener("scroll", requestFrame, { passive: true });
+  window.addEventListener("resize", requestFrame);
   document.addEventListener("visibilitychange", onVisibilityChange);
 
   /**
@@ -298,8 +318,8 @@ export function createGameHitEffectController(
     analysis = null;
     cachedLayout = null;
     pitchYCache.clear();
-    dom.scoreArea.removeEventListener("scroll", updateLayout);
-    window.removeEventListener("resize", updateLayout);
+    dom.scoreArea.removeEventListener("scroll", requestFrame);
+    window.removeEventListener("resize", requestFrame);
     document.removeEventListener("visibilitychange", onVisibilityChange);
   };
   return { handleSample, updateLayout, setMode, clear, dispose };

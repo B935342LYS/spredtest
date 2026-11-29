@@ -320,6 +320,70 @@ async function main() {
         state = { ...state, analysis: { ...state.analysis } };
         controlled.updateLayout();
         check(dom.gameHitOverlay.children.length === 0 && frames.size === 0, 'analysis replacement clears existing visuals');
+
+        // 20분 분량의 10Hz 성공을 가상 시계로 전달한다. 실제 20분/FPS 측정은 아니다.
+        // 입자 수·이전 노드 연결·RAF 상한과 프레임 지연 후 최종 회수를 함께 확인한다.
+        controlled.handleSample(sample());
+        const earliestParticles = sparks();
+        let maximumNodes = 0;
+        let maximumFrames = 0;
+        for (let index = 0; index < 12000; index++) {
+          controlled.handleSample(sample(normal, { targetEventId: `long-run-${index}` }));
+          advance(100);
+          maximumNodes = Math.max(maximumNodes, dom.gameHitOverlay.children.length);
+          maximumFrames = Math.max(maximumFrames, frames.size);
+        }
+        check(maximumNodes <= 49 && maximumFrames === 1, '20-minute simulation keeps at most 48 particles, one beam, one RAF');
+        check(earliestParticles.every(node => !node.isConnected), 'early particles are not retained in the DOM later in the score');
+        advance(1500);
+        check(dom.gameHitOverlay.children.length === 0 && frames.size === 0, 'long simulation expires every visual and pending frame');
+
+        // 실제 getter를 감싸 프레임별 DOM 읽기가 입자 수에 비례해 증가하지 않게 한다.
+        // 앱의 다른 scroll/resize 리스너가 읽는 값과 섞이지 않도록 전용 viewport를 사용한다.
+        const probeArea = document.createElement('div');
+        probeArea.style.cssText = 'position:relative;width:800px;height:400px;overflow:auto';
+        const probeOverlay = document.createElement('div');
+        probeOverlay.style.cssText = 'position:relative;width:2000px;height:600px';
+        probeArea.append(probeOverlay);
+        document.body.append(probeArea);
+        const probe = createGameHitEffectController({ ...dom, scoreArea: probeArea, gameHitOverlay: probeOverlay }, () => state);
+        const properties = ['scrollLeft', 'scrollTop', 'clientWidth', 'clientHeight'];
+        const reads = Object.fromEntries(properties.map(name => [name, 0]));
+        const ownDescriptors = new Map(properties.map(name => [name, Object.getOwnPropertyDescriptor(probeArea, name)]));
+        try {
+          for (const name of properties) {
+            let prototype = Object.getPrototypeOf(probeArea);
+            while (prototype && !Object.getOwnPropertyDescriptor(prototype, name)) prototype = Object.getPrototypeOf(prototype);
+            const descriptor = Object.getOwnPropertyDescriptor(prototype, name);
+            Object.defineProperty(probeArea, name, { configurable: true,
+              get() { reads[name]++; return descriptor.get.call(this); },
+              ...(descriptor.set ? { set(value) { descriptor.set.call(this, value); } } : {}),
+            });
+          }
+          for (let index = 0; index < 12; index++) probe.handleSample(sample());
+          for (const name of properties) reads[name] = 0;
+          // 다수 scroll/resize 알림은 이미 대기 중인 RAF 하나로 합쳐진다.
+          for (let index = 0; index < 20; index++) {
+            probeArea.dispatchEvent(new Event('scroll'));
+            window.dispatchEvent(new Event('resize'));
+          }
+          check(properties.every(name => reads[name] === 0) && frames.size === 1, 'scroll/resize do not synchronously redraw particles');
+          advance(16);
+          check(properties.every(name => reads[name] === 1), 'one frame reads each viewport property once with 48 particles');
+          for (const name of properties) reads[name] = 0;
+          probe.handleSample(sample());
+          check(properties.every(name => reads[name] === 1), 'new hit shares one viewport snapshot across emission and draw');
+        } finally {
+          for (const name of properties) {
+            const descriptor = ownDescriptors.get(name);
+            if (descriptor) Object.defineProperty(probeArea, name, descriptor);
+            else delete probeArea[name];
+          }
+          probe.dispose();
+          probeArea.remove();
+        }
+        controlled.clear();
+        check(dom.gameHitOverlay.children.length === 0 && frames.size === 0, 'long-run clear releases all visuals and scheduling');
       } finally {
         controlled.dispose();
         window.requestAnimationFrame = originalRaf;

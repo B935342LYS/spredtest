@@ -652,8 +652,10 @@ async function boot(): Promise<void> {
       }
       if (nextState.document !== state.document || nextState.gameMode.kind === "off") gameHitEffect.clear();
       else if (nextState.gameMode.kind !== "playing") gameHitEffect.clear(true);
+      const effectLayoutChanged = nextState.layout !== state.layout || nextState.analysis !== state.analysis;
       state = nextState;
-      gameHitEffect.updateLayout();
+      // 마이크 pitch/점수 상태는 효과 좌표를 바꾸지 않으므로 기존 표시 RAF에 맡긴다.
+      if (effectLayoutChanged) gameHitEffect.updateLayout();
     },
     render,
     loadScoreJsonText,
