@@ -45,6 +45,8 @@
 }
 
 .practice-result-grid strong {
+  font-family: Arial, sans-serif;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }

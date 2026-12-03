@@ -380,7 +380,8 @@
   /* 숫자 대신 예약한 폭으로 줄바꿈을 결정하여 재생 중 메뉴 높이를 유지한다. */
   display: inline-block;
   width: calc(var(--game-value-digits, 6) * 8px);
-  font-family: ui-monospace, monospace;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   font-size: calc(12px * var(--game-value-scale, 1));
   line-height: 16px;
