@@ -4,6 +4,7 @@
  */
 
 import { validateScoreFile } from "../../core/score/score_validate";
+import { calculateCellDeletionSummary } from "../cell_deletion";
 import type {
   InstrumentData,
   RowDefinition,
@@ -38,26 +39,10 @@ export function calculateLayoutCellDeletionSummary(
   draft: LayoutDraftBundle,
 ): LayoutCellDeletionSummary {
   const nextNoteRowIds = createNoteRowIdSet(draft.rowDefinitions);
-  // 외부 rowId가 constructor·__proto__여도 상속 속성과 충돌하지 않게 한다.
-  const countByRowId: Record<RowId, number> = Object.create(null);
-  let totalCount = 0;
-
-  // tracks의 모든 cell을 순회하며 draft 적용 후 존재하지 않을 note row 참조를 집계한다.
-  for (const track of score.tracks) {
-    for (const cell of track.cells) {
-      if (nextNoteRowIds.has(cell.rowId)) {
-        continue;
-      }
-
-      countByRowId[cell.rowId] = (countByRowId[cell.rowId] ?? 0) + 1;
-      totalCount += 1;
-    }
-  }
-
-  return {
-    totalCount,
-    countByRowId,
-  };
+  return calculateCellDeletionSummary(
+    score.tracks.map((track) => track.cells),
+    (cell) => !nextNoteRowIds.has(cell.rowId),
+  );
 }
 
 /**

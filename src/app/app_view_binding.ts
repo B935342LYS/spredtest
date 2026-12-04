@@ -39,6 +39,7 @@ import {
   syncLayoutToolbarPresetSelectForCurrentScore,
 } from "./layout/layout_dialog_binding";
 import type { YoutubePlaybackControl } from "./youtube/youtube_binding";
+import { createTrimConfirmationMessage } from "./cell_deletion";
 
 /** view binding이 app 상태와 render 흐름을 제어하기 위한 session 입력. */
 export type ViewBindingSession = {
@@ -570,7 +571,7 @@ export function bindViewControls(
       return;
     }
 
-    if (!window.confirm(`Trim ${trimColumns} column(s) from the right?`)) {
+    if (!window.confirm(createTrimConfirmationMessage(state.document.score, trimColumns))) {
       return;
     }
 

@@ -1,6 +1,6 @@
 /** Layout Editor와 toolbar 프리셋이 공유하는 셀 삭제 확인 경계. */
 import type { ScoreFile } from "../../core/score/types";
-import { formatPitchName } from "../pitch_label";
+import { formatCellDeletionDetails } from "../cell_deletion";
 import { calculateLayoutCellDeletionSummary } from "./layout_apply";
 import type { LayoutDraftBundle } from "./layout_types";
 
@@ -21,14 +21,6 @@ export function confirmLayoutCellDeletion(
   const summary = calculateLayoutCellDeletionSummary(score, draft);
   if (summary.totalCount === 0) return true;
 
-  // ID 문자열을 해석하지 않고 원본 행 정의에서 string과 실제 음정을 읽는다.
-  const rowsById = new Map(score.layout.rowDefinitions.map((row) => [row.rowId, row]));
-  const details = Object.entries(summary.countByRowId).map(([rowId, count]) => {
-    const row = rowsById.get(rowId);
-    const pitch = row?.type === "note"
-      ? ` (${row.stringId}, ${formatPitchName(row.midi, "sharp")}, MIDI ${row.midi})`
-      : "";
-    return `${rowId}${pitch}: ${count} cell(s)`;
-  });
-  return confirm(`${label} will delete ${summary.totalCount} track cell(s).\n${details.join("\n")}\nContinue?`);
+  const details = formatCellDeletionDetails(score, summary);
+  return confirm(`${label} will delete ${summary.totalCount} track cell(s).\n${details}\nContinue?`);
 }

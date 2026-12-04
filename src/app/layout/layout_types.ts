@@ -10,6 +10,7 @@ import type {
   ScoreFile,
   StringId,
 } from "../../core/score/types";
+import type { CellDeletionSummary } from "../cell_deletion";
 
 /** 레이아웃 편집 팝업에서 다루는 비전역 행 타입. */
 export type LayoutEditableRowDefinition =
@@ -34,10 +35,7 @@ export type LayoutDraftBundle = {
  * - 인수 : 없음
  * - 반환값 : rowId별 삭제 cell 수와 전체 삭제 cell 수
  */
-export type LayoutCellDeletionSummary = {
-  totalCount: number;
-  countByRowId: Record<RowId, number>;
-};
+export type LayoutCellDeletionSummary = CellDeletionSummary;
 
 /**
  * 레이아웃 draft를 ScoreFile에 적용한 결과.
