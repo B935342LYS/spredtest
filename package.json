@@ -20,6 +20,7 @@
     "test:youtube": "tsx ./dev/test_youtube.ts",
     "test:audio": "tsx ./dev/test_audio.ts",
     "test:game": "tsx ./dev/test_game.ts",
+    "test:hit-effect": "node dev/test_game_hit_effect_browser.cjs",
     "test:partial": "tsx ./dev/test_partial_rebuild.ts",
     "test:examples": "tsx ./dev/test_examples.ts",
     "inspect:sheet": "node --experimental-specifier-resolution=node ./src/dev/inspect_sheet.ts",
