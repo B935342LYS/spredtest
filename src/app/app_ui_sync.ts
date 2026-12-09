@@ -20,6 +20,7 @@ import type {
   UiStatusMessage,
 } from "./app_types";
 import { composeEditRawText } from "./edit/edit_core";
+import { syncHoldRangeControls } from "./edit/hold_range_interaction";
 import { syncGamePitchOverlay } from "./game/game_pitch_overlay";
 import {
   isGameModeLocked,
@@ -275,6 +276,7 @@ export function syncPastePreviewOverlay(dom: AppDom, state: AppState): void {
  * - 반환값 : 없음
  */
 export function syncUiControls(dom: AppDom, state: AppState): void {
+  syncHoldRangeControls(dom, state);
   const isBusy = state.busy.kind !== "idle";
   if (isBusy || isGameModeLocked(state.gameMode)) dom.waveSelect.disabled = true;
   const isGameLocked = isGameModeLocked(state.gameMode);

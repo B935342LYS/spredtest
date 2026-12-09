@@ -363,3 +363,11 @@
   .touch-eraser-button { display: inline-flex; align-items: center; justify-content: center; }
 }
 
+/* Hold 기준점은 악보 좌표 위에 표시하되 포인터 입력은 가로채지 않는다. */
+.hold-range-header { flex-wrap: nowrap; gap: 4px; }
+.hold-range-button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; min-width: 0; height: 18px; min-height: 0; padding: 0; line-height: 1; }
+.hold-range-button svg { display: block; }
+.hold-range-button[aria-pressed="true"] { outline: 2px solid #3983da; background: var(--accent-weak); }
+.hold-range-anchor { position: absolute; pointer-events: none; border: 2px solid #3983da; box-sizing: border-box; z-index: 5; }
+.hold-range-picking { cursor: crosshair; }
+

@@ -251,7 +251,16 @@
                 </section>
 
                 <section class="edit-card narrow-card" aria-label="Long note tools">
-                    <div class="edit-card-title">Long</div>
+                    <div class="edit-card-title-row hold-range-header">
+                        <span class="edit-card-title">Long</span>
+                        <button type="button" id="hold-range-start" class="hold-range-button" aria-label="Add Hold between two points" aria-pressed="false" title="Click two points to add Hold (either direction). The first point sets the row. Click again or press Esc to cancel." disabled>
+                            <svg viewBox="0 0 24 10" width="20" height="8" aria-hidden="true" focusable="false">
+                                <path d="M4 5H20" stroke="currentColor" stroke-width="1.5" />
+                                <circle cx="4" cy="5" r="3" fill="currentColor" />
+                                <circle cx="20" cy="5" r="3" fill="currentColor" />
+                            </svg>
+                        </button>
+                    </div>
                     <div class="modifier-kind-buttons" role="group" aria-label="Long (click selected button again for none)">
                         <button type="button" data-hold-token="-" aria-pressed="false" aria-label="Long -" title="- — click again for none" disabled>-</button>
                         <button type="button" data-hold-token="~" aria-pressed="false" aria-label="Long ~" title="~ — click again for none" disabled>~</button>

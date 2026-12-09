@@ -52,11 +52,14 @@ function getCenter(points: ReadonlyMap<number, TouchPoint>): TouchPoint {
  */
 export function reduceTouchEditGesture(previous: TouchEditGesture, input: TouchGestureInput): TouchGestureResult {
   const result: TouchGestureResult = { state: previous, action: "none", scrollX: 0, scrollY: 0 };
+  // 외부 초기화는 모든 접촉을 지우고, 진행 중이던 한 손가락 편집·복원만 rollback한다.
   if (input.kind === "reset") {
     result.state = createTouchEditGesture();
     if (previous.phase === "single" || previous.phase === "restoring") result.action = "rollback";
     return result;
   }
+
+  // 복원 응답은 restoring에서만 받는다. 성공했고 두 접촉이 남아 있어야 pan을 시작한다.
   if (input.kind === "restored") {
     if (previous.phase !== "restoring") return result;
     result.state = {
@@ -74,35 +77,65 @@ export function reduceTouchEditGesture(previous: TouchEditGesture, input: TouchG
   else points.delete(input.pointerId);
   result.state = { ...previous, points };
 
+  // 접촉 취소는 편집을 복원하고, 남은 접촉이 모두 떨어질 때까지 새 편집을 차단한다.
   if (input.kind === "cancel") {
     result.action = previous.phase === "single" || previous.phase === "restoring" ? "rollback" : "none";
     result.state = { phase: points.size === 0 ? "idle" : "blocked", points, center: null };
-  } else if (previous.phase === "blocked") {
+    return result;
+  }
+
+  // 차단 상태에서는 접촉 목록만 갱신한다. 마지막 접촉이 사라지면 idle로 돌아간다.
+  if (previous.phase === "blocked") {
     if (points.size === 0) result.state = createTouchEditGesture();
-  } else if (input.kind === "down") {
+    return result;
+  }
+
+  // 새 접촉은 이전 단계에 따라 한 손가락 편집, 복원 대기, 입력 차단 중 하나로 전환한다.
+  if (input.kind === "down") {
+    // 첫 접촉은 기존 편집 도구가 사용할 transaction을 시작한다.
     if (previous.phase === "idle") {
       result.state.phase = "single";
       result.action = "begin";
-    } else if (previous.phase === "single" && points.size === 2) {
+      return result;
+    }
+
+    // 두 번째 접촉은 첫 접촉의 편집을 되돌리고, 복원 성공 응답이 올 때까지 기다린다.
+    if (previous.phase === "single" && points.size === 2) {
       result.state.phase = "restoring";
       result.action = "rollback";
-    } else {
-      result.state.phase = "blocked";
-      result.state.center = null;
-      if (previous.phase === "single" || previous.phase === "restoring") result.action = "rollback";
+      return result;
     }
-  } else if (input.kind === "up") {
+
+    // 나머지 추가 접촉은 중심 이동을 중단하고 차단한다. 미완료 편집·복원이 있으면 rollback한다.
+    result.state.phase = "blocked";
+    result.state.center = null;
+    if (previous.phase === "single" || previous.phase === "restoring") result.action = "rollback";
+    return result;
+  }
+
+  // 정상 종료는 한 손가락 편집만 확정한다. 접촉이 남으면 한 손가락 편집으로 복귀하지 않는다.
+  if (input.kind === "up") {
     if (previous.phase === "single") result.action = "finish";
     result.state = { phase: points.size === 0 ? "idle" : "blocked", points, center: null };
-  } else if (previous.phase === "single") {
+    return result;
+  }
+
+  // 여기부터는 move다. 한 접촉의 이동은 기존 셀 편집 동작으로 전달한다.
+  if (previous.phase === "single") {
     result.action = "edit";
-  } else if (previous.phase === "pan" && points.size === 2 && previous.center !== null) {
+    return result;
+  }
+
+  // 복원이 끝난 두 접촉의 이동은 이전 중심과 새 중심의 차이를 스크롤량으로 반환한다.
+  if (previous.phase === "pan" && points.size === 2 && previous.center !== null) {
     const center = getCenter(points);
     result.action = "pan";
     result.scrollX = previous.center.clientX - center.clientX;
     result.scrollY = previous.center.clientY - center.clientY;
     // clamp은 DOM에서 수행한다. 중심은 항상 갱신하여 경계의 초과 이동을 누적하지 않는다.
     result.state.center = center;
+    return result;
   }
+  // restoring 등 이동을 처리하지 않는 단계는 접촉 좌표만 갱신한 none 결과를 반환한다.
   return result;
 }

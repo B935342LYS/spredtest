@@ -9,6 +9,7 @@ import type {
   ScoreSelection,
 } from "../app_types";
 import { handleScoreClick } from "./edit_controller";
+import { bindHoldRangeControls } from "./hold_range_interaction";
 import { isGameModeLocked } from "../game/game_types";
 import {
   syncLeftStatus,
@@ -75,6 +76,7 @@ export function bindScorePointerControls(
   dom: AppDom,
   session: PointerBindingSession,
 ): PointerBindingControl {
+  const holdRange = bindHoldRangeControls(dom, session);
   let repeatedClickCycle: RepeatedClickCycleState | null = null;
   let dragEdit: DragEditState | null = null;
   let rangeDrag: {
@@ -919,6 +921,16 @@ export function bindScorePointerControls(
   };
 
   dom.scoreStage.addEventListener("pointerdown", (event) => {
+    // Hold 지정은 일반 드래그·우클릭 삭제를 시작하지 않고 후속 click도 소비한다.
+    if (holdRange.active()) {
+      suppressNextClick = true;
+      event.preventDefault();
+      if (event.button === 2) holdRange.cancel();
+      else if (event.button === 0 && event.pointerType !== "touch") {
+        holdRange.pick(getPointerEditHit(event), getPointerColumn(event));
+      }
+      return;
+    }
     if (event.pointerType === "touch") { onTouch(event, "down"); return; }
     if (touchGesture.phase !== "idle" || touchOwner !== null || nativePointerId !== null) { suppressNextClick = true; event.preventDefault(); return; }
     const state = session.getState();
@@ -929,6 +941,7 @@ export function bindScorePointerControls(
     if (!dom.scoreStage.hasPointerCapture(event.pointerId) && dragEdit === null && rangeDrag === null) nativePointerId = null;
   });
   dom.scoreStage.addEventListener("pointermove", (event) => {
+    if (holdRange.active()) return;
     if (event.pointerType === "touch") { onTouch(event, "move"); return; }
     if (nativePointerId === event.pointerId || (nativePointerId === null && touchGesture.phase === "idle" && touchOwner === null)) onPointerMove(event);
   });
@@ -1062,6 +1075,12 @@ export function bindScorePointerControls(
     }
 
     const state = session.getState();
+
+    if (event.key === "Escape" && holdRange.active()) {
+      event.preventDefault();
+      holdRange.cancel();
+      return;
+    }
 
     if (state.busy.kind !== "idle" || isGameModeLocked(state.gameMode)) {
       return;

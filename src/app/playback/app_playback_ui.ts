@@ -3,6 +3,7 @@
  */
 
 import type { AppDom, AppState } from "../app_types";
+import { syncHoldRangeControls } from "../edit/hold_range_interaction";
 import { syncLayoutScroll, syncTrackToggleButtons } from "../app_ui_sync";
 import { isGameModeLocked, normalizeGameDisplayOffsetMs } from "../game/game_types";
 import { columnToX, xToColumn } from "../../renderer/canvas_coordinate";
@@ -229,6 +230,7 @@ export function syncPlaybackUi(
   playbackRuntime: AppPlaybackRuntime,
 ): void {
   const playbackState = playbackRuntime.controller.getState();
+  syncHoldRangeControls(dom, state, playbackState.kind === "playing");
   const currentScoreSeconds = playbackRuntime.controller.getCurrentScoreSeconds();
 
   syncSeekUi(dom, state, playbackRuntime, currentScoreSeconds);
