@@ -211,6 +211,7 @@ export type AppDom = {
   undoButton: HTMLButtonElement;
   redoButton: HTMLButtonElement;
   jsonLoadButton: HTMLButtonElement;
+  midiImportButton: HTMLButtonElement;
   jsonDownloadButton: HTMLButtonElement;
   jsonLoadInput: HTMLInputElement;
   localSaveButton: HTMLButtonElement;

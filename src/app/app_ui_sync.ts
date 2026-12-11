@@ -350,6 +350,7 @@ export function syncUiControls(dom: AppDom, state: AppState): void {
   dom.redoButton.disabled = isBusy || isGameLocked || state.history.redoStack.length === 0;
   dom.redoButton.title = state.history.redoStack.at(-1)?.label ?? "Redo";
   dom.jsonLoadButton.disabled = isBusy || isGameLocked;
+  if (dom.midiImportButton) dom.midiImportButton.disabled = isBusy || isGameLocked || dom.layoutDialog?.open;
   dom.jsonDownloadButton.disabled = isBusy || isGameLocked;
   dom.localSaveButton.disabled = isBusy || isGameLocked;
   dom.localLoadButton.disabled = isBusy || isGameLocked;

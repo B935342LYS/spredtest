@@ -2,6 +2,7 @@
  * RuntimeDocument에서 app 상태와 renderer 입력을 재생성하는 경계를 담당한다.
  */
 
+import { createDefaultMusicData } from "../core/score/score_definition";
 import { collectScoreWarnings } from "../core/score/score_warnings";
 import { loadYoutubeLocalOffsetMs } from "../infra/youtube_preferences";
 import { analyzeDocument } from "../core/analyze/analyze_full";
@@ -69,32 +70,6 @@ const DEFAULT_LOOP_STATE: LoopState = {
   endTick: null,
   pickMode: null,
 };
-
-/**
- * 새 악보 또는 Clear All에서 사용할 musicData 기본값을 만든다.
- * - 인수 : timestamp : createdAt/updatedAt에 함께 사용할 ISO 시각 문자열
- * - 반환값 : 필수 musicData 필드를 모두 채운 기본 metadata
- */
-function createDefaultMusicData(timestamp: string): MusicData {
-  return {
-    musicTitle: "Unknown",
-    musicArtist: "Unknown",
-    musicGenre: "Unknown",
-    scoreWriter: "Anonymous",
-    comment: "",
-    scoreDifficulty: {
-      basic: 0,
-      optional: 0,
-      extra: 0,
-    },
-    createdAt: timestamp,
-    updatedAt: timestamp,
-    youtube: {
-      videoId: "",
-      offsetMs: 0,
-    },
-  };
-}
 
 /**
  * 현재 score의 표시 열 범위를 사용자 메시지로 만든다.
@@ -196,14 +171,19 @@ export function applyReverseRowsOption(
  * - 인수 : document : 로드된 런타임 문서
  * - 인수 : scoreOrigin : 현재 score가 앱에 들어온 출처
  * - 인수 : activeTrackIds : 첫 표시·편집·재생에 사용할 활성 트랙 목록
+ * - 인수 : prepared : 이미 검증한 parser/analyzer 산출물. 생략하면 기존 로드처럼 계산한다.
  * - 반환값 : 첫 렌더에 필요한 앱 상태
  */
 export function createInitialState(
   document: RuntimeDocument,
   scoreOrigin: ScoreOrigin = "loaded",
   activeTrackIds: readonly TrackId[] = DEFAULT_ACTIVE_TRACK_IDS,
+  prepared?: { parsed: ParsedScoreDocument; analysis: AnalysisResult },
 ): AppState {
-  const artifacts = buildRuntimeArtifacts(document, activeTrackIds);
+  const artifacts = prepared === undefined ? buildRuntimeArtifacts(document, activeTrackIds) : {
+    ...prepared,
+    renderInput: buildAnalyzedCanvasRenderInput(document, prepared.analysis, activeTrackIds),
+  };
 
   return {
     document,

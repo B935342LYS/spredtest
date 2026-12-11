@@ -3,7 +3,8 @@
  */
 
 import type { TrackId } from "../core/score/types";
-import { isTrackId, TRACK_UI_ORDER } from "../track/track_control";
+import { isTrackId } from "../core/score/score_definition";
+import { TRACK_UI_ORDER } from "../track/track_control";
 import { applyActiveTrackIdsToState } from "./app_runtime";
 import type { AppDom, AppState } from "./app_types";
 import { isGameModeTrackChangeLocked } from "./game/game_types";

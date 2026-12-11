@@ -8,6 +8,7 @@ import type {
   NoteEvent,
 } from "../../core/analyze/types";
 import type { TrackId } from "../../core/score/types";
+import { TRACK_IDS } from "../../core/score/score_definition";
 import type { TickTimeMapper } from "../../audio/audio_types";
 import { timeFractionToNumber } from "../../audio/tick_time_mapper";
 import type {
@@ -512,11 +513,12 @@ function judgeTimingForTarget(
 export function normalizeGameTrackDifficulty(
   scoreDifficulty: Partial<Record<TrackId, number>> = {},
 ): Record<TrackId, number> {
-  return {
-    basic: normalizeTrackDifficulty("basic", scoreDifficulty.basic),
-    optional: normalizeTrackDifficulty("optional", scoreDifficulty.optional),
-    extra: normalizeTrackDifficulty("extra", scoreDifficulty.extra),
-  };
+  const normalized = { ...DEFAULT_TRACK_DIFFICULTY };
+  // 난이도 기본값은 판정 정책으로 유지하고 허용 트랙마다 입력값만 정규화한다.
+  for (const trackId of TRACK_IDS) {
+    normalized[trackId] = normalizeTrackDifficulty(trackId, scoreDifficulty[trackId]);
+  }
+  return normalized;
 }
 
 /**

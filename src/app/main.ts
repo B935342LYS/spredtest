@@ -9,7 +9,10 @@ import { bindGettingStarted } from "./getting_started";
 import {
   applyRawTextBatchEditToState,
   loadScoreTextAsInitialState,
+  createInitialState,
 } from "./app_runtime";
+import { bindMidiImport } from "./midi/midi_binding";
+import type { MidiScoreCandidate } from "../import/midi/scorefile";
 import { bindFileControls } from "./app_file_binding";
 import { bindExampleControls } from "./examples/example_binding";
 import type { ExampleBindingSession } from "./examples/example_binding";
@@ -123,6 +126,7 @@ async function boot(): Promise<void> {
   let activeHistoryTransaction: ScoreEditHistoryTransaction | null = null;
   let documentGeneration = 0;
   let cancelTouchInteraction = (): boolean => true;
+  let midiControl: ReturnType<typeof bindMidiImport> | undefined;
 
   const render = (): void => {
     timbre?.refreshLayout();
@@ -583,6 +587,35 @@ async function boot(): Promise<void> {
   };
 
   /**
+   * JSON/MIDI의 준비 완료 상태를 같은 교체 경계로 적용한다.
+   * - 인수 : nextState : 구조/분석 준비를 마친 새 상태
+   * - 반환값 : 없음. 교체 후 출력 실패는 호출자가 처리한다.
+   */
+  const commitLoadedState = (nextState: AppState): void => {
+    dom.editToggle.checked = false;
+    documentGeneration += 1;
+    state = {
+      ...nextState,
+      // 테마는 악보 데이터가 아닌 사용자 UI 선택이므로 새 악보를 불러와도 유지한다.
+      menuTheme: state.menuTheme,
+      // 악보를 교체해도 저장소 접근 실패 시의 페이지 내 환경 보정을 보존한다.
+      youtubeLocalOffsetMs: state.youtubeLocalOffsetMs,
+      gameHitEffectMode: state.gameHitEffectMode,
+      gameSyncOffsetMs: state.gameSyncOffsetMs,
+      gameDisplayOffsetMs: state.gameDisplayOffsetMs,
+      practiceJudgeMode: state.practiceJudgeMode,
+      busy: { kind: "idle" },
+    };
+    // 새 악보의 기본 레이아웃을 표시하므로 선택만 초기화해 같은 저장 슬롯을 다시 적용할 수 있게 한다.
+    dom.layoutPresetToolbarSelect.value = "default";
+    midiOutputRetry.hidden = true;
+    midiControl?.invalidateDocument();
+    render();
+    resetPlaybackForCurrentState();
+    youtubeControl.syncInputsFromScore();
+  };
+
+  /**
    * 검증된 새 악보로 교체하고 화면·재생 연결 완료 여부를 반환한다.
    * - 인수 : jsonText : 입력 Score JSON
    * - 인수 : sourceLabel : 로드 출처 표시
@@ -591,7 +624,6 @@ async function boot(): Promise<void> {
    */
   const loadScoreJsonText = (jsonText: string, sourceLabel: string, largeScoreApproved = false): boolean => {
     if (!cancelTouchInteraction()) return false;
-    const previousPracticeJudgeMode = state.practiceJudgeMode;
 
     state = {
       ...state,
@@ -620,25 +652,7 @@ async function boot(): Promise<void> {
       return false;
     }
 
-    dom.editToggle.checked = false;
-    documentGeneration += 1;
-    state = {
-      ...nextLoadResult.state,
-      // 테마는 악보 데이터가 아닌 사용자 UI 선택이므로 새 악보를 불러와도 유지한다.
-      menuTheme: state.menuTheme,
-      // 악보를 교체해도 저장소 접근 실패 시의 페이지 내 환경 보정을 보존한다.
-      youtubeLocalOffsetMs: state.youtubeLocalOffsetMs,
-      gameHitEffectMode: state.gameHitEffectMode,
-      gameSyncOffsetMs: state.gameSyncOffsetMs,
-      gameDisplayOffsetMs: state.gameDisplayOffsetMs,
-      practiceJudgeMode: previousPracticeJudgeMode,
-      busy: { kind: "idle" },
-    };
-    // 새 악보의 기본 레이아웃을 표시하므로 선택만 초기화해 같은 저장 슬롯을 다시 적용할 수 있게 한다.
-    dom.layoutPresetToolbarSelect.value = "default";
-    render();
-    resetPlaybackForCurrentState();
-    youtubeControl.syncInputsFromScore();
+    commitLoadedState(nextLoadResult.state);
     return true;
   };
 
@@ -662,6 +676,7 @@ async function boot(): Promise<void> {
       const effectLayoutChanged = nextState.layout !== state.layout || nextState.analysis !== state.analysis;
       const gameModeChanged = nextState.gameMode.kind !== state.gameMode.kind;
       state = nextState;
+      midiControl?.invalidateDocument();
       timbre?.refreshLayout();
       // 마이크 pitch/점수 상태는 효과 좌표를 바꾸지 않으므로 기존 표시 RAF에 맡긴다.
       if (effectLayoutChanged) gameHitEffect.updateLayout();
@@ -760,6 +775,66 @@ async function boot(): Promise<void> {
   stopPlaybackAnimation = bindPlaybackControls(dom, appSession).stopPlaybackAnimation;
   bindTrackControls(dom, appSession);
   bindFileControls(dom, appSession);
+  // MIDI 출력 실패의 재시도는 새 문서를 유지하며 기존 재생/렌더 경로를 다시 연결한다.
+  const midiOutputRetry = document.createElement("button");
+  midiOutputRetry.type = "button";
+  midiOutputRetry.className = "midi-output-retry";
+  midiOutputRetry.textContent = "Retry MIDI output";
+  midiOutputRetry.hidden = true;
+  dom.midiImportButton.before(midiOutputRetry);
+  /**
+   * 교체 이후 출력 오류를 표시하고 재시도 버튼을 노출한다.
+   * - 인수 : error : 출력 처리 중 예외
+   * - 반환값 : 없음
+   */
+  const reportMidiOutputFailure = (error: unknown): void => {
+    try { stopPlaybackAnimation(); playbackRuntime.controller.dispose(); } catch { /* 이미 종료된 출력은 유지한다. */ }
+    state = { ...state, busy: { kind: "idle" }, outputSyncError: String(error),
+      statusMessage: { level: "error", text: `MIDI imported, but output failed: ${String(error)}. Use File → Retry MIDI output.` } };
+    midiOutputRetry.hidden = false;
+    syncLeftStatus(dom, state);
+    syncUiControls(dom, state);
+  };
+  midiOutputRetry.onclick = () => {
+    if (state.busy.kind !== "idle" || isGameModeLocked(state.gameMode)) return;
+    try {
+      render(); resetPlaybackForCurrentState(); youtubeControl.syncInputsFromScore();
+      state = { ...state, outputSyncError: undefined, statusMessage: { level: "info", text: "MIDI output restored." } };
+      midiOutputRetry.hidden = true;
+      syncLeftStatus(dom, state);
+      syncUiControls(dom, state);
+    } catch (error) { reportMidiOutputFailure(error); }
+  };
+  midiControl = bindMidiImport(dom, {
+    getState: appSession.getState,
+    setState: appSession.setState,
+    beforeOpen: () => {
+      if (!cancelTouchInteraction()) return false;
+      stopPlaybackAnimation();
+      playbackRuntime.controller.stop();
+      syncPlaybackUi(dom, state, playbackRuntime);
+      return true;
+    },
+    /**
+     * Worker에서 검증한 산출물로 앱 상태를 준비하고 공통 교체 경계에 넘긴다.
+     * - 인수 : candidate : 한 번 인계된 MIDI 후보
+     * - 반환값 : 문서 교체 여부. 교체 후 출력 오류는 새 문서를 보존한다.
+     */
+    applyCandidate: (candidate: MidiScoreCandidate): boolean => {
+      let nextState: AppState;
+      try {
+        nextState = createInitialState(candidate.document, "template", candidate.activeTrackIds, candidate);
+        nextState.statusMessage = { level: "info", text: "MIDI imported." };
+      } catch (error) {
+        state = { ...state, statusMessage: { level: "error", text: `MIDI preparation failed: ${String(error)}` } };
+        return false;
+      }
+      midiOutputRetry.hidden = true;
+      try { commitLoadedState(nextState); }
+      catch (error) { reportMidiOutputFailure(error); }
+      return true;
+    },
+  });
   // Examples에는 전체 상태 참조/교체 권한 대신 필요한 작업만 전달한다.
   const exampleSession: ExampleBindingSession = {
     /**

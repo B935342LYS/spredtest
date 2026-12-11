@@ -4,8 +4,10 @@
  * 모든 상위 모듈에서 공통으로 사용되는 타입이 존재한다면 추후 src\core\common.types.ts로 이동한다.
  */
 
-/** 트랙은 세 종류 존재한다. */
-export type TrackId = "basic" | "optional" | "extra";   
+import type { TrackId } from "./score_definition";
+
+// 기존 타입 import 경로를 유지하며 정의는 공용 모듈에서만 관리한다.
+export type { TrackId } from "./score_definition";
 
 /** 전역 행은 네 종류 존재한다. */
 export type GlobalKind =

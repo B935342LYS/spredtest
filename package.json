@@ -2,7 +2,9 @@
   "name": "regression-code",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24.22.3 <25" },
+  "engines": {
+    "node": ">=24.22.3 <25"
+  },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "node scripts/check-licenses.mjs && node scripts/check-piano-assets.mjs && tsc --noEmit && vite build && node scripts/check-licenses.mjs --bundle && node scripts/check-piano-assets.mjs --bundle",
@@ -26,7 +28,12 @@
     "test:partial": "tsx ./dev/test_partial_rebuild.ts",
     "test:examples": "tsx ./dev/test_examples.ts",
     "inspect:sheet": "node --experimental-specifier-resolution=node ./src/dev/inspect_sheet.ts",
-    "bench:edit-noop": "tsx ./dev/benchmark_noop_edit.ts"
+    "bench:edit-noop": "tsx ./dev/benchmark_noop_edit.ts",
+    "test:midi": "tsx ./dev/test_midi.ts && tsx ./dev/test_midi_normalize.ts && tsx ./dev/test_midi_timing.ts && tsx ./dev/test_midi_quantize.ts && tsx ./dev/test_midi_scorefile.ts && tsx ./dev/test_midi_session.ts",
+    "test:midi-contract": "tsx ./dev/test_midi_contract.ts",
+    "test:midi-compat": "tsx ./dev/test_midi_compat.ts",
+    "test:midi-ui": "node ./dev/test_midi_ui_browser.cjs",
+    "test:midi-browser": "node ./dev/test_midi_worker_browser.cjs"
   },
   "devDependencies": {
     "@types/node": "^20.12.0",
@@ -35,6 +42,7 @@
     "vite": "^8.3.8"
   },
   "dependencies": {
-    "pitchy": "^4.1.0"
+    "pitchy": "^4.1.0",
+    "midi-file": "1.2.4"
   }
 }

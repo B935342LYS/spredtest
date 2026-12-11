@@ -112,6 +112,7 @@ export function collectAppDom(): AppDom {
     undoButton: queryElement(".undo-button", HTMLButtonElement),
     redoButton: queryElement(".redo-button", HTMLButtonElement),
     jsonLoadButton: queryElement(".json-load-button", HTMLButtonElement),
+    midiImportButton: queryElement(".midi-import-button", HTMLButtonElement),
     jsonDownloadButton: queryElement(".json-download-button", HTMLButtonElement),
     jsonLoadInput: queryElement(".json-load-input", HTMLInputElement),
     localSaveButton: queryElement(".local-save-button", HTMLButtonElement),

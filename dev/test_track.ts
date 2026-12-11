@@ -11,7 +11,8 @@ import {
 } from "../src/app/app_runtime";
 import { applyScoreCellRawTextBatch } from "../src/app/edit/edit_apply";
 import { toggleActiveTrackId } from "../src/app/app_track_binding";
-import { INACTIVE_TRACK_ALPHA } from "../src/track/track_control";
+import { INACTIVE_TRACK_ALPHA, TRACK_UI_ORDER, TRACK_DRAW_ORDER, getTrackDrawOrder } from "../src/track/track_control";
+import { TRACK_IDS, MAX_TRACK_COUNT, isTrackId } from "../src/core/score/score_definition";
 
 /**
  * 테스트 조건이 거짓이면 프로세스를 실패 상태로 만든다.
@@ -26,6 +27,17 @@ function assert(condition: boolean, message: string): void {
 }
 
 const fixtureUrl = new URL("./test_cases/minimal-valid-score.json", import.meta.url);
+// UI와 canvas는 역순이지만 공용 저장 순서 자체를 뒤집어서는 안 된다.
+assert(TRACK_IDS.join() === "basic,optional,extra" && MAX_TRACK_COUNT === 3, "Score track contract must remain three tracks.");
+assert(TRACK_UI_ORDER.join() === "basic,optional,extra", "UI order must remain unchanged.");
+assert(TRACK_DRAW_ORDER.join() === "extra,optional,basic", "Draw order must preserve basic on top.");
+assert(getTrackDrawOrder("extra") < getTrackDrawOrder("basic"), "Extra must draw before basic.");
+for (const value of ["basic", "optional", "extra"]) {
+  assert(isTrackId(value), "Supported track IDs should pass the shared guard.");
+}
+for (const value of ["track-4", "Basic", " basic", "", null, undefined, 0, {}, ["basic"]]) {
+  assert(!isTrackId(value), "Unknown or non-string track IDs should fail the shared guard.");
+}
 const jsonText = readFileSync(fixtureUrl, "utf8");
 const baseDocument = createRuntimeDocument(JSON.parse(jsonText) as ScoreFile);
 const applyResult = applyScoreCellRawTextBatch(baseDocument.score, [

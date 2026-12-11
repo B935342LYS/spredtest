@@ -25,5 +25,14 @@
     "start": "",
     "end": "# Licenses of bundled dependencies",
     "sha256": "2adaba77251a1b1f9def19c3a79e91bda053f61678c32f847123e8fcf11e1ac8"
+  },
+  {
+    "name": "midi-file",
+    "version": "1.2.4",
+    "license": "MIT",
+    "file": "LICENSE.md",
+    "start": "",
+    "end": "",
+    "sha256": "6ed81a16020d682f95ec620c7c7e77c700de5996758ce55b456debeea6f671ae"
   }
 ]

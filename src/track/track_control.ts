@@ -4,15 +4,16 @@
 
 import type { AnalysisResult, AnalyzedTrackResult } from "../core/analyze/types";
 import type { TrackId } from "../core/score/types";
+import { TRACK_IDS, isTrackId } from "../core/score/score_definition";
 
-/** score JSON과 UI가 지원하는 고정 track 목록. */
-export const TRACK_IDS: TrackId[] = ["basic", "optional", "extra"];
+// 기존 공개 경로를 유지하되 허용 ID 정의와 검사는 core 모듈을 사용한다.
+export { TRACK_IDS, isTrackId } from "../core/score/score_definition";
 
 /** track UI에 표시할 고정 순서. */
-export const TRACK_UI_ORDER: TrackId[] = ["basic", "optional", "extra"];
+export const TRACK_UI_ORDER: readonly TrackId[] = TRACK_IDS;
 
 /** canvas에서 먼저 그릴 track부터 나열한 draw order. */
-export const TRACK_DRAW_ORDER: TrackId[] = ["extra", "optional", "basic"];
+export const TRACK_DRAW_ORDER: readonly TrackId[] = [...TRACK_IDS].reverse();
 
 /** 기본 active track 상태. */
 export const DEFAULT_ACTIVE_TRACK_IDS: TrackId[] = ["basic"];
@@ -91,13 +92,4 @@ export function getTrackDrawOrder(trackId: TrackId | string | undefined): number
   const index = TRACK_DRAW_ORDER.indexOf(trackId);
 
   return index === -1 ? TRACK_DRAW_ORDER.length : index;
-}
-
-/**
- * 문자열이 지원하는 track id인지 확인한다.
- * - 인수 : value : 검사할 문자열
- * - 반환값 : TrackId 여부
- */
-export function isTrackId(value: string): value is TrackId {
-  return TRACK_IDS.includes(value as TrackId);
 }

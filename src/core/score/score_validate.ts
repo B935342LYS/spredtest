@@ -4,6 +4,7 @@
  * 이 파일은 1단계 구현 안정화를 위한 구조/참조 무결성 검증을 담당한다.
  */
 
+import { TRACK_IDS, isTrackId } from "./score_definition";
 import type {
   GlobalCell,
   GlobalKind,
@@ -74,7 +75,6 @@ export type ScoreValidationResult =
     };
 
 const SUPPORTED_SCORE_VERSIONS = ["0.0.1"];
-const TRACK_IDS: TrackId[] = ["basic", "optional", "extra"];
 const GLOBAL_KINDS: GlobalKind[] = [
   "bpm",
   "beatsPerBar",
@@ -540,7 +540,7 @@ function validateTrackIds(score: ScoreFile): ScoreValidationError | null {
   // trackId의 허용 범위와 중복 여부를 먼저 확정해야 필수 트랙 누락을 안정적으로 판정할 수 있다.
   for (const track of score.tracks) {
     // 지원하지 않는 trackId는 UI/parser/analyzer가 처리할 수 없는 레이어이다.
-    if (!TRACK_IDS.includes(track.trackId)) {
+    if (!isTrackId(track.trackId)) {
       return {
         code: "invalid_shape",
         message: `Unsupported trackId: ${track.trackId}.`,

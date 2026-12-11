@@ -1,0 +1,72 @@
+.midi-dialog { width: min(960px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 24px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); background: var(--surface); font-size: 14px; line-height: 1.45; box-shadow: 0 16px 64px rgb(0 0 0 / 20%); }
+.midi-dialog::backdrop { background: rgb(23 32 38 / 52%); }
+.midi-dialog [hidden] { display: none !important; }
+.midi-dialog header, .midi-dialog footer, .midi-file-panel, .midi-target-heading, .midi-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.midi-dialog header { margin-bottom: 20px; align-items: flex-start; }
+.midi-dialog h2 { margin: 0; font-size: 23px; letter-spacing: -.4px; }
+.midi-dialog h3 { margin: 0; font-size: 15px; }
+.midi-dialog h4 { margin: 0 0 10px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.midi-dialog p { overflow-wrap: anywhere; }
+.midi-subtitle, .midi-assignment-heading p, .midi-help { margin: 4px 0 0; color: var(--muted); }
+.midi-subtitle { font-size: 13px; }
+.midi-help { font-size: 12px; margin-top: 10px; }
+.midi-muted, .midi-footer-hint { color: var(--muted); font-size: 12px; }
+.midi-dialog button { min-height: 34px; padding: 6px 12px; font-size: 13px; }
+.midi-dialog button:disabled { cursor: default; }
+.midi-file-panel { padding: 14px 16px; background: var(--surface-muted); border-radius: 8px; }
+.midi-file-panel > div { min-width: 0; }
+.midi-file-panel > button { flex-shrink: 0; }
+.midi-eyebrow { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+.midi-filename { margin: 3px 0 0; font-weight: 600; }
+.midi-settings { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin: 18px 0 22px; padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); min-width: 0; }
+.midi-settings legend { padding: 0 10px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+.midi-layout-options { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.midi-settings label { display: inline-flex; align-items: center; gap: 6px; }
+.midi-settings input[type="radio"] { margin: 0; accent-color: var(--accent); }
+.midi-spb { width: 64px; min-height: 32px; }
+.midi-resolution { margin-left: auto; }
+.midi-assignment-heading { margin-bottom: 14px; }
+.midi-assignment-heading p { font-size: 12px; }
+.midi-assignment-heading > label { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; }
+.midi-grouping { min-height: 32px; max-width: 100%; }
+.midi-columns { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; }
+.midi-columns > section { min-width: 0; }
+.midi-groups { max-height: 360px; overflow: auto; display: grid; align-content: start; gap: 8px; padding: 2px; }
+.midi-empty { min-height: 150px; place-content: center; padding: 20px; color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; }
+.midi-dialog .midi-group { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; width: 100%; text-align: left; white-space: normal; padding: 12px; border-radius: 8px; }
+.midi-group-description { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.midi-group-description strong { font-size: 14px; font-weight: 600; color: var(--text); }
+.midi-group-instrument { font-size: 12px; color: var(--text); }
+.midi-group-description small { font-size: 10px; color: var(--muted); line-height: 1.5; }
+.midi-group[data-assigned="true"]:disabled { opacity: 1; background: var(--surface-muted); }
+.midi-assigned-badge { flex-shrink: 0; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; font-size: 10px; color: var(--text); }
+.midi-target { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.midi-target[data-selected="true"] { border-color: var(--accent); box-shadow: inset 3px 0 var(--accent); background: var(--accent-weak); }
+.midi-target-heading { margin-bottom: 6px; }
+.midi-target-heading > button:first-child { font-weight: 600; }
+.midi-dialog .midi-release { min-height: 28px; font-size: 11px; padding: 2px 8px; }
+.midi-target-name { color: var(--muted); font-size: 12px; }
+.midi-target-name .midi-group-description strong { font-size: 13px; }
+.midi-group-count { display: inline-block; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.midi-status { display: flex; flex-wrap: wrap; gap: 14px 28px; min-height: 48px; margin: 18px 0; padding: 12px 16px; background: var(--surface-muted); border-radius: 8px; font-size: 13px; align-items: center; }
+.midi-status > span { display: grid; gap: 3px; }
+.midi-status small { color: var(--muted); font-size: 11px; }
+.midi-status strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+.midi-dialog[data-phase="error"] .midi-status { color: var(--danger); }
+.midi-confirmation { border: 1px solid var(--danger); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.midi-confirmation button { margin: 12px 8px 0 0; }
+.midi-excluded { max-height: 160px; overflow: auto; }
+.midi-dialog footer { padding-top: 14px; border-top: 1px solid var(--line); }
+.midi-actions { justify-content: flex-end; }
+.midi-dialog .midi-apply:not(:disabled) { background: var(--text); color: var(--surface); border-color: var(--text); }
+.midi-dialog :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .midi-dialog { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); padding: 16px; }
+  .midi-columns { grid-template-columns: 1fr; gap: 16px; }
+  .midi-groups { max-height: 240px; }
+  .midi-resolution { margin-left: 0; }
+  .midi-file-panel { flex-wrap: wrap; }
+  .midi-dialog footer { flex-wrap: wrap; }
+  .midi-actions { margin-left: auto; flex-wrap: wrap; }
+  .midi-status { gap: 12px 20px; }
+}
