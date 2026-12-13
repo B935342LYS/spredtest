@@ -173,7 +173,7 @@ code {
 }
 
 .lead {
-    color: var(--muted);
+    color: var(--text);
     font-size: 15px;
 }
 
@@ -190,12 +190,16 @@ code {
 
 .section-intro {
     margin: 0 0 14px;
-    color: var(--muted);
+    color: var(--text);
 }
 
 .accordion-list {
     display: grid;
     gap: 10px;
+}
+
+.chapter-accordion > .detail-body > details {
+    margin-top: 10px;
 }
 
 .chapter-accordion {
