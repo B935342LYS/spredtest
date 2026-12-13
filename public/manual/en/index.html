@@ -1,636 +1,738 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SPRED Manual</title>
-    <link rel="stylesheet" href="../manual.css">
-</head>
-<body>
-    <main>
-        <header>
-            <h1>SPRED Manual</h1>
-            <p class="lead">SPRED is a score writing, playback, and practice-assist tool developed for fretless instruments such as the Otamatone.</p>
-            <nav class="language-nav" aria-label="Manual languages">
-                <a href="../index.html">한국어</a>
-                <a href="./index.html" aria-current="page">English</a>
-            </nav>
-        </header>
-
-        <aside class="notice">
-            <p>Feedback, bug reports, and suggestions are welcome. Contact: <code>fav_09@naver.com</code></p>
-            <p>The original manual is written in Korean. Manuals in other languages are AI-assisted translations with minimal review. Please report inaccurate wording if you find any.</p>
-            <p>The app may have features that differ from this manual or were added after it was written. Last manual update: 2026-07-15.</p>
-            <p>This is still a test-stage web app. Some parts may be incomplete.</p>
-        </aside>
-
-        <section class="manual-section" aria-labelledby="intro-title">
-            <details class="chapter-accordion" open>
-                <summary id="intro-title">1. Getting Started</summary>
-                <div class="detail-body">
-                    <p>Hello to Otamatonists around the world.</p>
-                    <br>
-
-                    <div class="accordion-list">
-                        <details>
-                            <summary>1.1. About SPRED</summary>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SPRED Manual</title>
+        <link rel="stylesheet" href="../manual.css">
+        <script src="../manual.js" defer=""></script>
+    </head>
+    <body>
+        <main>
+            <header id="manual-top">
+                <h1>SPRED Manual</h1>
+                <p class="lead">SPRED is a score writing, playback, and practice-assist tool developed for fretless instruments such as the Otamatone.</p>
+                <nav class="language-nav" aria-label="Manual languages">
+                    <a href="../index.html">한국어</a>
+                    <a href="./index.html" aria-current="page">English</a>
+                </nav>
+            </header>
+            <aside class="notice">
+                <p>Feedback, bug reports, and suggestions are welcome. Contact: <code>fav_09@naver.com</code></p>
+                <p>The original manual is written in Korean. Manuals in other languages are AI-assisted translations with minimal review. Please report inaccurate wording if you find any.</p>
+                <p>Version: 1.0.0-beta · Updated: 2026-12-14. Choose a topic in the contents to jump to its explanation.</p>
+                <p>This is still a test-stage web app. Some parts may be incomplete.</p>
+            </aside>
+            <div class="manual-layout">
+                <nav class="manual-toc" id="contents" tabindex="-1" aria-label="Contents">
+                    <h2>Contents</h2>
+                    <ul>
+                        <li>
+                            <a href="#intro-title">1. Getting Started</a>
+                            <ul>
+                                <li><a href="#about-spred">1.1. About SPRED</a></li>
+                                <li><a href="#recommended-environment">1.2. Recommended Environment</a></li>
+                                <li><a href="#recommended-specs">1.3. Recommended Specs</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#top-menu-title">2. Top Menu</a>
+                            <ul>
+                                <li><a href="#left-menu-area">2.1. Left: Menu Area</a></li>
+                                <li><a href="#file">File</a></li>
+                                <li><a href="#examples">Examples — public scores</a></li>
+                                <li><a href="#view">View</a></li>
+                                <li><a href="#loop">Loop</a></li>
+                                <li><a href="#edit-mode">Edit Mode</a></li>
+                                <li><a href="#track">Track</a></li>
+                                <li><a href="#expand">Expand</a></li>
+                                <li><a href="#clear-all">Clear All</a></li>
+                                <li><a href="#center-player-area">2.2. Center: Player Area</a></li>
+                                <li><a href="#playback-controls">Playback Controls</a></li>
+                                <li><a href="#details">Details</a></li>
+                                <li><a href="#practice-mode-beta">practice mode (beta)</a></li>
+                                <li><a href="#right-youtube-area">2.3. Right: YouTube Area</a></li>
+                                <li><a href="#youtube-sync">YouTube sync</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#score-area-title">3. Score Area</a>
+                            <ul>
+                                <li><a href="#screen-structure">3.1. Screen Structure</a></li>
+                                <li><a href="#row-types">3.2. Row Types</a></li>
+                                <li><a href="#viewing-scores">3.3. Viewing Scores</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#edit-mode-title">4. Edit Mode Basics</a>
+                            <ul>
+                                <li><a href="#basic-workflow">4.1. Basic Workflow</a></li>
+                                <li><a href="#delete-undo-and-redo">4.2. Delete, Undo, and Redo</a></li>
+                                <li><a href="#range-selection-and-copy">4.3. Range Selection and Copy</a></li>
+                                <li><a href="#touch-edit">4.4. Touch editing and panning</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#notation-title">5. Input Symbols and Expressions</a>
+                            <ul>
+                                <li><a href="#basic-input">5.1. Basic Input</a></li>
+                                <li><a href="#long-notes-and-expression-symbols">5.2. Long Notes and Expression Symbols</a></li>
+                                <li><a href="#glissando-input">5.3. Glissando Input</a></li>
+                                <li><a href="#tuplet-input">5.4. Tuplet Input</a></li>
+                                <li><a href="#pitch-input">5.5. Pitch Input</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#layout-title">6. Using Layout</a>
+                            <ul>
+                                <li><a href="#what-layout-does">6.1. What Layout Does</a></li>
+                                <li><a href="#saving-and-loading-presets">6.2. Saving and Loading Presets</a></li>
+                                <li><a href="#notes-and-cautions">6.3. Notes and Cautions</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#practice-title">7. Practice Mode Beta</a>
+                            <ul>
+                                <li><a href="#how-to-start">7.1. How to Start</a></li>
+                                <li><a href="#judge-display">7.2. Judge Display</a></li>
+                                <li><a href="#if-detection-seems-wrong">7.3. If Detection Seems Wrong</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#midi-title">8. MIDI Import (Beta)</a>
+                            <ul>
+                                <li><a href="#midi-convert">8.1. File, assignment, and conversion</a></li>
+                                <li><a href="#midi-options">8.2. Options and conversion scope</a></li>
+                                <li><a href="#midi-errors">8.3. Cancellation, errors, and saving</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#terms-title">9. Glossary</a></li>
+                        <li>
+                            <a href="#security-title">10. Security and Privacy</a>
+                            <ul>
+                                <li><a href="#be-careful-with-personal-information">10.1. Be Careful with Personal Information</a></li>
+                                <li><a href="#files-and-permitted-use">10.2. Files and permitted use</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="manual-content">
+                    <section class="manual-section" aria-labelledby="intro-title">
+                        <details class="chapter-accordion" open>
+                            <summary id="intro-title">1. Getting Started</summary>
                             <div class="detail-body">
-                                <p>SPRED is a score writing, playback, and practice-assist tool developed for fretless instruments such as the Otamatone.</p>
-                                <p>You can use it directly in a web page without installing a separate program.</p>
-                                <ul class="feature-list">
-                                    <li>Load and save score JSON files</li>
-                                    <li>Play piano-roll style scores</li>
-                                    <li>Create and edit scores</li>
-                                    <li>Change score layouts</li>
-                                    <li>Synchronize score playback with YouTube videos</li>
-                                    <li>Pitch and timing evaluation</li>
-                                </ul>
-                            </div>
-                        </details>
-
-                        <details>
-                            <summary>1.2. Recommended Environment</summary>
-                            <div class="detail-body">
-                                <ul>
-                                    <li>Development is centered on PC and Chrome.</li>
-                                    <li>Mobile devices can load and play scores, but they are not the main support target. Some features may be inconvenient or unavailable.</li>
-                                </ul>
-                            </div>
-                        </details>
-
-                        <details>
-                            <summary>1.3. Recommended Specs</summary>
-                            <div class="detail-body">
-                                <p>Recommended specs are still being finalized through testing. For now, a PC that can run a recent Chrome-based browser smoothly is recommended.</p>
-                                <p>Long scores, YouTube sync, and practice mode can be affected by device performance and browser condition.</p>
-                            </div>
-                        </details>
-                    </div>
-                </div>
-            </details>
-        </section>
-
-        <section class="manual-section" aria-labelledby="top-menu-title">
-            <details class="chapter-accordion" open>
-                <summary id="top-menu-title">2. Top Menu</summary>
-                <div class="detail-body">
-                    <p class="section-intro">The top menu can be divided into the left menu area, center player area, and right YouTube area. Open each item for details.</p>
-
-                    <details class="section-accordion" open>
-                        <summary>2.1. Left: Menu Area</summary>
-                        <div class="detail-body">
-                            <p class="section-intro">The menu area is used to adjust app settings.</p>
-                            <img class="menu-image wide" src="../resources/cellImage_0_0.jpg" alt="SPRED left top menu area">
-
-                            <div class="accordion-list">
-                                <details>
-                                    <summary>File</summary>
-                                    <div class="detail-body">
-                                        <img class="menu-image small" src="../resources/cellImage_0_1.jpg" alt="File menu">
-                                        <p>Load or save score files. Score files normally use the <code>.json</code> extension.</p>
-                                        <div class="term-list">
-                                            <div class="term"><strong>JSON Load</strong><span>Loads a local Score JSON file.</span></div>
-                                            <div class="term"><strong>JSON Download</strong><span>Downloads the current score as a JSON file.</span></div>
-                                            <div class="term"><strong>Local Save</strong><span>Temporarily saves the current score to this browser's local storage.</span></div>
-                                            <div class="term"><strong>Local Load</strong><span>Loads a score saved in the same browser.</span></div>
-                                            <div class="term"><strong>Examples</strong><span>Loads a list of test example scores. The current beta version requires an access word.</span></div>
+                                <p>Hello to Otamatonists around the world.</p>
+                                <br>
+                                <div class="accordion-list">
+                                    <details>
+                                        <summary id="about-spred">1.1. About SPRED</summary>
+                                        <div class="detail-body">
+                                            <p>SPRED is a score writing, playback, and practice-assist tool developed for fretless instruments such as the Otamatone.</p>
+                                            <p>You can use it directly in a web page without installing a separate program.</p>
+                                            <ul class="feature-list">
+                                                <li>Load and save score JSON files</li>
+                                                <li>Play piano-roll style scores</li>
+                                                <li>Create and edit scores</li>
+                                                <li>Change score layouts</li>
+                                                <li>Synchronize score playback with YouTube videos</li>
+                                                <li>Pitch and timing evaluation</li>
+                                            </ul>
                                         </div>
-                                        <p class="notice warning">Before loading a JSON file made by someone else, make sure the file is safe. For long-term storage or sharing, use JSON Download rather than Local Save.</p>
-                                    </div>
-                                </details>
-
-                                <details>
-                                    <summary>View</summary>
+                                    </details>
+                                    <details>
+                                        <summary id="recommended-environment">1.2. Recommended Environment</summary>
+                                        <div class="detail-body">
+                                            <ul>
+                                                <li>Development is centered on PC and Chrome.</li>
+                                                <li>Mobile devices support score loading, playback, and limited <a href="#touch-edit">touch editing</a>. Behavior varies by device and browser; a PC is recommended for complex editing.</li>
+                                            </ul>
+                                        </div>
+                                    </details>
+                                    <details>
+                                        <summary id="recommended-specs">1.3. Recommended Specs</summary>
+                                        <div class="detail-body">
+                                            <p>Recommended specs are still being finalized through testing. For now, a PC that can run a recent Chrome-based browser smoothly is recommended.</p>
+                                            <p>Long scores, YouTube sync, and practice mode can be affected by device performance and browser condition.</p>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+                        </details>
+                    </section>
+                    <section class="manual-section" aria-labelledby="top-menu-title">
+                        <details class="chapter-accordion" open>
+                            <summary id="top-menu-title">2. Top Menu</summary>
+                            <div class="detail-body">
+                                <p class="section-intro">The top menu can be divided into the left menu area, center player area, and right YouTube area. Open each item for details.</p>
+                                <details class="section-accordion" open>
+                                    <summary id="left-menu-area">2.1. Left: Menu Area</summary>
                                     <div class="detail-body">
-                                        <img class="menu-image small" src="../resources/cellImage_0_2.jpg" alt="View menu">
-                                        <p>Changes visual score settings.</p>
-                                        <div class="term-list">
-                                            <div class="term"><strong>Zoom</strong><span>Adjusts the overall score scale.</span></div>
-                                            <div class="term"><strong>Speed</strong><span>Adjusts the horizontal width of score cells. Actual playback time and BPM do not change.</span></div>
-                                            <div class="term"><strong>Fullscreen</strong><span>Switches the app to fullscreen.</span></div>
-                                            <div class="term"><strong>Fit Height</strong><span>Adjusts scale so the score fits the current screen height.</span></div>
-                                            <div class="term"><strong>Normal / Reverse</strong><span>Flips the vertical display direction of the score.</span></div>
-                                            <div class="term"><strong>Light / Dark</strong><span>Changes the color theme.</span></div>
-                                            <div class="term"><strong>Text off</strong><span>Hides text on notes. Text in global rows remains visible.</span></div>
+                                        <p class="section-intro">The menu area is used to adjust app settings.</p>
+                                        <img class="menu-image wide" src="../resources/menus.png" alt="SPRED left top menu area">
+                                        <div class="accordion-list">
+                                            <details>
+                                                <summary id="file">File</summary>
+                                                <div class="detail-body">
+                                                    <img class="menu-image small" src="../resources/file.png" alt="File menu">
+                                                    <p>Load or save score files. Score files normally use the <code>.json</code> extension.</p>
+                                                    <div class="term-list">
+                                                        <div class="term"><strong>JSON Load</strong><span>Loads a local Score JSON file.</span></div>
+                                                        <div class="term"><strong>JSON Download</strong><span>Downloads the current score as a JSON file.</span></div>
+                                                        <div class="term"><strong>Local Save</strong><span>Temporarily saves the current score to this browser's local storage.</span></div>
+                                                        <div class="term"><strong>Local Load</strong><span>Loads a score saved in the same browser.</span></div>
+                                                        <div class="term"><strong>Examples</strong><span>Opens the public example list automatically. No access word is required; the beta test list is no longer available.</span></div>
+                                                        <div class="term"><strong>MIDI Import</strong><span>Converts MIDI into a new score. See <a href="#midi-title">MIDI Import (Beta)</a> for assignment and conversion options.</span></div>
+                                                    </div>
+                                                    <p class="notice warning">Before loading a JSON file made by someone else, make sure the file is safe. For long-term storage or sharing, use JSON Download rather than Local Save.</p>
+                                                    <p>Local Save is limited to 3 MiB in this browser and can be lost when browser data is cleared. Use JSON Download for a lasting copy. Operations exceeding 8 MiB of JSON or 10,000 columns require confirmation each time.</p>
+                                                    <details>
+                                                        <summary id="examples">Examples — public scores</summary>
+                                                        <div class="detail-body">
+                                                            <p>Open File → Examples to load the public list. Search with Name / Genre, choose Sort / Order, select a score, and press Load Example. Review the prompt before replacing your score. A failed list or score request preserves the current score; check your connection and try again.</p>
+                                                        </div>
+                                                    </details>
+                                                </div>
+                                            </details>
+                                            <details>
+                                                <summary id="view">View</summary>
+                                                <div class="detail-body">
+                                                    <img class="menu-image small" src="../resources/view.png" alt="View menu">
+                                                    <p>Changes visual score settings.</p>
+                                                    <div class="term-list">
+                                                        <div class="term"><strong>Zoom</strong><span>Adjusts the overall score scale.</span></div>
+                                                        <div class="term"><strong>Speed</strong><span>Adjusts the horizontal width of score cells. Actual playback time and BPM do not change.</span></div>
+                                                        <div class="term"><strong>Fullscreen</strong><span>Switches the app to fullscreen.</span></div>
+                                                        <div class="term"><strong>Fit Height</strong><span>Adjusts scale so the score fits the current screen height.</span></div>
+                                                        <div class="term"><strong>Normal / Reverse</strong><span>Flips the vertical display direction of the score.</span></div>
+                                                        <div class="term"><strong>Light / Dark</strong><span>Changes the color theme.</span></div>
+                                                        <div class="term"><strong>Text off</strong><span>Hides text on notes. Text in global rows remains visible.</span></div>
+                                                    </div>
+                                                </div>
+                                            </details>
+                                            <details>
+                                                <summary id="loop">Loop</summary>
+                                                <div class="detail-body">
+                                                    <img class="menu-image small" src="../resources/loop.png" alt="Loop menu">
+                                                    <p>Select a section of the score and loop it.</p>
+                                                    <div class="term-list">
+                                                        <div class="term"><strong>Loop On / Off</strong><span>Turns looping on or off.</span></div>
+                                                        <div class="term"><strong>Start</strong><span>Sets the start point. The default is the start of the full score.</span></div>
+                                                        <div class="term"><strong>End</strong><span>Sets the end point. The default is the end of the full score.</span></div>
+                                                        <div class="term"><strong>Select Column</strong><span>After selecting this, click a point in the score to change the start or end point.</span></div>
+                                                    </div>
+                                                    <p class="notice warning">Turn Loop On to repeat the Start–End range. Use Select Column and choose a score column to set a boundary. Switching On / Off also takes effect during playback.</p>
+                                                </div>
+                                            </details>
+                                            <details>
+                                                <summary id="edit-mode">Edit Mode</summary>
+                                                <div class="detail-body">
+                                                    <p>Switches to score editing mode. After Edit Mode is turned on, clicking a score cell edits the score using the selected input tool and active track.</p>
+                                                    <p>See <a href="#edit-mode-title">Edit Mode Basics</a> for editing and <a href="#notation-title">Input Symbols and Expressions</a> for notation tools.</p>
+                                                </div>
+                                            </details>
+                                            <details>
+                                                <summary id="track">Track</summary>
+                                                <div class="detail-body">
+                                                    <img class="menu-image small" src="../resources/track.png" alt="Track menu">
+                                                    <p>Selects active tracks. The current version has <code>Basic</code>, <code>Optional</code>, and <code>Extra</code> tracks, each shown in a different color.</p>
+                                                    <ul>
+                                                        <li>Inactive tracks are shown translucent on the screen.</li>
+                                                        <li>Inactive tracks do not sound during playback.</li>
+                                                        <li>Notes on each track are stored independently.</li>
+                                                        <li>If multiple tracks are active, clicking notes can input them to all active tracks at once.</li>
+                                                    </ul>
+                                                </div>
+                                            </details>
+                                            <details>
+                                                <summary id="expand">Expand</summary>
+                                                <div class="detail-body">
+                                                    <img class="menu-image small" src="../resources/expand.png" alt="Expand menu">
+                                                    <p>Changes the score length.</p>
+                                                    <div class="term-list">
+                                                        <div class="term"><strong>Columns</strong><span>Sets the number of columns used for expansion or trimming.</span></div>
+                                                        <div class="term"><strong>Expand Right</strong><span>Adds that many columns to the right.</span></div>
+                                                        <div class="term"><strong>Trim Right</strong><span>Removes the specified number of columns from the right end. If cells would be deleted, review their counts and confirm before proceeding.</span></div>
+                                                    </div>
+                                                    <p class="notice warning">Very long scores can affect device performance. Expanding only as much as needed is recommended.</p>
+                                                </div>
+                                            </details>
+                                            <details>
+                                                <summary id="clear-all">Clear All</summary>
+                                                <div class="detail-body">
+                                                    <p>Keeps the current layout but resets score cells and metadata to a blank 1,000-column score. The first cells of global rows return to their defaults, and Undo history is cleared.</p>
+                                                    <p class="notice warning">Use <code>JSON Download</code> to back up your score before using this.</p>
+                                                </div>
+                                            </details>
                                         </div>
                                     </div>
                                 </details>
-
-                                <details>
-                                    <summary>Loop</summary>
+                                <details class="section-accordion" open>
+                                    <summary id="center-player-area">2.2. Center: Player Area</summary>
                                     <div class="detail-body">
-                                        <img class="menu-image small" src="../resources/cellImage_0_3.jpg" alt="Loop menu">
-                                        <p>Select a section of the score and loop it.</p>
-                                        <div class="term-list">
-                                            <div class="term"><strong>Loop On / Off</strong><span>Turns looping on or off.</span></div>
-                                            <div class="term"><strong>Start</strong><span>Sets the start point. The default is the start of the full score.</span></div>
-                                            <div class="term"><strong>End</strong><span>Sets the end point. The default is the end of the full score.</span></div>
-                                            <div class="term"><strong>Select Column</strong><span>After selecting this, click a point in the score to change the start or end point.</span></div>
-                                        </div>
-                                        <p class="notice warning">This draft manual explains the loop UI. Check the latest test build for the current state of repeated playback behavior.</p>
-                                    </div>
-                                </details>
-
-                                <details>
-                                    <summary>Edit Mode</summary>
-                                    <div class="detail-body">
-                                        <p>Switches to score editing mode. After Edit Mode is turned on, clicking a score cell edits the score using the selected input tool and active track.</p>
-                                        <p>Detailed input methods are explained in later editing sections.</p>
-                                    </div>
-                                </details>
-
-                                <details>
-                                    <summary>Track</summary>
-                                    <div class="detail-body">
-                                        <img class="menu-image small" src="../resources/cellImage_0_4.jpg" alt="Track menu">
-                                        <p>Selects active tracks. The current version has <code>Basic</code>, <code>Optional</code>, and <code>Extra</code> tracks, each shown in a different color.</p>
-                                        <ul>
-                                            <li>Inactive tracks are shown translucent on the screen.</li>
-                                            <li>Inactive tracks do not sound during playback.</li>
-                                            <li>Notes on each track are stored independently.</li>
-                                            <li>If multiple tracks are active, clicking notes can input them to all active tracks at once.</li>
-                                        </ul>
-                                    </div>
-                                </details>
-
-                                <details>
-                                    <summary>Expand</summary>
-                                    <div class="detail-body">
-                                        <img class="menu-image small" src="../resources/cellImage_0_5.jpg" alt="Expand menu">
-                                        <p>Changes the score length.</p>
-                                        <div class="term-list">
-                                            <div class="term"><strong>Columns</strong><span>Sets the number of columns used for expansion or trimming.</span></div>
-                                            <div class="term"><strong>Expand Right</strong><span>Adds that many columns to the right.</span></div>
-                                            <div class="term"><strong>Trim Right</strong><span>Removes unnecessary empty space on the right.</span></div>
-                                        </div>
-                                        <p class="notice warning">Very long scores can affect device performance. Expanding only as much as needed is recommended.</p>
-                                    </div>
-                                </details>
-
-                                <details>
-                                    <summary>Clear All</summary>
-                                    <div class="detail-body">
-                                        <p>Clears the whole score and returns it to the initial default state.</p>
-                                        <p class="notice warning">Use <code>JSON Download</code> to back up your score before using this.</p>
-                                    </div>
-                                </details>
-                            </div>
-                        </div>
-                    </details>
-
-                    <details class="section-accordion" open>
-                        <summary>2.2. Center: Player Area</summary>
-                        <div class="detail-body">
-                            <p class="section-intro">This area works much like a standard music player.</p>
-                            <img class="menu-image wide" src="../resources/cellImage_0_6.jpg" alt="SPRED center player area">
-
-                            <div class="accordion-list">
-                                <details>
-                                    <summary>Playback Controls</summary>
-                                    <div class="detail-body">
-                                        <div class="term-list">
-                                            <div class="term"><strong>Play, Stop</strong><span>Works like a typical media player.</span></div>
-                                            <div class="term"><strong>Seek bar</strong><span>Shows the current progress. You can also drag it to slide through the score.</span></div>
-                                            <div class="term"><strong>Volume, Tone</strong><span>Controls score playback and edit preview volume and tone. Choose one of four waveforms or Piano while stopped or paused; the choice is saved in this browser. Piano prepares and reuses samples required by the current layout. Editing, tone changes and playback are locked during preparation. Press Play after it finishes. On an error or a 60-second timeout, use Retry piano or choose another tone. If samples for a new layout are missing, editing remains available but piano playback stays blocked until preparation succeeds.</span></div>
+                                        <p class="section-intro">This area works much like a standard music player.</p>
+                                        <img class="menu-image wide" src="../resources/player.png" alt="SPRED center player area">
+                                        <div class="accordion-list">
+                                            <details>
+                                                <summary id="playback-controls">Playback Controls</summary>
+                                                <div class="detail-body">
+                                                    <div class="term-list">
+                                                        <div class="term"><strong>Play, Stop</strong><span>Works like a typical media player.</span></div>
+                                                        <div class="term"><strong>Seek bar</strong><span>Shows the current progress. You can also drag it to slide through the score.</span></div>
+                                                        <div class="term"><strong>Volume, Tone</strong><span>Controls score playback and edit preview volume and tone. Choose one of four waveforms or Piano while stopped or paused; the choice is saved in this browser. Piano prepares and reuses samples required by the current layout. Editing, tone changes and playback are locked during preparation. Press Play after it finishes. On an error or a 60-second timeout, use Retry piano or choose another tone. If samples for a new layout are missing, editing remains available but piano playback stays blocked until preparation succeeds.</span></div>
+                                                    </div>
+                                                </div>
+                                            </details>
+                                            <details>
+                                                <summary id="details">Details</summary>
+                                                <div class="detail-body">
+                                                    <img class="menu-image" src="../resources/details.png" alt="Details dialog">
+                                                    <p>Shows and edits score information. Created and updated timestamps are automatically refreshed based on save time and cannot be edited directly.</p>
+                                                    <p>After editing, press <code>Save</code>. Use <code>File</code> -&gt; <code>JSON Download</code> or <code>Local Save</code> to preserve that information.</p>
+                                                </div>
+                                            </details>
+                                            <details>
+                                                <summary id="practice-mode-beta">practice mode (beta)</summary>
+                                                <div class="detail-body">
+                                                    <p>Uses microphone input to measure how well your playing matches the score, helping evaluate pitch and timing.</p>
+                                                    <p>Details are explained in a separate section.</p>
+                                                </div>
+                                            </details>
                                         </div>
                                     </div>
                                 </details>
-
-                                <details>
-                                    <summary>Details</summary>
+                                <details class="section-accordion" open>
+                                    <summary id="right-youtube-area">2.3. Right: YouTube Area</summary>
                                     <div class="detail-body">
-                                        <img class="menu-image" src="../resources/cellImage_0_7.jpg" alt="Details dialog">
-                                        <p>Shows and edits score information. Created and updated timestamps are automatically refreshed based on save time and cannot be edited directly.</p>
-                                        <p>After editing, press <code>Save</code>. Use <code>File</code> -> <code>JSON Download</code> or <code>Local Save</code> to preserve that information.</p>
-                                    </div>
-                                </details>
-
-                                <details>
-                                    <summary>practice mode (beta)</summary>
-                                    <div class="detail-body">
-                                        <p>Uses microphone input to measure how well your playing matches the score, helping evaluate pitch and timing.</p>
-                                        <p>Details are explained in a separate section.</p>
-                                    </div>
-                                </details>
-                            </div>
-                        </div>
-                    </details>
-
-                    <details class="section-accordion" open>
-                        <summary>2.3. Right: YouTube Area</summary>
-                        <div class="detail-body">
-                            <p class="section-intro">This feature links a YouTube video so it can play like accompaniment.</p>
-                            <img class="menu-image youtube-panel" src="../resources/cellImage_0_8.jpg" alt="SPRED right YouTube area">
-
-                            <div class="accordion-list">
-                                <details>
-                                    <summary>YouTube sync</summary>
-                                    <div class="detail-body">
-                                        <div class="term-list">
-                                            <div class="term"><strong>YouTube</strong><span>Opens the video settings when on. Turning it off stops the video and collapses the settings while keeping your settings and score playback. The panel stays open when no link is set or a video error occurs.</span></div>
-                                            <div class="term"><strong>URL or ID</strong><span>Enter a YouTube link or video ID, then press Enter or leave the field to apply. Confirming an empty field removes the video and keeps the panel open. Invalid links are not saved and do not interrupt the current video.</span></div>
-                                            <div class="term"><strong>Offset (ms)</strong><span>Adjusts the video's playback timing against the score. A negative value makes the video play earlier than the score, and a positive value makes it play later. Press Enter or leave the field to apply the position change. This value is saved in the score file.</span></div>
-                                            <div class="term"><strong>Local offset (ms)</strong><span>Adjusts timing for this browser. Use a negative value if YouTube sounds late. It is added to the score Offset and saved separately in this browser. Adjust in 1ms steps within ±5000ms; press Enter or leave the field to save and apply. Enter zero to reset.</span></div>
-                                            <div class="term"><strong>Circular arrow — Sync / Retry</strong><span>When ready, seeks the video to the current score position using both offsets. After a video error, retries loading with the confirmed settings. Disabled while loading or when no video is set. The score position and playing or paused state are preserved.</span></div>
+                                        <p class="section-intro">This feature links a YouTube video so it can play like accompaniment.</p>
+                                        <img class="menu-image youtube-panel" src="../resources/youtube.png" alt="SPRED right YouTube area">
+                                        <div class="accordion-list">
+                                            <details>
+                                                <summary id="youtube-sync">YouTube sync</summary>
+                                                <div class="detail-body">
+                                                    <div class="term-list">
+                                                        <div class="term"><strong>YouTube</strong><span>Opens the video settings when on. Turning it off stops the video and collapses the settings while keeping your settings and score playback. The panel stays open when no link is set or a video error occurs.</span></div>
+                                                        <div class="term"><strong>URL or ID</strong><span>Enter a YouTube link or video ID, then press Enter or leave the field to apply. Confirming an empty field removes the video and keeps the panel open. Invalid links are not saved and do not interrupt the current video.</span></div>
+                                                        <div class="term"><strong>Offset (ms)</strong><span>Adjusts the video's playback timing against the score. A negative value makes the video play earlier than the score, and a positive value makes it play later. Press Enter or leave the field to apply the position change. This value is saved in the score file.</span></div>
+                                                        <div class="term"><strong>Local offset (ms)</strong><span>Adjusts timing for this browser. Use a negative value if YouTube sounds late. It is added to the score Offset and saved separately in this browser. Adjust in 1ms steps within ±5000ms; press Enter or leave the field to save and apply. Enter zero to reset.</span></div>
+                                                        <div class="term"><strong>Circular arrow — Sync / Retry</strong><span>When ready, seeks the video to the current score position using both offsets. After a video error, retries loading with the confirmed settings. Disabled while loading or when no video is set. The score position and playing or paused state are preserved.</span></div>
+                                                    </div>
+                                                    <p>SPRED does not download, store, cache, extract, or redistribute YouTube videos. It uses the official embedded player and follows the score playback position.</p>
+                                                    <p class="notice warning">If you do not use YouTube Premium or an ad blocker, an ad may play before the video. After the ad finishes, the video works like a normal video.</p>
+                                                </div>
+                                            </details>
                                         </div>
-                                        <p>SPRED does not download, store, cache, extract, or redistribute YouTube videos. It uses the official embedded player and follows the score playback position.</p>
-                                        <p class="notice warning">If you do not use YouTube Premium or an ad blocker, an ad may play before the video. After the ad finishes, the video works like a normal video.</p>
                                     </div>
                                 </details>
                             </div>
-                        </div>
-                    </details>
+                        </details>
+                    </section>
+                    <section class="manual-section" aria-labelledby="score-area-title">
+                        <details class="chapter-accordion" open>
+                            <summary id="score-area-title">3. Score Area</summary>
+                            <div class="detail-body">
+                                <p>The score area shows the actual piano-roll score. Labels on the left describe each row, and score cells continue to the right along the time axis.</p>
+                                <img class="menu-image score-view" src="../resources/cellImage_0_9.jpg" alt="SPRED score area">
+                                <div class="accordion-list">
+                                    <details>
+                                        <summary id="screen-structure">3.1. Screen Structure</summary>
+                                        <div class="detail-body">
+                                            <div class="term-list">
+                                                <div class="term"><strong>Row label</strong><span>Displays each row's pitch, global row, gap row, and similar information.</span></div>
+                                                <div class="term"><strong>Score canvas</strong><span>Displays note cells and global cells.</span></div>
+                                                <div class="term"><strong>Playback line</strong><span>Visually indicates the current playback position.</span></div>
+                                                <div class="term"><strong>Scroll area</strong><span>Used to move through long scores horizontally and vertically.</span></div>
+                                            </div>
+                                            <p>The horizontal direction means time flow. The vertical direction means the score's row structure.</p>
+                                        </div>
+                                    </details>
+                                    <details>
+                                        <summary id="row-types">3.2. Row Types</summary>
+                                        <div class="detail-body">
+                                            <div class="term-list">
+                                                <div class="term"><strong>note row</strong><span>A row where actual notes are entered. It corresponds to Otamatone pitch positions.</span></div>
+                                                <div class="term"><strong>global row</strong><span>A row for values that affect the whole score flow, such as BPM, time signature, and dynamics.</span></div>
+                                                <div class="term"><strong>gap row</strong><span>A row used to create visual spacing between pitches. Notes are usually not entered here directly.</span></div>
+                                            </div>
+                                            <p>At first, it is recommended to enter ordinary notes in note rows and only check basic values such as BPM in global rows.</p>
+                                        </div>
+                                    </details>
+                                    <details>
+                                        <summary id="viewing-scores">3.3. Viewing Scores</summary>
+                                        <div class="detail-body">
+                                            <ul>
+                                                <li>Use horizontal scrolling to move through long scores.</li>
+                                                <li>Use vertical scrolling to move between high and low pitches.</li>
+                                                <li>Use <code>Zoom</code>, <code>Speed</code>, and <code>Fit Height</code> in the <code>View</code> menu to adjust the view.</li>
+                                                <li>Use <code>Text off</code> to hide note text and make the score cleaner.</li>
+                                            </ul>
+                                            <p class="notice warning">Very long scores may scroll or render slowly depending on device performance.</p>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+                        </details>
+                    </section>
+                    <section class="manual-section" aria-labelledby="edit-mode-title">
+                        <details class="chapter-accordion" open>
+                            <summary id="edit-mode-title">4. Edit Mode Basics</summary>
+                            <div class="detail-body">
+                                <p>Edit Mode is used to edit score cells directly. If you are creating a score for the first time, start with basic note input, deletion, Undo, and Redo.</p>
+                                <img class="menu-image edit-panel" src="../resources/edit-panel.png" alt="Edit Mode input panel">
+                                <div class="accordion-list">
+                                    <details>
+                                        <summary id="basic-workflow">4.1. Basic Workflow</summary>
+                                        <div class="detail-body">
+                                            <ol>
+                                                <li>Turn on <code>Edit Mode</code>.</li>
+                                                <li>Check the track to edit in the <code>Track</code> menu.</li>
+                                                <li>Select the desired value in the input tool.</li>
+                                                <li>Click a cell in the score area.</li>
+                                                <li>The selected value is written to the current active track's cell.</li>
+                                            </ol>
+                                            <p class="notice warning">If several tracks are active at once, input may be written to several tracks together. Check the Track state before editing.</p>
+                                        </div>
+                                    </details>
+                                    <details>
+                                        <summary id="delete-undo-and-redo">4.2. Delete, Undo, and Redo</summary>
+                                        <div class="detail-body">
+                                            <div class="term-list">
+                                                <div class="term"><strong>Empty input / delete tool</strong><span>Clears the selected cell.</span></div>
+                                                <div class="term"><strong>Delete / Backspace</strong><span>Deletes the selected range or selected cell.</span></div>
+                                                <div class="term"><strong>Undo</strong><span>Reverts the most recent edit.</span></div>
+                                                <div class="term"><strong>Redo</strong><span>Applies an undone edit again.</span></div>
+                                            </div>
+                                            <p>Undo / Redo history is kept only within the current session. It may reset when a new score is loaded or the score structure changes significantly.</p>
+                                        </div>
+                                    </details>
+                                    <details>
+                                        <summary id="range-selection-and-copy">4.3. Range Selection and Copy</summary>
+                                        <div class="detail-body">
+                                            <p>Use <code>Ctrl + drag</code> to select several cells at once.</p>
+                                            <div class="term-list">
+                                                <div class="term"><strong>Ctrl + drag</strong><span>Selects a range of cells.</span></div>
+                                                <div class="term"><strong>Delete / Backspace</strong><span>Deletes the selected cell range.</span></div>
+                                                <div class="term"><strong>Ctrl + C</strong><span>Copies the selected range to the internal clipboard.</span></div>
+                                                <div class="term"><strong>Ctrl + V</strong><span>Pastes the copied range at the current position.</span></div>
+                                                <div class="term"><strong>Ctrl + X</strong><span>Cuts the selected range.</span></div>
+                                            </div>
+                                            <p>A preview rectangle appears before pasting. This copy feature is for SPRED score cells and is not exactly the same as copy / paste in a normal text editor.</p>
+                                        </div>
+                                    </details>
+                                    <details>
+                                        <summary id="touch-edit">4.4. Touch editing and panning</summary>
+                                        <div class="detail-body">
+                                            <p>In Edit Mode, use one finger to edit and two fingers to pan. Enable Eraser to delete with touch. Adding a second finger cancels edits from that gesture and switches to panning. Lift both fingers before starting another action. Use View → Zoom for scaling.</p>
+                                            <p>Touch range selection is not supported. Behavior may vary by mobile device and browser; a PC is recommended for complex editing.</p>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+                        </details>
+                    </section>
+                    <section class="manual-section" aria-labelledby="notation-title">
+                        <details class="chapter-accordion" open>
+                            <summary id="notation-title">5. Input Symbols and Expressions</summary>
+                            <div class="detail-body">
+                                <p>SPRED note cells can contain several symbols for musical expression.</p>
+                                <img class="menu-image edit-panel" src="../resources/edit-panel.png" alt="Input tool panel">
+                                <div class="accordion-list">
+                                    <details>
+                                        <summary id="basic-input">5.1. Basic Input</summary>
+                                        <div class="detail-body">
+                                            <div class="term-list">
+                                                <div class="term"><strong>Basic note</strong><span>Inputs an ordinary note.</span></div>
+                                                <div class="term"><strong>comment</strong><span>Inputs a visible note comment without actual sound.</span></div>
+                                                <div class="term"><strong>custom text</strong><span>Inputs user-defined text into a cell.</span></div>
+                                            </div>
+                                            <img class="menu-image small" src="../resources/default.png" alt="Default input mode selection">
+                                            <p>When creating your first score, start with ordinary notes and simple text input.</p>
+                                        </div>
+                                    </details>
+                                    <details>
+                                        <summary id="long-notes-and-expression-symbols">5.2. Long Notes and Expression Symbols</summary>
+                                        <div class="detail-body">
+                                            <p>Click the <strong>●─● connection icon</strong> beside Long, Gliss and Trem selections are cleared when the button is activated. Pitch and cent settings apply to the note head and every hold token and can be changed while picking. Select two points in either order. The first point sets the row; the second selects only the column, regardless of its vertical position. The leftmost cell becomes the head: an ordinary note without modifiers is preserved; otherwise a new note is created from the row pitch. All remaining cells through the rightmost point are overwritten with the selected <code>-</code> or <code>~</code> (default: <code>-</code>), including comments, tuplets, and modifiers. This affects active tracks; one Undo restores the original contents. Cells outside the range remain unchanged, so existing connections may change meaning or continue the sound further. Gap clicks use ordinary nearby-note correction. The button stays active after each range; click the next two points to continue. Each range is a separate Undo step. Click the button again, press Esc, or right-click to cancel.</p>
+                                            <div class="term-list">
+                                                <div class="term"><strong><code>-</code></strong><span>Used for ordinary long-note connection.</span></div>
+                                                <div class="term"><strong><code>~</code></strong><span>Used for a long-note expression with vibrato.</span></div>
+                                                <div class="term"><strong>gliss marker</strong><span>Represents glissando connection.</span></div>
+                                                <div class="term"><strong>trem marker</strong><span>Used for tremolo expression.</span></div>
+                                                <div class="term"><strong>Pitch</strong><span>Used to make the displayed row and sounding pitch different, or to enter cent-level microtones.</span></div>
+                                            </div>
+                                            <p>Pitch is mainly used for harmonics where finger position and sounding pitch differ, exceptional pitch handling, and microtonal expression.</p>
+                                            <p>Symbols can be combined, but combinations that are difficult to interpret musically may be limited or only partly interpreted.</p>
+                                        </div>
+                                    </details>
+                                    <details>
+                                        <summary id="glissando-input">5.3. Glissando Input</summary>
+                                        <div class="detail-body">
+                                            <p>Glissando connects a start point, optional middle points, and an end point so the pitch slides between them.</p>
+                                            <img class="menu-image gliss-example" src="../resources/cellImage_0_12.jpg" alt="Glissando connection example">
+                                            <div class="term-list">
+                                                <div class="term"><strong>Gliss kind</strong><span>Choose start / -start / curve / end. Press the selected button again to clear it.</span></div>
+                                                <div class="term"><strong>start</strong><span>The point where the glissando starts.</span></div>
+                                                <div class="term"><strong>mid</strong><span>The curve button marks an intermediate point between start and end; multiple points are allowed.</span></div>
+                                                <div class="term"><strong>end</strong><span>The point where the glissando ends.</span></div>
+                                                <div class="term"><strong>Gliss id</strong><span>Markers with the same id are connected as one glissando.</span></div>
+                                            </div>
+                                            <p>When using several glissandos at the same time or placing them close together, use different ids so the connections do not mix.</p>
+                                            <p class="notice warning">Within the same id, the order should naturally follow start - mid - end. If the order is mixed or there is no end, the result may be interpreted differently from your intention.</p>
+                                        </div>
+                                    </details>
+                                    <details>
+                                        <summary id="tuplet-input">5.4. Tuplet Input</summary>
+                                        <div class="detail-body">
+                                            <p>Tuplet divides one cell into several sub-notes to express rhythms such as triplets. Because the input process is more complex than other tools, it is easiest to understand it as making a tuplet value first and then placing it in the score.</p>
+                                            <img class="menu-image compact-panel" src="../resources/tuplet.png" alt="Tuplet input panel">
+                                            <div class="term-list">
+                                                <div class="term"><strong>Tuplet mode</strong><span>Turns Tuplet input mode on or off. In this mode, tuplet-related input takes priority.</span></div>
+                                                <div class="term"><strong>Division</strong><span>Use plets to choose 2–7 subdivisions.</span></div>
+                                                <div class="term"><strong>Insert mode</strong><span>Sets how values are inserted into each slot. The selected basic note, long note, or expression settings may also be reflected.</span></div>
+                                                <div class="term"><strong>Slot</strong><span>Each individual sub-note input field. A note or rest value is placed into the selected slot.</span></div>
+                                                <div class="term"><strong>Select row</strong><span>Click a score row to put that pitch into the current slot.</span></div>
+                                                <div class="term"><strong>Finalize Value</strong><span>Confirms the sub-note structure entered in the slots. After confirming, click a score cell to place the tuplet.</span></div>
+                                            </div>
+                                            <p>The basic order is as follows.</p>
+                                            <ol>
+                                                <li>Turn on <code>Tuplet mode</code>.</li>
+                                                <li>Choose the division count in <code>plets</code>.</li>
+                                                <li>Select the slot to edit.</li>
+                                                <li>Use <code>SELECT ROW</code> or an input tool to fill each slot's note.</li>
+                                                <li>Leave a slot empty when a rest is needed.</li>
+                                                <li>When all slots are set, press <code>Finalize Value</code>.</li>
+                                                <li>Click the desired cell in the score area to input the tuplet.</li>
+                                            </ol>
+                                            <p class="notice warning">A tuplet places several sub-notes inside one cell. When editing an existing tuplet, check the hit area and slot selection more carefully than with ordinary notes.</p>
+                                        </div>
+                                    </details>
+                                    <details>
+                                        <summary id="pitch-input">5.5. Pitch Input</summary>
+                                        <div class="detail-body">
+                                            <p>The Pitch area sets the actual sounding pitch and cent-level adjustment separately, based on the note row you click in the score.</p>
+                                            <div class="term-list">
+                                                <div class="term"><strong>absolutePitch</strong><span>Selects the actual sounding pitch from a note-name dropdown. If empty, the clicked note row's default pitch is used.</span></div>
+                                                <div class="term"><strong>AUTO◇ +2oct</strong><span>Automatically selects a pitch two octaves above the clicked row. Use it when the display position and actual sound differ, such as for harmonic notation.</span></div>
+                                                <div class="term"><strong>microPitch</strong><span>Raises or lowers the current pitch in cents. The allowed range is -100 to 100, with up to one decimal place.</span></div>
+                                            </div>
+                                            <p>The basic input order is as follows.</p>
+                                            <ol>
+                                                <li>Turn on <code>Edit Mode</code>.</li>
+                                                <li>If needed, choose the actual sounding pitch in <code>absolutePitch</code>.</li>
+                                                <li>If a microtone is needed, enter a cent value in <code>microPitch</code>.</li>
+                                                <li>Click the desired note row and cell in the score area.</li>
+                                            </ol>
+                                            <p>For example, if you want the display position to stay on a lower row while the actual sound is a higher harmonic, use <code>absolutePitch</code> or <code>AUTO◇ +2oct</code>. For a note that should be slightly higher or lower than the base pitch, enter a positive or negative cent value in <code>microPitch</code>.</p>
+                                            <p class="notice warning">Pitch modifiers can affect display position, playback pitch, and practice mode judging. If a note sounds different from what you intended, first check whether absolutePitch or microPitch values remain.</p>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+                        </details>
+                    </section>
+                    <section class="manual-section" aria-labelledby="layout-title">
+                        <details class="chapter-accordion" open>
+                            <summary id="layout-title">6. Using Layout</summary>
+                            <div class="detail-body">
+                                <p>Layout controls the score's vertical structure, pitch rows, gap rows, row heights, and related settings.</p>
+                                <img class="menu-image dialog-view" src="../resources/layout.png" alt="Layout dialog">
+                                <div class="accordion-list">
+                                    <details>
+                                        <summary id="what-layout-does">6.1. What Layout Does</summary>
+                                        <div class="detail-body">
+                                            <div class="term-list">
+                                                <div class="term"><strong>Instrument</strong><span>Manages instrument type and string settings.</span></div>
+                                                <div class="term"><strong>Rows</strong><span>Shows and edits the current score row list.</span></div>
+                                                <div class="term"><strong>Preview</strong><span>Previews the layout while editing.</span></div>
+                                                <div class="term"><strong>Add Row</strong><span>Choose note / gap and a height, then use Add Row at Top / Add Row at Bottom.</span></div>
+                                                <div class="term"><strong>Apply</strong><span>Applies the edited layout to the current score.</span></div>
+                                            </div>
+                                            <p>Layout is directly connected to score structure, so it is recommended to start with row height adjustments or checking presets.</p>
+                                            <p>Pitch Shift + / − moves row pitch mappings by one semitone. Review the preview before choosing Apply.</p>
+                                        </div>
+                                    </details>
+                                    <details>
+                                        <summary id="saving-and-loading-presets">6.2. Saving and Loading Presets</summary>
+                                        <div class="detail-body">
+                                            <div class="term-list">
+                                                <div class="term"><strong>New Preset</strong><span>Creates a new preset from the current settings.</span></div>
+                                                <div class="term"><strong>Local Save / Local Load</strong><span>Saves or loads layout presets in the current browser.</span></div>
+                                                <div class="term"><strong>File Save / File Load</strong><span>Saves a layout preset to a file or loads one from a file.</span></div>
+                                            </div>
+                                            <p>Score JSON includes its base layout. Save a customized layout as a separate preset; zoom and scroll position are not saved.</p>
+                                            <p>Layout Local Save / Local Load is separate from score saving. Three slots are shared across scores and instruments in this browser. Loading a score or preset preserves saved slots; Local Save replaces the selected slot. Loading a new score resets the toolbar selection to Default.</p>
+                                        </div>
+                                    </details>
+                                    <details>
+                                        <summary id="notes-and-cautions">6.3. Notes and Cautions</summary>
+                                        <div class="detail-body">
+                                            <ul>
+                                                <li>Deleting rows or changing row types can conflict with existing cells.</li>
+                                                <li>If the structural conflict is large, apply or import may fail.</li>
+                                                <li>If the score looks wrong, first check the layout preset and row structure.</li>
+                                                <li>When uncertain, back up the score with <code>JSON Download</code> before editing the layout.</li>
+                                            </ul>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+                        </details>
+                    </section>
+                    <section class="manual-section" aria-labelledby="practice-title">
+                        <details class="chapter-accordion" open>
+                            <summary id="practice-title">7. Practice Mode Beta</summary>
+                            <div class="detail-body">
+                                <p>Practice Mode Beta uses microphone input to compare your playing with the score and help you check pitch and timing.</p>
+                                <img class="menu-image compact-panel" src="../resources/practice.png" alt="Practice Mode panel">
+                                <div class="accordion-list">
+                                    <details>
+                                        <summary id="how-to-start">7.1. How to Start</summary>
+                                        <div class="detail-body">
+                                            <ol>
+                                                <li>Load the score you want to practice.</li>
+                                                <li>Check the track to practice.</li>
+                                                <li>Press <code>practice mode (beta)</code>.</li>
+                                                <li>Allow microphone permission if the browser asks.</li>
+                                                <li>Use <code>Settings</code> to choose hit effects and separately compensate for input delay (audio/microphone timing mismatch) and output delay (audio/visual timing mismatch).</li>
+                                                <li>Start playback.</li>
+                                            </ol>
+                                            <img class="menu-image sync-dialog" src="../resources/practice-settings.png" alt="Practice Mode Settings: Effects, Display offset, Input Sync">
+                                            <ul>
+                                                <li><code>Effect Setting</code>: Adjusts the intensity of visual effects when playing notes in Practice mode.</li>
+                                                <li><code>Display offset</code>: Adjusts visual timing when output delay causes the sound you hear and the display to fall out of sync. Press <code>Start</code> to run the test, then adjust until the preview note reaches the red line when you hear the beep. Positive values make notes reach the line later.</li>
+                                                <li><code>Input Sync</code>: Compensates for input delay in judging, such as when the microphone detects your playing late even though you play in time with the sound. Make a sound in time with the beep and adjust until the input marker aligns with the center line.</li>
+                                            </ul>
+                                            <p>First align the sound and display with Display offset, then adjust Input Sync using the ±10ms or ±1ms buttons. Effects and both offsets apply and save in this browser immediately, including Reset. There is no Apply button; Close/Escape keeps your changes. Opening Settings pauses the score and YouTube. After adjusting, close the dialog and press Play to resume. The Start/Stop calibration test remains available when effects are off.</p>
+                                            <p>During practice mode, some features such as score loading, editing, and layout changes are locked. This prevents the scoring criteria from changing during practice.</p>
+                                        </div>
+                                    </details>
+                                    <details>
+                                        <summary id="judge-display">7.2. Judge Display</summary>
+                                        <div class="detail-body">
+                                            <p>Detailed criteria can be checked from Rules in the upper-left area of the Practice mode window.</p>
+                                            <div class="term-list">
+                                                <div class="term"><strong>Perfect</strong><span>Pitch and timing match well.</span></div>
+                                                <div class="term"><strong>Ok</strong><span>The result is reasonably close.</span></div>
+                                                <div class="term"><strong>Bad</strong><span>The result is far off.</span></div>
+                                                <div class="term"><strong>Miss</strong><span>The result is outside the judging range.</span></div>
+                                                <div class="term"><strong>COMBO</strong><span>Shows consecutive successful judgments.</span></div>
+                                            </div>
+                                            <p>The result window shows pitch accuracy, timing accuracy, total score, max combo, and the count of each judgment.</p>
+                                        </div>
+                                    </details>
+                                    <details>
+                                        <summary id="if-detection-seems-wrong">7.3. If Detection Seems Wrong</summary>
+                                        <div class="detail-body">
+                                            <ul>
+                                                <li>Test in a quiet place.</li>
+                                                <li>Check that the browser is using the correct microphone.</li>
+                                                <li>Very quiet sound or background noise can interfere with pitch detection.</li>
+                                                <li>If speaker sound enters the microphone loudly, judging may become unstable.</li>
+                                            </ul>
+                                            <h4>7.3.1. Detection issue: harmonic overtones</h4>
+                                            <p>Some microphones or laptop input devices may transmit harmonic overtones more strongly than the Otamatone's fundamental pitch. In this case, Practice Mode may recognize the sound as one octave higher than the actual pitch, or as another overtone. This may not be fully fixable from the app side. The settings below may improve detection, but they may have no effect depending on the device.</p>
+                                            <ol>
+                                                <li>In Windows, open <code>Settings &gt; System &gt; Sound &gt; Input &gt; your microphone</code> and turn <code>Audio enhancements</code> off.</li>
+                                                <li>On older settings screens, open <code>Control Panel &gt; Sound &gt; Recording &gt; Microphone &gt; Properties</code>, then check the <code>Enhancements</code> or <code>Advanced</code> tab for options such as <code>Disable all enhancements</code> or <code>Enable audio enhancements</code>.</li>
+                                                <li>If options such as <code>Microphone Boost</code>, <code>AGC</code>, <code>Auto Gain</code>, or <code>Automatic Gain Control</code> are available, try turning them off or lowering them.</li>
+                                                <li>If the input volume is too high, the sound may distort or overtones may be detected more strongly. Start by testing around 70 to 90 instead of maximum volume.</li>
+                                                <li>Voice-call processing such as <code>Noise Suppression</code>, <code>Voice Focus</code>, <code>Voice Isolation</code>, or <code>Echo Cancellation</code> can distort instrument sounds, so try turning those options off.</li>
+                                                <li>Also check whether apps such as Realtek Audio Console, Waves MaxxAudio, Nahimic, Logitech G Hub, NVIDIA Broadcast, Discord, Steam, or Teams have separate microphone enhancement or automatic volume options enabled.</li>
+                                                <li>Try moving the microphone slightly away from the instrument, or place it a little off-axis instead of directly in front of the sound source.</li>
+                                            </ol>
+                                            <p class="notice warning">These are recommended checks to reduce extra processing on the input signal. If a specific microphone transmits overtones more clearly than the fundamental pitch, Practice Mode may still misdetect the pitch even after changing these settings.</p>
+                                            <p class="notice warning">Practice Mode Beta is a simple practice aid, not a game with strict judging. Results may be inaccurate.</p>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+                        </details>
+                    </section>
+                    <section class="manual-section" aria-labelledby="midi-title">
+                        <details class="chapter-accordion" open>
+                            <summary id="midi-title">8. MIDI Import (Beta)</summary>
+                            <div class="detail-body">
+                                <p>Convert a MIDI file into a new score. It replaces rather than appends to the current score; save any work with JSON Download first.</p>
+                                <img class="menu-image dialog-view" src="../resources/midi-import.png" alt="MIDI Import (Beta)">
+                                <details>
+                                    <summary id="midi-convert">8.1. File, assignment, and conversion</summary>
+                                    <div class="detail-body">
+                                        <ol>
+                                            <li>Open File → MIDI Import → Choose MIDI file and select a .mid / .midi file.</li>
+                                            <li>Choose Keep current layout or Full MIDI range (0–127), and String if multiple strings are available. Steps per beat (SPB) is the number of cells per beat; the default is 4.</li>
+                                            <li>Select a Basic / Optional / Extra target on the right, then a MIDI part on the left. Assign up to three parts, one per target. Drum parts are unavailable. Release an assignment before moving it to another target.</li>
+                                            <li>Press Convert and review the result. If confirmation is required for excluded pitches or a large score, review it before selecting Continue.</li>
+                                            <li>When ready, press Import to apply the new score. Changing settings or assignments requires another Convert.</li>
+                                        </ol>
+                                    </div>
+                                </details>
+                                <details>
+                                    <summary id="midi-options">8.2. Options and conversion scope</summary>
+                                    <div class="detail-body">
+                                        <p>Group by defaults to Instrument. If an exported file has incorrect or split instruments, try Original track. Changing this setting resets assignments and conversion results.</p>
+                                        <p>Pitches missing from the current layout are excluded after confirmation. Full MIDI range covers pitches 0–127. Timing is converted to cells and tuplets; original notation, instrument sounds, and Pitch Bend are not reproduced.</p>
+                                        <p>SMF Format 0/1 with PPQ timing is supported; Format 2 and SMPTE timing are not. Compatibility with diverse DAW exports and performed MIDI remains under Beta testing.</p>
+                                    </div>
+                                </details>
+                                <details>
+                                    <summary id="midi-errors">8.3. Cancellation, errors, and saving</summary>
+                                    <div class="detail-body">
+                                        <p>Selecting a file or pressing Convert does not replace the current score. Cancellation or failure before Import preserves it. Cancel work stops ongoing processing. If output fails after Import, the new score remains; use File → Retry MIDI output. Use Retry piano for piano preparation failures.</p>
+                                        <p>After conversion, edit the score information in Details and save with JSON Download. The original MIDI file is not modified.</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </details>
+                    </section>
+                    <section class="manual-section" aria-labelledby="terms-title">
+                        <details class="chapter-accordion" open>
+                            <summary id="terms-title">9. Glossary</summary>
+                            <div class="detail-body">
+                                <p>Here are short explanations of terms that appear repeatedly in the app.</p>
+                                <div class="term-list">
+                                    <div class="term"><strong>Score JSON</strong><span>A JSON file that stores SPRED score data.</span></div>
+                                    <div class="term"><strong>cell</strong><span>One square in the score.</span></div>
+                                    <div class="term"><strong>note cell</strong><span>A cell that contains an actual note or performance symbol.</span></div>
+                                    <div class="term"><strong>global cell</strong><span>A cell for values that affect the whole flow, such as BPM, time signature, and dynamics.</span></div>
+                                    <div class="term"><strong>track</strong><span>A score layer divided into basic, optional, and extra.</span></div>
+                                    <div class="term"><strong>layout</strong><span>Information that defines score row structure, row height, and pitch placement.</span></div>
+                                    <div class="term"><strong>preset</strong><span>A layout setting that can be saved and loaded again.</span></div>
+                                    <div class="term"><strong>tick</strong><span>The internal unit SPRED uses to count time positions.</span></div>
+                                    <div class="term"><strong>BPM</strong><span>Beats per minute.</span></div>
+                                    <div class="term"><strong>offset</strong><span>A time difference used to align a video or input timing with the score.</span></div>
+                                    <div class="term"><strong>manifest</strong><span>Information that describes the score list in the example database.</span></div>
+                                    <div class="term"><strong>practice mode</strong><span>A beta feature that displays practice judgments using microphone input.</span></div>
+                                </div>
+                            </div>
+                        </details>
+                    </section>
+                    <section class="manual-section" aria-labelledby="security-title">
+                        <details class="chapter-accordion" open>
+                            <summary id="security-title">10. Security and Privacy</summary>
+                            <div class="detail-body">
+                                <div class="accordion-list">
+                                    <details>
+                                        <summary id="be-careful-with-personal-information">10.1. Be Careful with Personal Information</summary>
+                                        <div class="detail-body">
+                                            <ul>
+                                                <li>Do not put sensitive personal information in score metadata or comments.</li>
+                                                <li>On shared PCs, avoid using <code>Local Save</code> or clear browser data after testing.</li>
+                                                <li>Data saved in local storage may be visible to the same browser user.</li>
+                                            </ul>
+                                        </div>
+                                    </details>
+                                    <details>
+                                        <summary id="files-and-permitted-use">10.2. Files and permitted use</summary>
+                                        <div class="detail-body">
+                                            <p>Use score files from trusted sources. The app does not provide public score uploads or sharing. Do not share, post, or distribute copyrighted scores or score data; use them for personal practice only within the permitted scope. See the app’s Info notice for details.</p>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+                        </details>
+                    </section>
                 </div>
-            </details>
-        </section>
-
-        <section class="manual-section" aria-labelledby="score-area-title">
-            <details class="chapter-accordion" open>
-                <summary id="score-area-title">3. Score Area</summary>
-                <div class="detail-body">
-                    <p>The score area shows the actual piano-roll score. Labels on the left describe each row, and score cells continue to the right along the time axis.</p>
-                    <img class="menu-image score-view" src="../resources/cellImage_0_9.jpg" alt="SPRED score area">
-
-                    <div class="accordion-list">
-                        <details>
-                            <summary>3.1. Screen Structure</summary>
-                            <div class="detail-body">
-                                <div class="term-list">
-                                    <div class="term"><strong>Row label</strong><span>Displays each row's pitch, global row, gap row, and similar information.</span></div>
-                                    <div class="term"><strong>Score canvas</strong><span>Displays note cells and global cells.</span></div>
-                                    <div class="term"><strong>Playback line</strong><span>Visually indicates the current playback position.</span></div>
-                                    <div class="term"><strong>Scroll area</strong><span>Used to move through long scores horizontally and vertically.</span></div>
-                                </div>
-                                <p>The horizontal direction means time flow. The vertical direction means the score's row structure.</p>
-                            </div>
-                        </details>
-
-                        <details>
-                            <summary>3.2. Row Types</summary>
-                            <div class="detail-body">
-                                <div class="term-list">
-                                    <div class="term"><strong>note row</strong><span>A row where actual notes are entered. It corresponds to Otamatone pitch positions.</span></div>
-                                    <div class="term"><strong>global row</strong><span>A row for values that affect the whole score flow, such as BPM, time signature, and dynamics.</span></div>
-                                    <div class="term"><strong>gap row</strong><span>A row used to create visual spacing between pitches. Notes are usually not entered here directly.</span></div>
-                                </div>
-                                <p>At first, it is recommended to enter ordinary notes in note rows and only check basic values such as BPM in global rows.</p>
-                            </div>
-                        </details>
-
-                        <details>
-                            <summary>3.3. Viewing Scores</summary>
-                            <div class="detail-body">
-                                <ul>
-                                    <li>Use horizontal scrolling to move through long scores.</li>
-                                    <li>Use vertical scrolling to move between high and low pitches.</li>
-                                    <li>Use <code>Zoom</code>, <code>Speed</code>, and <code>Fit Height</code> in the <code>View</code> menu to adjust the view.</li>
-                                    <li>Use <code>Text off</code> to hide note text and make the score cleaner.</li>
-                                </ul>
-                                <p class="notice warning">Very long scores may scroll or render slowly depending on device performance.</p>
-                            </div>
-                        </details>
-                    </div>
-                </div>
-            </details>
-        </section>
-
-        <section class="manual-section" aria-labelledby="edit-mode-title">
-            <details class="chapter-accordion" open>
-                <summary id="edit-mode-title">4. Edit Mode Basics</summary>
-                <div class="detail-body">
-                    <p>Edit Mode is used to edit score cells directly. If you are creating a score for the first time, start with basic note input, deletion, Undo, and Redo.</p>
-                    <img class="menu-image edit-panel" src="../resources/cellImage_0_10.jpg" alt="Edit Mode input panel">
-
-                    <div class="accordion-list">
-                        <details>
-                            <summary>4.1. Basic Workflow</summary>
-                            <div class="detail-body">
-                                <ol>
-                                    <li>Turn on <code>Edit Mode</code>.</li>
-                                    <li>Check the track to edit in the <code>Track</code> menu.</li>
-                                    <li>Select the desired value in the input tool.</li>
-                                    <li>Click a cell in the score area.</li>
-                                    <li>The selected value is written to the current active track's cell.</li>
-                                </ol>
-                                <p class="notice warning">If several tracks are active at once, input may be written to several tracks together. Check the Track state before editing.</p>
-                            </div>
-                        </details>
-
-                        <details>
-                            <summary>4.2. Delete, Undo, and Redo</summary>
-                            <div class="detail-body">
-                                <div class="term-list">
-                                    <div class="term"><strong>Empty input / delete tool</strong><span>Clears the selected cell.</span></div>
-                                    <div class="term"><strong>Delete / Backspace</strong><span>Deletes the selected range or selected cell.</span></div>
-                                    <div class="term"><strong>Undo</strong><span>Reverts the most recent edit.</span></div>
-                                    <div class="term"><strong>Redo</strong><span>Applies an undone edit again.</span></div>
-                                </div>
-                                <p>Undo / Redo history is kept only within the current session. It may reset when a new score is loaded or the score structure changes significantly.</p>
-                            </div>
-                        </details>
-
-                        <details>
-                            <summary>4.3. Range Selection and Copy</summary>
-                            <div class="detail-body">
-                                <p>Use <code>Ctrl + drag</code> to select several cells at once.</p>
-                                <div class="term-list">
-                                    <div class="term"><strong>Ctrl + drag</strong><span>Selects a range of cells.</span></div>
-                                    <div class="term"><strong>Delete / Backspace</strong><span>Deletes the selected cell range.</span></div>
-                                    <div class="term"><strong>Ctrl + C</strong><span>Copies the selected range to the internal clipboard.</span></div>
-                                    <div class="term"><strong>Ctrl + V</strong><span>Pastes the copied range at the current position.</span></div>
-                                    <div class="term"><strong>Ctrl + X</strong><span>Cuts the selected range.</span></div>
-                                </div>
-                                <p>A preview rectangle appears before pasting. This copy feature is for SPRED score cells and is not exactly the same as copy / paste in a normal text editor.</p>
-                            </div>
-                        </details>
-                    </div>
-                </div>
-            </details>
-        </section>
-
-        <section class="manual-section" aria-labelledby="notation-title">
-            <details class="chapter-accordion" open>
-                <summary id="notation-title">5. Input Symbols and Expressions</summary>
-                <div class="detail-body">
-                    <p>SPRED note cells can contain several symbols for musical expression.</p>
-                    <img class="menu-image edit-panel" src="../resources/cellImage_0_10.jpg" alt="Input tool panel">
-
-                    <div class="accordion-list">
-                        <details>
-                            <summary>5.1. Basic Input</summary>
-                            <div class="detail-body">
-                                <div class="term-list">
-                                    <div class="term"><strong>Basic note</strong><span>Inputs an ordinary note.</span></div>
-                                    <div class="term"><strong>comment</strong><span>Inputs a visible note comment without actual sound.</span></div>
-                                    <div class="term"><strong>custom text</strong><span>Inputs user-defined text into a cell.</span></div>
-                                </div>
-                                <img class="menu-image small" src="../resources/cellImage_0_11.jpg" alt="Default input mode selection">
-                                <p>When creating your first score, start with ordinary notes and simple text input.</p>
-                            </div>
-                        </details>
-
-                        <details>
-                            <summary>5.2. Long Notes and Expression Symbols</summary>
-                            <div class="detail-body">
-                                <p>Click the <strong>●─● connection icon</strong> beside Long, Gliss and Trem selections are cleared when the button is activated. Pitch and cent settings apply to the note head and every hold token and can be changed while picking. Select two points in either order. The first point sets the row; the second selects only the column, regardless of its vertical position. The leftmost cell becomes the head: an ordinary note without modifiers is preserved; otherwise a new note is created from the row pitch. All remaining cells through the rightmost point are overwritten with the selected <code>-</code> or <code>~</code> (default: <code>-</code>), including comments, tuplets, and modifiers. This affects active tracks; one Undo restores the original contents. Cells outside the range remain unchanged, so existing connections may change meaning or continue the sound further. Gap clicks use ordinary nearby-note correction. The button stays active after each range; click the next two points to continue. Each range is a separate Undo step. Click the button again, press Esc, or right-click to cancel.</p>
-                                <div class="term-list">
-                                    <div class="term"><strong><code>-</code></strong><span>Used for ordinary long-note connection.</span></div>
-                                    <div class="term"><strong><code>~</code></strong><span>Used for a long-note expression with vibrato.</span></div>
-                                    <div class="term"><strong>gliss marker</strong><span>Represents glissando connection.</span></div>
-                                    <div class="term"><strong>trem marker</strong><span>Used for tremolo expression.</span></div>
-                                    <div class="term"><strong>Pitch</strong><span>Used to make the displayed row and sounding pitch different, or to enter cent-level microtones.</span></div>
-                                </div>
-                                <p>Pitch is mainly used for harmonics where finger position and sounding pitch differ, exceptional pitch handling, and microtonal expression.</p>
-                                <p>Symbols can be combined, but combinations that are difficult to interpret musically may be limited or only partly interpreted.</p>
-                            </div>
-                        </details>
-
-                        <details>
-                            <summary>5.3. Glissando Input</summary>
-                            <div class="detail-body">
-                                <p>Glissando connects a start point, optional middle points, and an end point so the pitch slides between them.</p>
-                                <img class="menu-image gliss-example" src="../resources/cellImage_0_12.jpg" alt="Glissando connection example">
-                                <div class="term-list">
-                                    <div class="term"><strong>Gliss kind</strong><span>Selects the role of the gliss marker. The basic flow is start - mid - end.</span></div>
-                                    <div class="term"><strong>start</strong><span>The point where the glissando starts.</span></div>
-                                    <div class="term"><strong>mid</strong><span>A middle point between start and end. You can place several if needed.</span></div>
-                                    <div class="term"><strong>end</strong><span>The point where the glissando ends.</span></div>
-                                    <div class="term"><strong>Gliss id</strong><span>Markers with the same id are connected as one glissando.</span></div>
-                                </div>
-                                <p>When using several glissandos at the same time or placing them close together, use different ids so the connections do not mix.</p>
-                                <p class="notice warning">Within the same id, the order should naturally follow start - mid - end. If the order is mixed or there is no end, the result may be interpreted differently from your intention.</p>
-                            </div>
-                        </details>
-
-                        <details>
-                            <summary>5.4. Tuplet Input</summary>
-                            <div class="detail-body">
-                                <p>Tuplet divides one cell into several sub-notes to express rhythms such as triplets. Because the input process is more complex than other tools, it is easiest to understand it as making a tuplet value first and then placing it in the score.</p>
-                                <img class="menu-image compact-panel" src="../resources/cellImage_0_13.jpg" alt="Tuplet input panel">
-                                <div class="term-list">
-                                    <div class="term"><strong>Tuplet mode</strong><span>Turns Tuplet input mode on or off. In this mode, tuplet-related input takes priority.</span></div>
-                                    <div class="term"><strong>Division</strong><span>Sets how many sub-notes one cell is divided into. For example, 3 is used for triplet-type input.</span></div>
-                                    <div class="term"><strong>Insert mode</strong><span>Sets how values are inserted into each slot. The selected basic note, long note, or expression settings may also be reflected.</span></div>
-                                    <div class="term"><strong>Slot</strong><span>Each individual sub-note input field. A note or rest value is placed into the selected slot.</span></div>
-                                    <div class="term"><strong>Select row</strong><span>Click a score row to put that pitch into the current slot.</span></div>
-                                    <div class="term"><strong>Finalize Value</strong><span>Confirms the sub-note structure entered in the slots. After confirming, click a score cell to place the tuplet.</span></div>
-                                </div>
-                                <p>The basic order is as follows.</p>
-                                <ol>
-                                    <li>Turn on <code>Tuplet mode</code>.</li>
-                                    <li>Choose the division count in <code>Division</code>.</li>
-                                    <li>Select the slot to edit.</li>
-                                    <li>Use <code>Select row</code> or an input tool to fill each slot's note.</li>
-                                    <li>Leave a slot empty when a rest is needed.</li>
-                                    <li>When all slots are set, press <code>Finalize Value</code>.</li>
-                                    <li>Click the desired cell in the score area to input the tuplet.</li>
-                                </ol>
-                                <p class="notice warning">A tuplet places several sub-notes inside one cell. When editing an existing tuplet, check the hit area and slot selection more carefully than with ordinary notes.</p>
-                            </div>
-                        </details>
-
-                        <details>
-                            <summary>5.5. Pitch Input</summary>
-                            <div class="detail-body">
-                                <p>The Pitch area sets the actual sounding pitch and cent-level adjustment separately, based on the note row you click in the score.</p>
-                                <div class="term-list">
-                                    <div class="term"><strong>absolutePitch</strong><span>Selects the actual sounding pitch from a note-name dropdown. If empty, the clicked note row's default pitch is used.</span></div>
-                                    <div class="term"><strong>AUTO◇ +2oct</strong><span>Automatically selects a pitch two octaves above the clicked row. Use it when the display position and actual sound differ, such as for harmonic notation.</span></div>
-                                    <div class="term"><strong>microPitch</strong><span>Raises or lowers the current pitch in cents. The allowed range is -100 to 100, with up to one decimal place.</span></div>
-                                </div>
-                                <p>The basic input order is as follows.</p>
-                                <ol>
-                                    <li>Turn on <code>Edit Mode</code>.</li>
-                                    <li>If needed, choose the actual sounding pitch in <code>absolutePitch</code>.</li>
-                                    <li>If a microtone is needed, enter a cent value in <code>microPitch</code>.</li>
-                                    <li>Click the desired note row and cell in the score area.</li>
-                                </ol>
-                                <p>For example, if you want the display position to stay on a lower row while the actual sound is a higher harmonic, use <code>absolutePitch</code> or <code>AUTO◇ +2oct</code>. For a note that should be slightly higher or lower than the base pitch, enter a positive or negative cent value in <code>microPitch</code>.</p>
-                                <p class="notice warning">Pitch modifiers can affect display position, playback pitch, and practice mode judging. If a note sounds different from what you intended, first check whether absolutePitch or microPitch values remain.</p>
-                            </div>
-                        </details>
-                    </div>
-                </div>
-            </details>
-        </section>
-
-        <section class="manual-section" aria-labelledby="layout-title">
-            <details class="chapter-accordion" open>
-                <summary id="layout-title">6. Using Layout</summary>
-                <div class="detail-body">
-                    <p>Layout controls the score's vertical structure, pitch rows, gap rows, row heights, and related settings.</p>
-                    <img class="menu-image dialog-view" src="../resources/cellImage_0_14.jpg" alt="Layout dialog">
-
-                    <div class="accordion-list">
-                        <details>
-                            <summary>6.1. What Layout Does</summary>
-                            <div class="detail-body">
-                                <div class="term-list">
-                                    <div class="term"><strong>Instrument</strong><span>Manages instrument type and string settings.</span></div>
-                                    <div class="term"><strong>Rows</strong><span>Shows and edits the current score row list.</span></div>
-                                    <div class="term"><strong>Preview</strong><span>Previews the layout while editing.</span></div>
-                                    <div class="term"><strong>Add Row</strong><span>Adds a note row or gap row.</span></div>
-                                    <div class="term"><strong>Apply</strong><span>Applies the edited layout to the current score.</span></div>
-                                </div>
-                                <p>Layout is directly connected to score structure, so it is recommended to start with row height adjustments or checking presets.</p>
-                            </div>
-                        </details>
-
-                        <details>
-                            <summary>6.2. Saving and Loading Presets</summary>
-                            <div class="detail-body">
-                                <div class="term-list">
-                                    <div class="term"><strong>New Preset</strong><span>Creates a new preset from the current settings.</span></div>
-                                    <div class="term"><strong>Local Save / Local Load</strong><span>Saves or loads layout presets in the current browser.</span></div>
-                                    <div class="term"><strong>File Save / File Load</strong><span>Saves a layout preset to a file or loads one from a file.</span></div>
-                                </div>
-                                <p>Score files store the base layout, while user layout customizations are managed as separate presets.</p>
-                            </div>
-                        </details>
-
-                        <details>
-                            <summary>6.3. Notes and Cautions</summary>
-                            <div class="detail-body">
-                                <ul>
-                                    <li>Deleting rows or changing row types can conflict with existing cells.</li>
-                                    <li>If the structural conflict is large, apply or import may fail.</li>
-                                    <li>If the score looks wrong, first check the layout preset and row structure.</li>
-                                    <li>When uncertain, back up the score with <code>JSON Download</code> before editing the layout.</li>
-                                </ul>
-                            </div>
-                        </details>
-                    </div>
-                </div>
-            </details>
-        </section>
-
-        <section class="manual-section" aria-labelledby="practice-title">
-            <details class="chapter-accordion" open>
-                <summary id="practice-title">7. Practice Mode Beta</summary>
-                <div class="detail-body">
-                    <p>Practice Mode Beta uses microphone input to compare your playing with the score and help you check pitch and timing.</p>
-                    <img class="menu-image compact-panel" src="../resources/cellImage_0_15.jpg" alt="Practice Mode panel">
-
-                    <div class="accordion-list">
-                        <details>
-                            <summary>7.1. How to Start</summary>
-                            <div class="detail-body">
-                                <ol>
-                                    <li>Load the score you want to practice.</li>
-                                    <li>Check the track to practice.</li>
-                                    <li>Press <code>practice mode (beta)</code>.</li>
-                                    <li>Allow microphone permission if the browser asks.</li>
-                                    <li>Use <code>Settings</code> to choose hit effects and separately compensate for input delay (audio/microphone timing mismatch) and output delay (audio/visual timing mismatch).</li>
-                                    <li>Start playback.</li>
-                                </ol>
-                                <img class="menu-image sync-dialog" src="../resources/practice-settings.png" alt="Practice Mode Settings: Effects, Display offset, Input Sync">
-                                <p>Bad/Miss also display a light strip matching their judgment text color. Bright impact points and new sparks are reserved for Perfect/Ok; Bad/Miss show only the gradient, even in glow mode.</p>
-                                <p>The <code>Effect Setting</code> slider selects <code>glow</code> (a rightward gradient, bright impact point, and gently spreading sparks), <code>simple</code> (gradient only), or <code>off</code> (no hit effects). Glow is the default. Each Perfect/Ok refreshes the light, which fades smoothly. Sparks move independently for 800–1200ms and overlap with later hits. Long notes use the same effect as other notes. Off preserves judgment text, the input dot, and scoring.</p>
-                                <ul>
-                                    <li><code>Display offset</code>: Adjusts visual timing when output delay causes the sound you hear and the display to fall out of sync. Press <code>Start</code> to run the test, then adjust until the preview note reaches the red line when you hear the beep. Positive values make notes reach the line later.</li>
-                                    <li><code>Input Sync</code>: Compensates for input delay in judging, such as when the microphone detects your playing late even though you play in time with the sound. Make a sound in time with the beep and adjust until the input marker aligns with the center line.</li>
-                                </ul>
-                                <p>First align the sound and display with Display offset, then adjust Input Sync using the ±10ms or ±1ms buttons. Effects and both offsets apply and save in this browser immediately, including Reset. There is no Apply button; Close/Escape keeps your changes. Opening Settings pauses the score and YouTube. After adjusting, close the dialog and press Play to resume. The Start/Stop calibration test remains available when effects are off.</p>
-                                <p>During practice mode, some features such as score loading, editing, and layout changes are locked. This prevents the scoring criteria from changing during practice.</p>
-                            </div>
-                        </details>
-
-                        <details>
-                            <summary>7.2. Judge Display</summary>
-                            <div class="detail-body">
-                                <p>Detailed criteria can be checked from Rules in the upper-left area of the Practice mode window.</p>
-                                <div class="term-list">
-                                    <div class="term"><strong>Perfect</strong><span>Pitch and timing match well.</span></div>
-                                    <div class="term"><strong>Ok</strong><span>The result is reasonably close.</span></div>
-                                    <div class="term"><strong>Bad</strong><span>The result is far off.</span></div>
-                                    <div class="term"><strong>Miss</strong><span>The result is outside the judging range.</span></div>
-                                    <div class="term"><strong>COMBO</strong><span>Shows consecutive successful judgments.</span></div>
-                                </div>
-                                <p>The result window shows pitch accuracy, timing accuracy, total score, max combo, and the count of each judgment.</p>
-                            </div>
-                        </details>
-
-                        <details>
-                            <summary>7.3. If Detection Seems Wrong</summary>
-                            <div class="detail-body">
-                                <ul>
-                                    <li>Test in a quiet place.</li>
-                                    <li>Check that the browser is using the correct microphone.</li>
-                                    <li>Very quiet sound or background noise can interfere with pitch detection.</li>
-                                    <li>If speaker sound enters the microphone loudly, judging may become unstable.</li>
-                                </ul>
-                                <h4>7.3.1. Detection issue: harmonic overtones</h4>
-                                <p>Some microphones or laptop input devices may transmit harmonic overtones more strongly than the Otamatone's fundamental pitch. In this case, Practice Mode may recognize the sound as one octave higher than the actual pitch, or as another overtone. This may not be fully fixable from the app side. The settings below may improve detection, but they may have no effect depending on the device.</p>
-                                <ol>
-                                    <li>In Windows, open <code>Settings &gt; System &gt; Sound &gt; Input &gt; your microphone</code> and turn <code>Audio enhancements</code> off.</li>
-                                    <li>On older settings screens, open <code>Control Panel &gt; Sound &gt; Recording &gt; Microphone &gt; Properties</code>, then check the <code>Enhancements</code> or <code>Advanced</code> tab for options such as <code>Disable all enhancements</code> or <code>Enable audio enhancements</code>.</li>
-                                    <li>If options such as <code>Microphone Boost</code>, <code>AGC</code>, <code>Auto Gain</code>, or <code>Automatic Gain Control</code> are available, try turning them off or lowering them.</li>
-                                    <li>If the input volume is too high, the sound may distort or overtones may be detected more strongly. Start by testing around 70 to 90 instead of maximum volume.</li>
-                                    <li>Voice-call processing such as <code>Noise Suppression</code>, <code>Voice Focus</code>, <code>Voice Isolation</code>, or <code>Echo Cancellation</code> can distort instrument sounds, so try turning those options off.</li>
-                                    <li>Also check whether apps such as Realtek Audio Console, Waves MaxxAudio, Nahimic, Logitech G Hub, NVIDIA Broadcast, Discord, Steam, or Teams have separate microphone enhancement or automatic volume options enabled.</li>
-                                    <li>Try moving the microphone slightly away from the instrument, or place it a little off-axis instead of directly in front of the sound source.</li>
-                                </ol>
-                                <p class="notice warning">These are recommended checks to reduce extra processing on the input signal. If a specific microphone transmits overtones more clearly than the fundamental pitch, Practice Mode may still misdetect the pitch even after changing these settings.</p>
-                                <p class="notice warning">Practice Mode Beta is a simple practice aid, not a game with strict judging. Results may be inaccurate.</p>
-                            </div>
-                        </details>
-                    </div>
-                </div>
-            </details>
-        </section>
-
-        <section class="manual-section" aria-labelledby="security-title">
-            <details class="chapter-accordion" open>
-                <summary id="security-title">8. Security and Privacy</summary>
-                <div class="detail-body">
-                    <div class="accordion-list">
-                        <details>
-                            <summary>8.1. Be Careful with Personal Information</summary>
-                            <div class="detail-body">
-                                <ul>
-                                    <li>Do not put sensitive personal information in score metadata or comments.</li>
-                                    <li>On shared PCs, avoid using <code>Local Save</code> or clear browser data after testing.</li>
-                                    <li>Data saved in local storage may be visible to the same browser user.</li>
-                                </ul>
-                            </div>
-                        </details>
-
-                        <details>
-                            <summary>8.2. Files and Access Words</summary>
-                            <div class="detail-body">
-                                <ul>
-                                    <li>When using a JSON file from someone else, make sure it comes from a trusted source.</li>
-                                    <li>It is also a good idea to ask an expert or AI agent to help inspect it for safety.</li>
-                                </ul>
-                            </div>
-                        </details>
-                    </div>
-                </div>
-            </details>
-        </section>
-
-        <section class="manual-section" aria-labelledby="terms-title">
-            <details class="chapter-accordion" open>
-                <summary id="terms-title">10. Glossary</summary>
-                <div class="detail-body">
-                    <p>Here are short explanations of terms that appear repeatedly in the app.</p>
-                    <div class="term-list">
-                        <div class="term"><strong>Score JSON</strong><span>A JSON file that stores SPRED score data.</span></div>
-                        <div class="term"><strong>cell</strong><span>One square in the score.</span></div>
-                        <div class="term"><strong>note cell</strong><span>A cell that contains an actual note or performance symbol.</span></div>
-                        <div class="term"><strong>global cell</strong><span>A cell for values that affect the whole flow, such as BPM, time signature, and dynamics.</span></div>
-                        <div class="term"><strong>track</strong><span>A score layer divided into basic, optional, and extra.</span></div>
-                        <div class="term"><strong>layout</strong><span>Information that defines score row structure, row height, and pitch placement.</span></div>
-                        <div class="term"><strong>preset</strong><span>A layout setting that can be saved and loaded again.</span></div>
-                        <div class="term"><strong>tick</strong><span>The internal unit SPRED uses to count time positions.</span></div>
-                        <div class="term"><strong>BPM</strong><span>Beats per minute.</span></div>
-                        <div class="term"><strong>offset</strong><span>A time difference used to align a video or input timing with the score.</span></div>
-                        <div class="term"><strong>manifest</strong><span>Information that describes the score list in the example database.</span></div>
-                        <div class="term"><strong>practice mode</strong><span>A beta feature that displays practice judgments using microphone input.</span></div>
-                    </div>
-                </div>
-            </details>
-        </section>
-    </main>
-</body>
+            </div>
+        </main>
+        <a class="back-to-contents" href="#contents">↑ Contents</a>
+    </body>
 </html>
