@@ -52,6 +52,8 @@ main {
 .manual-toc ul ul { padding-left: 14px; margin: 4px 0 12px; }
 .manual-toc a { display: block; padding: 4px 0; color: #245da4; text-decoration: none; }
 .manual-toc > ul > li > a { font-weight: 700; }
+.manual-toc .toc-subitem { padding-left: 14px; }
+.manual-toc .toc-subitem > a::before { content: "- "; }
 .manual-toc a:hover, .manual-toc a[aria-current] { text-decoration: underline; }
 .manual-toc a[aria-current] { font-weight: 700; }
 .manual-content { min-width: 0; }
