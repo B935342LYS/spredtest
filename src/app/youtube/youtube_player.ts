@@ -11,6 +11,10 @@ type YoutubeIframePlayer = {
   playVideo(): void;
   pauseVideo(): void;
   getCurrentTime(): number;
+  getVolume(): number;
+  isMuted(): boolean;
+  setVolume(volume: number): void;
+  unMute(): void;
   destroy(): void;
 };
 type YoutubePlayerOptions = {
@@ -191,6 +195,18 @@ export async function createYoutubePlayer(
     getCurrentTime(): number {
       const seconds = disposed ? 0 : player?.getCurrentTime();
       return typeof seconds === "number" && Number.isFinite(seconds) ? seconds : 0;
+    },
+    /** 실효 음량을 조회한다. - 인수 : 없음 - 반환값 : 0–100, 음소거 시 0 */
+    getVolume(): number {
+      if (disposed || player === null || player.isMuted()) return 0;
+      const volume = player.getVolume();
+      return Number.isFinite(volume) ? Math.max(0, Math.min(100, volume)) : 100;
+    },
+    /** 영상 음량을 설정한다. - 인수 : volume : 0–100 음량 - 반환값 : 없음 */
+    setVolume(volume): void {
+      if (disposed || player === null || !Number.isFinite(volume)) return;
+      player.setVolume(Math.round(Math.max(0, Math.min(100, volume))));
+      if (volume > 0) player.unMute();
     },
     dispose,
   };

@@ -54,7 +54,8 @@ async function testBinding(): Promise<void> {
   assert.equal(changed.document.score.tracks, state.document.score.tracks);
   assert.equal(applyYoutubeSyncEditToState(changed, "abcDEF_123-", 120), changed);
   const names = ["youtubeToggle", "youtubeControls", "youtubePlayerShell", "youtubePlayer", "youtubeVideoInput",
-    "youtubeOffsetInput", "youtubeLocalOffsetInput", "youtubeReloadButton", "youtubeStatus", "leftStatusLine"] as const;
+    "youtubeOffsetInput", "youtubeLocalOffsetInput", "youtubeReloadButton", "youtubeStatus", "leftStatusLine",
+    "youtubeVolumeControl", "youtubeVolumeButton", "youtubeVolumePopup", "youtubeVolumeInput"] as const;
   const elements = Object.fromEntries(names.map(name => [name, new ElementStub()])) as Record<typeof names[number], ElementStub>;
   const dom = elements as unknown as AppDom;
   let playing = false;
@@ -70,6 +71,7 @@ async function testBinding(): Promise<void> {
         loadVideo: async id => { calls.push(`load:${id}`); }, seekTo: t => { calls.push(`seek:${t}`); },
         play: () => { calls.push("play"); }, pause: () => { calls.push("pause"); },
         getCurrentTime: () => seconds, dispose: () => { calls.push("dispose"); },
+        getVolume: () => 70, setVolume: value => { calls.push(`volume:${value}`); },
       };
       requests.push({ resolve, error, signal, handle, calls });
     }));
@@ -90,6 +92,14 @@ async function testBinding(): Promise<void> {
     requests[0].resolve(requests[0].handle); await flush();
     assert.equal(elements.youtubeStatus.textContent, "Ready");
     const readyState = state;
+    // 음량은 악보·이력을 변경하지 않고 player에 전달하며 오류 시 팝업을 닫는다.
+    dispatch(elements.youtubeVolumeControl, "mouseenter");
+    assert.equal(elements.youtubeVolumePopup.hidden, false);
+    assert.equal(elements.youtubeVolumeInput.value, "70");
+    elements.youtubeVolumeInput.value = "35";
+    dispatch(elements.youtubeVolumeInput, "input");
+    assert.ok(requests[0].calls.includes("volume:35"));
+    assert.equal(state, readyState);
     const callsBefore = requests[0].calls.length;
     elements.youtubeOffsetInput.value = "1"; dispatch(elements.youtubeOffsetInput, "keydown"); dispatch(elements.youtubeOffsetInput);
     assert.deepEqual(requests[0].calls.slice(callsBefore), ["pause", "seek:9.999"]);
@@ -128,12 +138,15 @@ async function testBinding(): Promise<void> {
     assert.equal(state.document, metadataState.document);
     assert.equal(state.history, before.history);
     requests[0].error("retry probe");
+    assert.equal(elements.youtubeVolumeButton.disabled, true);
+    assert.equal(elements.youtubeVolumePopup.hidden, true);
     assert.match(elements.youtubeReloadButton.attributes["aria-label"], /Retry/);
     dispatch(elements.youtubeReloadButton, "click"); await flush();
     assert.equal(requests.length, 2);
     assert.equal(state.document, metadataState.document);
     requests[1].resolve(requests[1].handle); await flush();
     assert.ok(requests[1].calls.includes("load:abcDEF_123-"));
+    assert.ok(requests[1].calls.includes("volume:35"));
     requests[1].error("blocked");
     assert.equal(elements.youtubeToggle.checked, true);
     assert.equal(elements.youtubeControls.hidden, false);
@@ -217,6 +230,16 @@ async function testPlayer(): Promise<void> {
     pauseVideo(): void {}
     /** 시간 대역. - 인수 : 없음 - 반환값 : 영상 초 */
     getCurrentTime(): number { return 0; }
+    volume = 70;
+    muted = true;
+    /** 음량 조회 대역. - 인수 : 없음 - 반환값 : 음량 */
+    getVolume(): number { return this.volume; }
+    /** 음소거 조회 대역. - 인수 : 없음 - 반환값 : 음소거 여부 */
+    isMuted(): boolean { return this.muted; }
+    /** 음량 설정 대역. - 인수 : value : 음량 - 반환값 : 없음 */
+    setVolume(value: number): void { this.volume = value; }
+    /** 음소거 해제 대역. - 인수 : 없음 - 반환값 : 없음 */
+    unMute(): void { this.muted = false; }
     /** 소유 자원 제거 기록. - 인수 : 없음 - 반환값 : 없음 */
     destroy(): void { this.destroyed = true; }
   }
@@ -234,6 +257,14 @@ async function testPlayer(): Promise<void> {
   assert.equal(container.children.length, 1); assert.equal(errors.length, 0);
   instances[1].options.events.onReady({ target: instances[1] });
   const handle = await fresh;
+  assert.equal(handle.getVolume(), 0);
+  handle.setVolume(35.4);
+  assert.equal(instances[1].muted, false);
+  assert.equal(handle.getVolume(), 35);
+  handle.setVolume(150);
+  assert.equal(handle.getVolume(), 100);
+  handle.setVolume(0);
+  assert.equal(handle.getVolume(), 0);
   await handle.loadVideo("abcDEF_123-", 0);
   instances[1].options.events.onError({ data: 100, target: instances[1] });
   assert.deepEqual(errors, ["YouTube player error: 100"]);

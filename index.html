@@ -202,10 +202,20 @@
                     <span id="youtube-video-help" class="visually-hidden">Press Enter or leave the field to apply the video link. The circular arrow syncs to the current score position, or retries loading after a video error.</span>
                     <span id="youtube-offset-help" class="visually-hidden">Score-to-video timing saved in this score. Press Enter or leave the field to apply.</span>
                     <span id="youtube-local-offset-help" class="visually-hidden">Timing adjustment saved in this browser. Use a negative value if YouTube sounds late. Press Enter or leave the field to apply. Enter zero to reset.</span>
-                    <button class="youtube-reload-button" type="button" aria-label="Sync YouTube to current score position" title="Sync YouTube to current score position">
-                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M19.5 12a7.5 7.5 0 1 0-2.1 5.2M20 12l-3-5"/></svg>
-                    </button>
-                    <span class="status-pill youtube-status" id="youtube-status" role="status">No video</span>
+                    <div class="youtube-actions">
+                        <button class="youtube-reload-button" type="button" aria-label="Sync YouTube to current score position" title="Sync YouTube to current score position">
+                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M19.5 12a7.5 7.5 0 1 0-2.1 5.2M20 12l-3-5"/></svg>
+                        </button>
+                        <div class="youtube-volume-control">
+                            <button type="button" class="youtube-volume-button" aria-label="YouTube volume" title="YouTube volume" aria-expanded="false" aria-controls="youtube-volume-popup" disabled>
+                                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg>
+                            </button>
+                            <div class="youtube-volume-popup" id="youtube-volume-popup" hidden>
+                                <input class="youtube-volume-input" type="range" min="0" max="100" step="1" value="100" aria-label="YouTube volume">
+                            </div>
+                        </div>
+                        <span class="status-pill youtube-status" id="youtube-status" role="status">No video</span>
+                    </div>
                 </div>
                 <div class="youtube-player-shell" id="youtube-player-shell" aria-label="YouTube player" hidden>
                     <div class="youtube-player"></div>
@@ -380,8 +390,8 @@
                         <span class="preview-pill pending-pill">Pending: 0</span>
                     </div>
                     <div class="edit-control-row">
-                        <button type="button" class="undo-button" disabled>Undo</button>
-                        <button type="button" class="redo-button" disabled>Redo</button>
+                        <button type="button" class="undo-button" aria-label="Undo" disabled>↶</button>
+                        <button type="button" class="redo-button" aria-label="Redo" disabled>↷</button>
                     </div>
                 </section>
             </div>

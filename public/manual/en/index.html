@@ -20,7 +20,7 @@
             <aside class="notice">
                 <p>Feedback, bug reports, and suggestions are welcome. Contact: <code>fav_09@naver.com</code></p>
                 <p>The original manual is written in Korean. Manuals in other languages are AI-assisted translations with minimal review. Please report inaccurate wording if you find any.</p>
-                <p>Version: 1.0.0-beta · Updated: 2026-12-14. Choose a topic in the contents to jump to its explanation.</p>
+                <p>Version: 1.0.0-beta.1 · Updated: 2026-12-15. Choose a topic in the contents to jump to its explanation.</p>
                 <p>This is still a test-stage web app. Some parts may be incomplete.</p>
             </aside>
             <div class="manual-layout">
@@ -314,6 +314,7 @@
                                                         <div class="term"><strong>URL or ID</strong><span>Enter a YouTube link or video ID, then press Enter or leave the field to apply. Confirming an empty field removes the video and keeps the panel open. Invalid links are not saved and do not interrupt the current video.</span></div>
                                                         <div class="term"><strong>Offset (ms)</strong><span>Adjusts the video's playback timing against the score. A negative value makes the video play earlier than the score, and a positive value makes it play later. Press Enter or leave the field to apply the position change. This value is saved in the score file.</span></div>
                                                         <div class="term"><strong>Local offset (ms)</strong><span>Adjusts timing for this browser. Use a negative value if YouTube sounds late. It is added to the score Offset and saved separately in this browser. Adjust in 1ms steps within ±5000ms; press Enter or leave the field to save and apply. Enter zero to reset.</span></div>
+                                                        <div class="term"><strong>Volume</strong><span>Hover over or focus the speaker button to open the slider. Clicking also opens it. Once the video is ready, adjust its volume from 0 to 100. Your selection lasts for this app session and is not saved in the score.</span></div>
                                                         <div class="term"><strong>Circular arrow — Sync / Retry</strong><span>When ready, seeks the video to the current score position using both offsets. After a video error, retries loading with the confirmed settings. Disabled while loading or when no video is set. The score position and playing or paused state are preserved.</span></div>
                                                     </div>
                                                     <p>SPRED does not download, store, cache, extract, or redistribute YouTube videos. It uses the official embedded player and follows the score playback position.</p>
@@ -398,8 +399,8 @@
                                             <div class="term-list">
                                                 <div class="term"><strong>Empty input / delete tool</strong><span>Clears the selected cell.</span></div>
                                                 <div class="term"><strong>Delete / Backspace</strong><span>Deletes the selected range or selected cell.</span></div>
-                                                <div class="term"><strong>Undo</strong><span>Reverts the most recent edit.</span></div>
-                                                <div class="term"><strong>Redo</strong><span>Applies an undone edit again.</span></div>
+                                                <div class="term"><strong>↶ Undo</strong><span>Reverts the most recent edit.</span></div>
+                                                <div class="term"><strong>↷ Redo</strong><span>Applies an undone edit again.</span></div>
                                             </div>
                                             <p>Undo / Redo history is kept only within the current session. It may reset when a new score is loaded or the score structure changes significantly.</p>
                                         </div>

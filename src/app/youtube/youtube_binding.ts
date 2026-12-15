@@ -56,7 +56,37 @@ export function bindYoutubeControls(
   let lastSeekAtMs = 0;
   const listeners = new AbortController();
   const eventOptions = { signal: listeners.signal };
+  let volumePreference: number | null = null;
   syncYoutubeOffsetInputBounds();
+
+  /** 볼륨 팝업과 접근성 상태를 맞춘다. - 인수 : open : 열기 여부 - 반환값 : 없음 */
+  function showVolume(open: boolean): void {
+    const visible = open && enabled && modeState.kind === "ready" && player !== null;
+    if (visible && player !== null) dom.youtubeVolumeInput.value = String(player.getVolume());
+    dom.youtubeVolumePopup.hidden = !visible;
+    dom.youtubeVolumeButton.setAttribute("aria-expanded", String(visible));
+  }
+
+  dom.youtubeVolumeControl.addEventListener("mouseenter", () => showVolume(true), eventOptions);
+  dom.youtubeVolumeControl.addEventListener("mouseleave", () => {
+    if (!dom.youtubeVolumeControl.contains(document.activeElement)) showVolume(false);
+  }, eventOptions);
+  dom.youtubeVolumeControl.addEventListener("focusin", () => showVolume(true), eventOptions);
+  dom.youtubeVolumeControl.addEventListener("focusout", (event) => {
+    if (!dom.youtubeVolumeControl.contains(event.relatedTarget as Node | null)) showVolume(false);
+  }, eventOptions);
+  dom.youtubeVolumeButton.addEventListener("click", () => showVolume(true), eventOptions);
+  dom.youtubeVolumeControl.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    dom.youtubeVolumeButton.focus();
+    showVolume(false);
+    event.stopPropagation();
+  }, eventOptions);
+  dom.youtubeVolumeInput.addEventListener("input", () => {
+    if (!enabled || modeState.kind !== "ready" || player === null) return;
+    volumePreference = Number(dom.youtubeVolumeInput.value);
+    player.setVolume(volumePreference);
+  }, eventOptions);
 
   /** 합산 보정값을 조회한다. - 인수 : 없음 - 반환값 : 최신 곡·Local 합계 ms */
   function effectiveOffsetMs(): number {
@@ -87,6 +117,8 @@ export function bindYoutubeControls(
     dom.youtubeStatus.dataset.level = inputError ? "error" : enabled ? modeState.kind : "off";
     const pending = loadTimer !== null || modeState.kind === "loading";
     const canSync = modeState.kind === "ready" && player !== null;
+    dom.youtubeVolumeButton.disabled = !enabled || !canSync;
+    if (dom.youtubeVolumeButton.disabled) showVolume(false);
     const actionLabel = pending ? "Loading YouTube video"
       : canSync ? "Sync YouTube to current score position" : "Retry loading YouTube video";
     dom.youtubeReloadButton.title = actionLabel;
@@ -167,6 +199,8 @@ export function bindYoutubeControls(
       await created.loadVideo(videoId, scoreSecondsToYoutubeSeconds(seconds, effectiveOffsetMs()));
       if (!isCurrent()) return;
       modeState = { kind: "ready", videoId };
+      // 영상 교체 후에도 이 세션에서 사용자가 선택한 음량을 유지한다.
+      if (volumePreference !== null) created.setVolume(volumePreference);
       syncYoutubePanel();
       // 로딩 중 offset·재생 위치·pause 변경은 최신 상태를 다시 읽어 적용한다.
       alignReadyVideo();

@@ -22,5 +22,7 @@ export type YoutubePlayerHandle = {
   play(): void;
   pause(): void;
   getCurrentTime(): number;
+  getVolume(): number;
+  setVolume(volume: number): void;
   dispose(): void;
 };

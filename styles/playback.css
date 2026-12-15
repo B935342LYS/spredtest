@@ -432,12 +432,19 @@
 }
 
 .youtube-group {
+  --youtube-button-size: var(--ui-control-height);
+  --youtube-column-gap: 8px;
+  --youtube-slot-width: calc(var(--youtube-button-size) * 2 + var(--youtube-column-gap));
   position: relative;
+  /* 전체 묶음은 우측에 두고, 내부 행은 같은 왼쪽 기준선에서 줄바꿈한다. */
+  justify-self: end;
+  width: max-content;
+  max-width: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  justify-content: flex-end;
-  gap: 8px;
+  justify-content: flex-start;
+  gap: 10px var(--youtube-column-gap);
   min-width: 0;
   min-height: 0;
   padding-bottom: 0;
@@ -457,6 +464,9 @@
 }
 
 .youtube-switch {
+  flex: 0 0 var(--youtube-slot-width);
+  width: var(--youtube-slot-width);
+  justify-content: center;
   min-height: var(--ui-control-height);
   padding: 0 10px;
   border: 1px solid var(--line);
@@ -491,25 +501,39 @@
 /* 라벨은 입력 아래에 두고 첫 줄의 버튼·입력 사각형 높이를 통일한다. */
 .youtube-switch,
 .youtube-controls input,
-.youtube-reload-button {
+.youtube-reload-button,
+.youtube-volume-button {
   height: var(--ui-control-height);
 }
 
 .youtube-controls .youtube-status {
-  margin-top: 5px;
+  margin-top: 0;
+  flex: 0 0 var(--youtube-slot-width);
+  width: var(--youtube-slot-width);
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+/* 긴 오류가 여러 줄이 되어도 두 버튼과 상태 캡슐의 세로 중심을 맞춘다. */
+.youtube-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--youtube-column-gap);
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .youtube-controls .compact-field {
+  flex: 0 0 var(--youtube-slot-width);
+  width: var(--youtube-slot-width);
+  min-width: 0;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
   white-space: nowrap;
-}
-
-.youtube-controls .youtube-video-field {
-  flex: 0 1 110px;
-  min-width: 110px;
-  max-width: 110px;
 }
 
 .youtube-controls input[type="text"] {
@@ -518,7 +542,9 @@
 }
 
 .youtube-controls input[type="number"] {
-  width: 90px;
+  width: 100%;
+  min-width: 0;
+  padding-inline: 3px;
 }
 
 .youtube-player-shell {
@@ -562,7 +588,8 @@
   color: var(--danger);
 }
 
-.youtube-reload-button {
+.youtube-reload-button,
+.youtube-volume-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -571,15 +598,44 @@
   padding: 0;
 }
 
+.youtube-volume-control {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+/* 팝업과 버튼 사이를 붙여 포인터 이동 중 닫힘과 추가 줄바꿈을 방지한다. */
+.youtube-volume-popup {
+  position: absolute;
+  z-index: 30;
+  top: 100%;
+  right: 0;
+  width: 144px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel, #fff);
+  box-shadow: 0 4px 12px #0002;
+}
+
+.youtube-controls .youtube-volume-input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
 /* 축소 상단에서도 두 offset을 나란히 두고 부호·최댓값을 읽을 폭을 남긴다. */
 @media (max-width: 900px) {
   .youtube-group {
-    gap: 4px;
+    --youtube-button-size: 28px;
+    --youtube-column-gap: 4px;
+    row-gap: 8px;
   }
 
   .youtube-switch,
   .youtube-controls input,
-  .youtube-reload-button {
+  .youtube-reload-button,
+  .youtube-volume-button {
     height: 28px;
     min-height: 28px;
     font-size: 12px;
@@ -589,23 +645,10 @@
     padding-inline: 6px;
   }
 
-  .youtube-reload-button {
+  .youtube-reload-button,
+  .youtube-volume-button {
     flex-basis: 28px;
     width: 28px;
-  }
-
-  .youtube-controls .youtube-video-field {
-    flex: 0 1 96px;
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .youtube-controls .youtube-score-offset-field {
-    width: 68px;
-  }
-
-  .youtube-controls .youtube-local-offset-field {
-    width: 76px;
   }
 
   .youtube-controls input[type="number"] {
@@ -621,7 +664,7 @@
 
   .youtube-controls .youtube-status {
     min-width: 0;
-    margin-top: 3px;
+    margin-top: 0;
     padding-inline: 5px;
     font-size: 10px;
   }

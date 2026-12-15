@@ -335,6 +335,10 @@ export type AppDom = {
   youtubeOffsetInput: HTMLInputElement;
   youtubeLocalOffsetInput: HTMLInputElement;
   youtubeReloadButton: HTMLButtonElement;
+  youtubeVolumeControl: HTMLDivElement;
+  youtubeVolumeButton: HTMLButtonElement;
+  youtubeVolumePopup: HTMLDivElement;
+  youtubeVolumeInput: HTMLInputElement;
   youtubeStatus: HTMLElement;
   youtubePlayerShell: HTMLElement;
   youtubePlayer: HTMLElement;
