@@ -748,6 +748,14 @@ function getExplicitTremRelaxedTargetIdAtSeconds(
  * - 반환값 : gliss 종료 anchor처럼 legato 문맥이면 false, 일반 note이면 true
  */
 function isAttackRequiredNoteEvent(event: NoteEvent): boolean {
+  // 롱노트 끝에서 다음 글리산도가 시작되면 glissRole에는 마지막 역할만 남는다.
+  // 첫 셀이 앞 글리산도의 도착점이면 재발음을 요구하지 않는다.
+  const first = event.glissAnchors[0];
+  const head = event.sourceCells[0];
+  if (first?.role === "end" && head && first.source.rowId === head.rowId &&
+    first.source.col === head.col && first.source.slotIndex === head.slotIndex) {
+    return false;
+  }
   return event.glissRole?.role !== "end";
 }
 

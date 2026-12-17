@@ -613,6 +613,29 @@ const createPerfectTimingFrame = (capturedAtMs: number) => ({
   isVoiced: true,
   rejectReason: null,
 });
+// 글리산도 도착점에서 시작한 롱노트가 다음 슬라이드로 이어져도 재발음 없이 득점한다.
+const chainedNote = createTestNoteEvent("chained-hold", "basic", 4, 8, 60);
+const tailCell = { ...chainedNote.sourceCells[0], col: 7 };
+chainedNote.sourceCells.push(tailCell);
+chainedNote.glissRole = { glissId: "g", role: "start" };
+chainedNote.glissAnchors = [
+  { glissId: "g", role: "end", source: chainedNote.sourceCells[0], display: chainedNote.display,
+    time: { startTick: numberToTimeFraction(4), endTick: numberToTimeFraction(5) } },
+  { glissId: "g", role: "start", source: tailCell, display: chainedNote.display,
+    time: { startTick: numberToTimeFraction(7), endTick: numberToTimeFraction(8) } },
+];
+const chainAnalysis: AnalysisResult = {
+  ...analysis, trackResults: [{ trackId: "basic", events: [chainedNote] }],
+};
+const chainTime = mapper.tickToSeconds(numberToTimeFraction(5));
+const chainTargets = collectGameJudgeTargetsAtSeconds(chainAnalysis, ["basic"], mapper, chainTime);
+const chainSample = judgeGameScoringSample(createPerfectTimingFrame(1000), chainTargets, chainTime,
+  normalizeGameTrackDifficulty(), {
+    onsetCandidates: [], consumedOnsetIds: new Set(), judgedEventIds: new Set(), attackSatisfiedEventIds: new Set(),
+  }, "standard");
+assert(chainSample?.scoreEligible === true && chainSample.label === "Perfect" &&
+  chainSample.timingJudgedEventId === null, "Chained hold scores without reattack or artificial timing");
+
 const onTimeSample = judgeGameScoringSample(
   createPerfectTimingFrame(1010),
   timingTarget,
