@@ -1,0 +1,495 @@
+{
+  "encoderVersion": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "reference": "https://ffmpeg.org/ffmpeg-codecs.html",
+  "instruments": [
+    {
+      "id": "flac",
+      "name": "FLAC · 무손실 기준",
+      "author": "Simon Dalzell / Ivy Audio · Versilian Studios",
+      "license": "CC0-1.0",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "layer": "dyn2 / rr1",
+      "samples": [
+        {
+          "sourcePath": "Keys/Upright Piano/Player_dyn2_rr1_012.wav",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_012.wav",
+          "local": "samples/vsco-A2.wav",
+          "blob": "fd035ea95dc49897c9be8627b8124b73c56221db",
+          "bytes": 6306106,
+          "midi": 45,
+          "note": "A2",
+          "playback": {
+            "local": "samples/vsco-A2.flac",
+            "bytes": 2542529,
+            "sha256": "f3495f64b3c2bb1a35fc6dda8cdcbfbf0b0189704f9543ae0d58d4047e881f1b",
+            "conversion": "User-converted WAV to lossless FLAC; original 44100 Hz, 24-bit stereo PCM and frame count preserved; decoded PCM verified equal on 2026-11-29.",
+            "pcmMd5": "512b9258b198fa37d1a159e53f1dd626"
+          }
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/Player_dyn2_rr1_018.wav",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_018.wav",
+          "local": "samples/vsco-A3.wav",
+          "blob": "c8da939be405e5f6dd7b13b99aedfef76d5c56aa",
+          "bytes": 5748202,
+          "midi": 57,
+          "note": "A3",
+          "playback": {
+            "local": "samples/vsco-A3.flac",
+            "bytes": 2268694,
+            "sha256": "b298b3d826b927d15ae14269595a29b18dae06a5d607ab13b9408c7c04af6398",
+            "conversion": "User-converted WAV to lossless FLAC; original 44100 Hz, 24-bit stereo PCM and frame count preserved; decoded PCM verified equal on 2026-11-29.",
+            "pcmMd5": "bf8dfc51e883da43eac507d15c3b6ba8"
+          }
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/Player_dyn2_rr1_024.wav",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_024.wav",
+          "local": "samples/vsco-A4.wav",
+          "blob": "77f7bc50e751c377f8e3db7c88c14861395d1288",
+          "bytes": 3204940,
+          "midi": 69,
+          "note": "A4",
+          "playback": {
+            "local": "samples/vsco-A4.flac",
+            "bytes": 1280967,
+            "sha256": "65a09cf6e6a6b57d035af53147c41d5064f814d54e8d0b5f54d8d57d78bdf568",
+            "conversion": "User-converted WAV to lossless FLAC; original 44100 Hz, 24-bit stereo PCM and frame count preserved; decoded PCM verified equal on 2026-11-29.",
+            "pcmMd5": "a2c4f3b503e1a1aa7270afc3a970c54f"
+          }
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/Player_dyn2_rr1_030.wav",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_030.wav",
+          "local": "samples/vsco-A5.wav",
+          "blob": "bbc718ed37a516d761b10c4ededd14243b2ba64f",
+          "bytes": 3144364,
+          "midi": 81,
+          "note": "A5",
+          "playback": {
+            "local": "samples/vsco-A5.flac",
+            "bytes": 1236527,
+            "sha256": "817aa23f11e7755c03e602cfa4680c60457b9bdf8a5da07d4390d48137f643a1",
+            "conversion": "User-converted WAV to lossless FLAC; original 44100 Hz, 24-bit stereo PCM and frame count preserved; decoded PCM verified equal on 2026-11-29.",
+            "pcmMd5": "0969783c9f8c4abef04fec8353a8f96e"
+          }
+        }
+      ],
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE",
+          "local": "notices/vsco-LICENSE.txt",
+          "blob": "670154e3538863b2d9891fd5483160fbdfc89164",
+          "bytes": 6555,
+          "text": "CC0 1.0 Universal\n\nStatement of Purpose\n\nThe laws of most jurisdictions throughout the world automatically confer\nexclusive Copyright and Related Rights (defined below) upon the creator and\nsubsequent owner(s) (each and all, an \"owner\") of an original work of\nauthorship and/or a database (each, a \"Work\").\n\nCertain owners wish to permanently relinquish those rights to a Work for the\npurpose of contributing to a commons of creative, cultural and scientific\nworks (\"Commons\") that the public can reliably and without fear of later\nclaims of infringement build upon, modify, incorporate in other works, reuse\nand redistribute as freely as possible in any form whatsoever and for any\npurposes, including without limitation commercial purposes. These owners may\ncontribute to the Commons to promote the ideal of a free culture and the\nfurther production of creative, cultural and scientific works, or to gain\nreputation or greater distribution for their Work in part through the use and\nefforts of others.\n\nFor these and/or other purposes and motivations, and without any expectation\nof additional consideration or compensation, the person associating CC0 with a\nWork (the \"Affirmer\"), to the extent that he or she is an owner of Copyright\nand Related Rights in the Work, voluntarily elects to apply CC0 to the Work\nand publicly distribute the Work under its terms, with knowledge of his or her\nCopyright and Related Rights in the Work and the meaning and intended legal\neffect of CC0 on those rights.\n\n1. Copyright and Related Rights. A Work made available under CC0 may be\nprotected by copyright and related or neighboring rights (\"Copyright and\nRelated Rights\"). Copyright and Related Rights include, but are not limited\nto, the following:\n\n  i. the right to reproduce, adapt, distribute, perform, display, communicate,\n  and translate a Work;\n\n  ii. moral rights retained by the original author(s) and/or performer(s);\n\n  iii. publicity and privacy rights pertaining to a person's image or likeness\n  depicted in a Work;\n\n  iv. rights protecting against unfair competition in regards to a Work,\n  subject to the limitations in paragraph 4(a), below;\n\n  v. rights protecting the extraction, dissemination, use and reuse of data in\n  a Work;\n\n  vi. database rights (such as those arising under Directive 96/9/EC of the\n  European Parliament and of the Council of 11 March 1996 on the legal\n  protection of databases, and under any national implementation thereof,\n  including any amended or successor version of such directive); and\n\n  vii. other similar, equivalent or corresponding rights throughout the world\n  based on applicable law or treaty, and any national implementations thereof.\n\n2. Waiver. To the greatest extent permitted by, but not in contravention of,\napplicable law, Affirmer hereby overtly, fully, permanently, irrevocably and\nunconditionally waives, abandons, and surrenders all of Affirmer's Copyright\nand Related Rights and associated claims and causes of action, whether now\nknown or unknown (including existing as well as future claims and causes of\naction), in the Work (i) in all territories worldwide, (ii) for the maximum\nduration provided by applicable law or treaty (including future time\nextensions), (iii) in any current or future medium and for any number of\ncopies, and (iv) for any purpose whatsoever, including without limitation\ncommercial, advertising or promotional purposes (the \"Waiver\"). Affirmer makes\nthe Waiver for the benefit of each member of the public at large and to the\ndetriment of Affirmer's heirs and successors, fully intending that such Waiver\nshall not be subject to revocation, rescission, cancellation, termination, or\nany other legal or equitable action to disrupt the quiet enjoyment of the Work\nby the public as contemplated by Affirmer's express Statement of Purpose.\n\n3. Public License Fallback. Should any part of the Waiver for any reason be\njudged legally invalid or ineffective under applicable law, then the Waiver\nshall be preserved to the maximum extent permitted taking into account\nAffirmer's express Statement of Purpose. In addition, to the extent the Waiver\nis so judged Affirmer hereby grants to each affected person a royalty-free,\nnon transferable, non sublicensable, non exclusive, irrevocable and\nunconditional license to exercise Affirmer's Copyright and Related Rights in\nthe Work (i) in all territories worldwide, (ii) for the maximum duration\nprovided by applicable law or treaty (including future time extensions), (iii)\nin any current or future medium and for any number of copies, and (iv) for any\npurpose whatsoever, including without limitation commercial, advertising or\npromotional purposes (the \"License\"). The License shall be deemed effective as\nof the date CC0 was applied by Affirmer to the Work. Should any part of the\nLicense for any reason be judged legally invalid or ineffective under\napplicable law, such partial invalidity or ineffectiveness shall not\ninvalidate the remainder of the License, and in such case Affirmer hereby\naffirms that he or she will not (i) exercise any of his or her remaining\nCopyright and Related Rights in the Work or (ii) assert any associated claims\nand causes of action with respect to the Work, in either case contrary to\nAffirmer's express Statement of Purpose.\n\n4. Limitations and Disclaimers.\n\n  a. No trademark or patent rights held by Affirmer are waived, abandoned,\n  surrendered, licensed or otherwise affected by this document.\n\n  b. Affirmer offers the Work as-is and makes no representations or warranties\n  of any kind concerning the Work, express, implied, statutory or otherwise,\n  including without limitation warranties of title, merchantability, fitness\n  for a particular purpose, non infringement, or the absence of latent or\n  other defects, accuracy, or the present or absence of errors, whether or not\n  discoverable, all to the greatest extent permissible under applicable law.\n\n  c. Affirmer disclaims responsibility for clearing rights of other persons\n  that may apply to the Work or any use thereof, including without limitation\n  any person's Copyright and Related Rights in the Work. Further, Affirmer\n  disclaims responsibility for obtaining any necessary consents, permissions\n  or other rights required for any use of the Work.\n\n  d. Affirmer understands and acknowledges that Creative Commons is not a\n  party to this document and has no duty or obligation with respect to this\n  CC0 or use of the Work.\n\nFor more information, please see\n<http://creativecommons.org/publicdomain/zero/1.0/>\n"
+        },
+        {
+          "sourcePath": "Readme.txt",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt",
+          "local": "notices/vsco-Readme.txt",
+          "blob": "72e2bfeac69f91a77497254c4991a3c5fbb87bfb",
+          "bytes": 1838,
+          "text": "\t\t   ============\n\t\t    VSCO 2: CE\n\t\t        by\n\t        Versilian Studios\n \n\t\t   ============\n\t\t      README\n \n1. Contents\n    VSCO  2:  Community  Edition  contains  1,952\nhand-picked   samples   from   the  21,500-sample\nsource library. This set is provided and designed\nfor the creation of personal sample libraries for\nall purposes, both educational and commercial. It\ncan alternatively be used and manipulated into all\nforms of pads, sections, and combined with exist-\ning freeware  libraries  to create new blends and\nimprovements.\n    Update 1.1.0 adds an additional samples, brin-\nging the new total to 3,138 samples. Most of this\nis made up of legacy samples from VSCO 1 and Upri-\nght No. 1, as well as a few additions from VSCO 2.\n \n2. Terms\n    You  are  permitted  to use these samples for\nANY purpose. We ask that you do not sell the sam-\nples directly, and encourage you to keep any work\ndone on improving the sample set open and public.\n \n    Please  provide  credit to Versilian Studios/\nSam Gossner, and/or Ivy Audio/Simon Dalzell where\napplicable, and link to the VSCO: CE homepage.\n \n3. Sharing Branches\n    If you make an improvement or variation upon\nthe source material or create your own port, you\nare    welcome    to    share    it    with   us \n(contact@versilstudios.net), and we will be more\nthan happy to host and distribute it for you, or\nadvise you in the process.\n\n\n-Sam Gossner\nVersilian Studios LLC.\nJune 29th, 2016\n\n=========\nUPDATE 1.1.0\n- Added Lightweight Marimba, Xylophone, Tubular\nBells, Old Trombone, Piccolo, and Upright Nr. 1\nand relative instruments in sfz format.\n\n- Added samples from Miscellania I, II, and from\nVSCO 1's percussion set. These are available on\na strictly \"as-is\" basis, and sfz instruments will\nnot be derived from these.\n\n- Enhanced timpani with additional velocity layer."
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/Info.txt",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Info.txt",
+          "local": "notices/vsco-Info.txt",
+          "blob": "088d6fa7eaf935e2fce9ecd8b59aa08b3011e109",
+          "bytes": 220,
+          "text": "Upright Piano sampled by Simon Dalzell of Ivy Audio, Winter 2015-16.\n\nBearer is granted right to redistribute this sample set by Versilian Studios LLC.\n\nCredit to both original author and Versilian Studios is encouraged."
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/MappingChart.txt",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/MappingChart.txt",
+          "local": "notices/vsco-MappingChart.txt",
+          "blob": "e59ab607be6408ba065ba80f34f315c62548f879",
+          "bytes": 338,
+          "text": "Notation=KeyNumber\n000=21\n001=23\n002=25\n003=27\n004=29\n005=31\n006=33\n007=35\n008=37\n009=39\n010=41\n011=43\n012=45\n013=47\n014=49\n015=51\n016=53\n017=55\n018=57\n019=59\n020=61\n021=63\n022=65\n023=67\n024=69\n025=71\n026=73\n027=75\n028=77\n029=79\n030=81\n031=83\n032=85\n033=87\n034=89\n035=91\n036=93\n037=95\n038=97\n039=99\n040=101\n041=103\n042=105\n043=107\n044=108"
+        }
+      ]
+    },
+    {
+      "id": "mp3",
+      "name": "MP3 · 192 kbps CBR",
+      "author": "Simon Dalzell / Ivy Audio · Versilian Studios",
+      "license": "CC0-1.0",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "layer": "dyn2 / rr1",
+      "samples": [
+        {
+          "sourcePath": "Keys/Upright Piano/Player_dyn2_rr1_012.wav",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_012.wav",
+          "local": "samples/vsco-A2.wav",
+          "blob": "fd035ea95dc49897c9be8627b8124b73c56221db",
+          "bytes": 6306106,
+          "midi": 45,
+          "note": "A2",
+          "playback": {
+            "local": "samples/vsco-A2-192.mp3",
+            "bytes": 573693,
+            "sha256": "6d33050baae5201814d739d7e1f717a3a12fe8dc8fcdf0ce62855e9d37f897ef",
+            "encoderOptions": [
+              "-hide_banner",
+              "-loglevel",
+              "error",
+              "-n",
+              "-i",
+              "samples/vsco-A2.wav",
+              "-map",
+              "0:a:0",
+              "-map_metadata",
+              "-1",
+              "-c:a",
+              "libmp3lame",
+              "-b:a",
+              "192k",
+              "-ar",
+              "44100",
+              "samples/vsco-A2-192.mp3"
+            ],
+            "conversion": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers; WAV → MP3 · 192 kbps CBR; stereo; no trimming, EQ or gain change"
+          }
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/Player_dyn2_rr1_018.wav",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_018.wav",
+          "local": "samples/vsco-A3.wav",
+          "blob": "c8da939be405e5f6dd7b13b99aedfef76d5c56aa",
+          "bytes": 5748202,
+          "midi": 57,
+          "note": "A3",
+          "playback": {
+            "local": "samples/vsco-A3-192.mp3",
+            "bytes": 522911,
+            "sha256": "494d0725e835e41954755b408a8f7377daa9031184a5ffcc673d7b86f8242467",
+            "encoderOptions": [
+              "-hide_banner",
+              "-loglevel",
+              "error",
+              "-n",
+              "-i",
+              "samples/vsco-A3.wav",
+              "-map",
+              "0:a:0",
+              "-map_metadata",
+              "-1",
+              "-c:a",
+              "libmp3lame",
+              "-b:a",
+              "192k",
+              "-ar",
+              "44100",
+              "samples/vsco-A3-192.mp3"
+            ],
+            "conversion": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers; WAV → MP3 · 192 kbps CBR; stereo; no trimming, EQ or gain change"
+          }
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/Player_dyn2_rr1_024.wav",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_024.wav",
+          "local": "samples/vsco-A4.wav",
+          "blob": "77f7bc50e751c377f8e3db7c88c14861395d1288",
+          "bytes": 3204940,
+          "midi": 69,
+          "note": "A4",
+          "playback": {
+            "local": "samples/vsco-A4-192.mp3",
+            "bytes": 292197,
+            "sha256": "9a0555f53fddb61a1d19276247b8e2236d62ebec87f7dfb9156dbfbfb789b3be",
+            "encoderOptions": [
+              "-hide_banner",
+              "-loglevel",
+              "error",
+              "-n",
+              "-i",
+              "samples/vsco-A4.wav",
+              "-map",
+              "0:a:0",
+              "-map_metadata",
+              "-1",
+              "-c:a",
+              "libmp3lame",
+              "-b:a",
+              "192k",
+              "-ar",
+              "44100",
+              "samples/vsco-A4-192.mp3"
+            ],
+            "conversion": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers; WAV → MP3 · 192 kbps CBR; stereo; no trimming, EQ or gain change"
+          }
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/Player_dyn2_rr1_030.wav",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_030.wav",
+          "local": "samples/vsco-A5.wav",
+          "blob": "bbc718ed37a516d761b10c4ededd14243b2ba64f",
+          "bytes": 3144364,
+          "midi": 81,
+          "note": "A5",
+          "playback": {
+            "local": "samples/vsco-A5-192.mp3",
+            "bytes": 286555,
+            "sha256": "20e18a1ac983637bbaeba0bccbe581231170ebee120fcc7d8d4625c14e67c976",
+            "encoderOptions": [
+              "-hide_banner",
+              "-loglevel",
+              "error",
+              "-n",
+              "-i",
+              "samples/vsco-A5.wav",
+              "-map",
+              "0:a:0",
+              "-map_metadata",
+              "-1",
+              "-c:a",
+              "libmp3lame",
+              "-b:a",
+              "192k",
+              "-ar",
+              "44100",
+              "samples/vsco-A5-192.mp3"
+            ],
+            "conversion": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers; WAV → MP3 · 192 kbps CBR; stereo; no trimming, EQ or gain change"
+          }
+        }
+      ],
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE",
+          "local": "notices/vsco-LICENSE.txt",
+          "blob": "670154e3538863b2d9891fd5483160fbdfc89164",
+          "bytes": 6555,
+          "text": "CC0 1.0 Universal\n\nStatement of Purpose\n\nThe laws of most jurisdictions throughout the world automatically confer\nexclusive Copyright and Related Rights (defined below) upon the creator and\nsubsequent owner(s) (each and all, an \"owner\") of an original work of\nauthorship and/or a database (each, a \"Work\").\n\nCertain owners wish to permanently relinquish those rights to a Work for the\npurpose of contributing to a commons of creative, cultural and scientific\nworks (\"Commons\") that the public can reliably and without fear of later\nclaims of infringement build upon, modify, incorporate in other works, reuse\nand redistribute as freely as possible in any form whatsoever and for any\npurposes, including without limitation commercial purposes. These owners may\ncontribute to the Commons to promote the ideal of a free culture and the\nfurther production of creative, cultural and scientific works, or to gain\nreputation or greater distribution for their Work in part through the use and\nefforts of others.\n\nFor these and/or other purposes and motivations, and without any expectation\nof additional consideration or compensation, the person associating CC0 with a\nWork (the \"Affirmer\"), to the extent that he or she is an owner of Copyright\nand Related Rights in the Work, voluntarily elects to apply CC0 to the Work\nand publicly distribute the Work under its terms, with knowledge of his or her\nCopyright and Related Rights in the Work and the meaning and intended legal\neffect of CC0 on those rights.\n\n1. Copyright and Related Rights. A Work made available under CC0 may be\nprotected by copyright and related or neighboring rights (\"Copyright and\nRelated Rights\"). Copyright and Related Rights include, but are not limited\nto, the following:\n\n  i. the right to reproduce, adapt, distribute, perform, display, communicate,\n  and translate a Work;\n\n  ii. moral rights retained by the original author(s) and/or performer(s);\n\n  iii. publicity and privacy rights pertaining to a person's image or likeness\n  depicted in a Work;\n\n  iv. rights protecting against unfair competition in regards to a Work,\n  subject to the limitations in paragraph 4(a), below;\n\n  v. rights protecting the extraction, dissemination, use and reuse of data in\n  a Work;\n\n  vi. database rights (such as those arising under Directive 96/9/EC of the\n  European Parliament and of the Council of 11 March 1996 on the legal\n  protection of databases, and under any national implementation thereof,\n  including any amended or successor version of such directive); and\n\n  vii. other similar, equivalent or corresponding rights throughout the world\n  based on applicable law or treaty, and any national implementations thereof.\n\n2. Waiver. To the greatest extent permitted by, but not in contravention of,\napplicable law, Affirmer hereby overtly, fully, permanently, irrevocably and\nunconditionally waives, abandons, and surrenders all of Affirmer's Copyright\nand Related Rights and associated claims and causes of action, whether now\nknown or unknown (including existing as well as future claims and causes of\naction), in the Work (i) in all territories worldwide, (ii) for the maximum\nduration provided by applicable law or treaty (including future time\nextensions), (iii) in any current or future medium and for any number of\ncopies, and (iv) for any purpose whatsoever, including without limitation\ncommercial, advertising or promotional purposes (the \"Waiver\"). Affirmer makes\nthe Waiver for the benefit of each member of the public at large and to the\ndetriment of Affirmer's heirs and successors, fully intending that such Waiver\nshall not be subject to revocation, rescission, cancellation, termination, or\nany other legal or equitable action to disrupt the quiet enjoyment of the Work\nby the public as contemplated by Affirmer's express Statement of Purpose.\n\n3. Public License Fallback. Should any part of the Waiver for any reason be\njudged legally invalid or ineffective under applicable law, then the Waiver\nshall be preserved to the maximum extent permitted taking into account\nAffirmer's express Statement of Purpose. In addition, to the extent the Waiver\nis so judged Affirmer hereby grants to each affected person a royalty-free,\nnon transferable, non sublicensable, non exclusive, irrevocable and\nunconditional license to exercise Affirmer's Copyright and Related Rights in\nthe Work (i) in all territories worldwide, (ii) for the maximum duration\nprovided by applicable law or treaty (including future time extensions), (iii)\nin any current or future medium and for any number of copies, and (iv) for any\npurpose whatsoever, including without limitation commercial, advertising or\npromotional purposes (the \"License\"). The License shall be deemed effective as\nof the date CC0 was applied by Affirmer to the Work. Should any part of the\nLicense for any reason be judged legally invalid or ineffective under\napplicable law, such partial invalidity or ineffectiveness shall not\ninvalidate the remainder of the License, and in such case Affirmer hereby\naffirms that he or she will not (i) exercise any of his or her remaining\nCopyright and Related Rights in the Work or (ii) assert any associated claims\nand causes of action with respect to the Work, in either case contrary to\nAffirmer's express Statement of Purpose.\n\n4. Limitations and Disclaimers.\n\n  a. No trademark or patent rights held by Affirmer are waived, abandoned,\n  surrendered, licensed or otherwise affected by this document.\n\n  b. Affirmer offers the Work as-is and makes no representations or warranties\n  of any kind concerning the Work, express, implied, statutory or otherwise,\n  including without limitation warranties of title, merchantability, fitness\n  for a particular purpose, non infringement, or the absence of latent or\n  other defects, accuracy, or the present or absence of errors, whether or not\n  discoverable, all to the greatest extent permissible under applicable law.\n\n  c. Affirmer disclaims responsibility for clearing rights of other persons\n  that may apply to the Work or any use thereof, including without limitation\n  any person's Copyright and Related Rights in the Work. Further, Affirmer\n  disclaims responsibility for obtaining any necessary consents, permissions\n  or other rights required for any use of the Work.\n\n  d. Affirmer understands and acknowledges that Creative Commons is not a\n  party to this document and has no duty or obligation with respect to this\n  CC0 or use of the Work.\n\nFor more information, please see\n<http://creativecommons.org/publicdomain/zero/1.0/>\n"
+        },
+        {
+          "sourcePath": "Readme.txt",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt",
+          "local": "notices/vsco-Readme.txt",
+          "blob": "72e2bfeac69f91a77497254c4991a3c5fbb87bfb",
+          "bytes": 1838,
+          "text": "\t\t   ============\n\t\t    VSCO 2: CE\n\t\t        by\n\t        Versilian Studios\n \n\t\t   ============\n\t\t      README\n \n1. Contents\n    VSCO  2:  Community  Edition  contains  1,952\nhand-picked   samples   from   the  21,500-sample\nsource library. This set is provided and designed\nfor the creation of personal sample libraries for\nall purposes, both educational and commercial. It\ncan alternatively be used and manipulated into all\nforms of pads, sections, and combined with exist-\ning freeware  libraries  to create new blends and\nimprovements.\n    Update 1.1.0 adds an additional samples, brin-\nging the new total to 3,138 samples. Most of this\nis made up of legacy samples from VSCO 1 and Upri-\nght No. 1, as well as a few additions from VSCO 2.\n \n2. Terms\n    You  are  permitted  to use these samples for\nANY purpose. We ask that you do not sell the sam-\nples directly, and encourage you to keep any work\ndone on improving the sample set open and public.\n \n    Please  provide  credit to Versilian Studios/\nSam Gossner, and/or Ivy Audio/Simon Dalzell where\napplicable, and link to the VSCO: CE homepage.\n \n3. Sharing Branches\n    If you make an improvement or variation upon\nthe source material or create your own port, you\nare    welcome    to    share    it    with   us \n(contact@versilstudios.net), and we will be more\nthan happy to host and distribute it for you, or\nadvise you in the process.\n\n\n-Sam Gossner\nVersilian Studios LLC.\nJune 29th, 2016\n\n=========\nUPDATE 1.1.0\n- Added Lightweight Marimba, Xylophone, Tubular\nBells, Old Trombone, Piccolo, and Upright Nr. 1\nand relative instruments in sfz format.\n\n- Added samples from Miscellania I, II, and from\nVSCO 1's percussion set. These are available on\na strictly \"as-is\" basis, and sfz instruments will\nnot be derived from these.\n\n- Enhanced timpani with additional velocity layer."
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/Info.txt",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Info.txt",
+          "local": "notices/vsco-Info.txt",
+          "blob": "088d6fa7eaf935e2fce9ecd8b59aa08b3011e109",
+          "bytes": 220,
+          "text": "Upright Piano sampled by Simon Dalzell of Ivy Audio, Winter 2015-16.\n\nBearer is granted right to redistribute this sample set by Versilian Studios LLC.\n\nCredit to both original author and Versilian Studios is encouraged."
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/MappingChart.txt",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/MappingChart.txt",
+          "local": "notices/vsco-MappingChart.txt",
+          "blob": "e59ab607be6408ba065ba80f34f315c62548f879",
+          "bytes": 338,
+          "text": "Notation=KeyNumber\n000=21\n001=23\n002=25\n003=27\n004=29\n005=31\n006=33\n007=35\n008=37\n009=39\n010=41\n011=43\n012=45\n013=47\n014=49\n015=51\n016=53\n017=55\n018=57\n019=59\n020=61\n021=63\n022=65\n023=67\n024=69\n025=71\n026=73\n027=75\n028=77\n029=79\n030=81\n031=83\n032=85\n033=87\n034=89\n035=91\n036=93\n037=95\n038=97\n039=99\n040=101\n041=103\n042=105\n043=107\n044=108"
+        }
+      ],
+      "gainReference": "flac"
+    },
+    {
+      "id": "opus",
+      "name": "Opus · 목표 128 kbps VBR",
+      "author": "Simon Dalzell / Ivy Audio · Versilian Studios",
+      "license": "CC0-1.0",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "layer": "dyn2 / rr1",
+      "samples": [
+        {
+          "sourcePath": "Keys/Upright Piano/Player_dyn2_rr1_012.wav",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_012.wav",
+          "local": "samples/vsco-A2.wav",
+          "blob": "fd035ea95dc49897c9be8627b8124b73c56221db",
+          "bytes": 6306106,
+          "midi": 45,
+          "note": "A2",
+          "playback": {
+            "local": "samples/vsco-A2-128.opus",
+            "bytes": 377774,
+            "sha256": "9f1985a079e1a8eef9027ec794495558b0eee26b5a63a707d70595d575ff4520",
+            "encoderOptions": [
+              "-hide_banner",
+              "-loglevel",
+              "error",
+              "-n",
+              "-i",
+              "samples/vsco-A2.wav",
+              "-map",
+              "0:a:0",
+              "-map_metadata",
+              "-1",
+              "-c:a",
+              "libopus",
+              "-b:a",
+              "128k",
+              "-vbr",
+              "on",
+              "-application",
+              "audio",
+              "-ar",
+              "48000",
+              "samples/vsco-A2-128.opus"
+            ],
+            "conversion": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers; WAV → Opus · 목표 128 kbps VBR; stereo; no trimming, EQ or gain change"
+          }
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/Player_dyn2_rr1_018.wav",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_018.wav",
+          "local": "samples/vsco-A3.wav",
+          "blob": "c8da939be405e5f6dd7b13b99aedfef76d5c56aa",
+          "bytes": 5748202,
+          "midi": 57,
+          "note": "A3",
+          "playback": {
+            "local": "samples/vsco-A3-128.opus",
+            "bytes": 308885,
+            "sha256": "1c6e836f4603c952ef92e8d320c7688ea8aab0f39329569153b0ac47ba3f2b94",
+            "encoderOptions": [
+              "-hide_banner",
+              "-loglevel",
+              "error",
+              "-n",
+              "-i",
+              "samples/vsco-A3.wav",
+              "-map",
+              "0:a:0",
+              "-map_metadata",
+              "-1",
+              "-c:a",
+              "libopus",
+              "-b:a",
+              "128k",
+              "-vbr",
+              "on",
+              "-application",
+              "audio",
+              "-ar",
+              "48000",
+              "samples/vsco-A3-128.opus"
+            ],
+            "conversion": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers; WAV → Opus · 목표 128 kbps VBR; stereo; no trimming, EQ or gain change"
+          }
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/Player_dyn2_rr1_024.wav",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_024.wav",
+          "local": "samples/vsco-A4.wav",
+          "blob": "77f7bc50e751c377f8e3db7c88c14861395d1288",
+          "bytes": 3204940,
+          "midi": 69,
+          "note": "A4",
+          "playback": {
+            "local": "samples/vsco-A4-128.opus",
+            "bytes": 184961,
+            "sha256": "8b0f60e666ac8381280ebe1fe1a30986b4653bbce3597b1609d411288408881b",
+            "encoderOptions": [
+              "-hide_banner",
+              "-loglevel",
+              "error",
+              "-n",
+              "-i",
+              "samples/vsco-A4.wav",
+              "-map",
+              "0:a:0",
+              "-map_metadata",
+              "-1",
+              "-c:a",
+              "libopus",
+              "-b:a",
+              "128k",
+              "-vbr",
+              "on",
+              "-application",
+              "audio",
+              "-ar",
+              "48000",
+              "samples/vsco-A4-128.opus"
+            ],
+            "conversion": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers; WAV → Opus · 목표 128 kbps VBR; stereo; no trimming, EQ or gain change"
+          }
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/Player_dyn2_rr1_030.wav",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_030.wav",
+          "local": "samples/vsco-A5.wav",
+          "blob": "bbc718ed37a516d761b10c4ededd14243b2ba64f",
+          "bytes": 3144364,
+          "midi": 81,
+          "note": "A5",
+          "playback": {
+            "local": "samples/vsco-A5-128.opus",
+            "bytes": 161677,
+            "sha256": "3372d6ef2fa98341f16afd2d548d52ffe5bd80aa40ff75b94bd8276d43eda8a0",
+            "encoderOptions": [
+              "-hide_banner",
+              "-loglevel",
+              "error",
+              "-n",
+              "-i",
+              "samples/vsco-A5.wav",
+              "-map",
+              "0:a:0",
+              "-map_metadata",
+              "-1",
+              "-c:a",
+              "libopus",
+              "-b:a",
+              "128k",
+              "-vbr",
+              "on",
+              "-application",
+              "audio",
+              "-ar",
+              "48000",
+              "samples/vsco-A5-128.opus"
+            ],
+            "conversion": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers; WAV → Opus · 목표 128 kbps VBR; stereo; no trimming, EQ or gain change"
+          }
+        }
+      ],
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE",
+          "local": "notices/vsco-LICENSE.txt",
+          "blob": "670154e3538863b2d9891fd5483160fbdfc89164",
+          "bytes": 6555,
+          "text": "CC0 1.0 Universal\n\nStatement of Purpose\n\nThe laws of most jurisdictions throughout the world automatically confer\nexclusive Copyright and Related Rights (defined below) upon the creator and\nsubsequent owner(s) (each and all, an \"owner\") of an original work of\nauthorship and/or a database (each, a \"Work\").\n\nCertain owners wish to permanently relinquish those rights to a Work for the\npurpose of contributing to a commons of creative, cultural and scientific\nworks (\"Commons\") that the public can reliably and without fear of later\nclaims of infringement build upon, modify, incorporate in other works, reuse\nand redistribute as freely as possible in any form whatsoever and for any\npurposes, including without limitation commercial purposes. These owners may\ncontribute to the Commons to promote the ideal of a free culture and the\nfurther production of creative, cultural and scientific works, or to gain\nreputation or greater distribution for their Work in part through the use and\nefforts of others.\n\nFor these and/or other purposes and motivations, and without any expectation\nof additional consideration or compensation, the person associating CC0 with a\nWork (the \"Affirmer\"), to the extent that he or she is an owner of Copyright\nand Related Rights in the Work, voluntarily elects to apply CC0 to the Work\nand publicly distribute the Work under its terms, with knowledge of his or her\nCopyright and Related Rights in the Work and the meaning and intended legal\neffect of CC0 on those rights.\n\n1. Copyright and Related Rights. A Work made available under CC0 may be\nprotected by copyright and related or neighboring rights (\"Copyright and\nRelated Rights\"). Copyright and Related Rights include, but are not limited\nto, the following:\n\n  i. the right to reproduce, adapt, distribute, perform, display, communicate,\n  and translate a Work;\n\n  ii. moral rights retained by the original author(s) and/or performer(s);\n\n  iii. publicity and privacy rights pertaining to a person's image or likeness\n  depicted in a Work;\n\n  iv. rights protecting against unfair competition in regards to a Work,\n  subject to the limitations in paragraph 4(a), below;\n\n  v. rights protecting the extraction, dissemination, use and reuse of data in\n  a Work;\n\n  vi. database rights (such as those arising under Directive 96/9/EC of the\n  European Parliament and of the Council of 11 March 1996 on the legal\n  protection of databases, and under any national implementation thereof,\n  including any amended or successor version of such directive); and\n\n  vii. other similar, equivalent or corresponding rights throughout the world\n  based on applicable law or treaty, and any national implementations thereof.\n\n2. Waiver. To the greatest extent permitted by, but not in contravention of,\napplicable law, Affirmer hereby overtly, fully, permanently, irrevocably and\nunconditionally waives, abandons, and surrenders all of Affirmer's Copyright\nand Related Rights and associated claims and causes of action, whether now\nknown or unknown (including existing as well as future claims and causes of\naction), in the Work (i) in all territories worldwide, (ii) for the maximum\nduration provided by applicable law or treaty (including future time\nextensions), (iii) in any current or future medium and for any number of\ncopies, and (iv) for any purpose whatsoever, including without limitation\ncommercial, advertising or promotional purposes (the \"Waiver\"). Affirmer makes\nthe Waiver for the benefit of each member of the public at large and to the\ndetriment of Affirmer's heirs and successors, fully intending that such Waiver\nshall not be subject to revocation, rescission, cancellation, termination, or\nany other legal or equitable action to disrupt the quiet enjoyment of the Work\nby the public as contemplated by Affirmer's express Statement of Purpose.\n\n3. Public License Fallback. Should any part of the Waiver for any reason be\njudged legally invalid or ineffective under applicable law, then the Waiver\nshall be preserved to the maximum extent permitted taking into account\nAffirmer's express Statement of Purpose. In addition, to the extent the Waiver\nis so judged Affirmer hereby grants to each affected person a royalty-free,\nnon transferable, non sublicensable, non exclusive, irrevocable and\nunconditional license to exercise Affirmer's Copyright and Related Rights in\nthe Work (i) in all territories worldwide, (ii) for the maximum duration\nprovided by applicable law or treaty (including future time extensions), (iii)\nin any current or future medium and for any number of copies, and (iv) for any\npurpose whatsoever, including without limitation commercial, advertising or\npromotional purposes (the \"License\"). The License shall be deemed effective as\nof the date CC0 was applied by Affirmer to the Work. Should any part of the\nLicense for any reason be judged legally invalid or ineffective under\napplicable law, such partial invalidity or ineffectiveness shall not\ninvalidate the remainder of the License, and in such case Affirmer hereby\naffirms that he or she will not (i) exercise any of his or her remaining\nCopyright and Related Rights in the Work or (ii) assert any associated claims\nand causes of action with respect to the Work, in either case contrary to\nAffirmer's express Statement of Purpose.\n\n4. Limitations and Disclaimers.\n\n  a. No trademark or patent rights held by Affirmer are waived, abandoned,\n  surrendered, licensed or otherwise affected by this document.\n\n  b. Affirmer offers the Work as-is and makes no representations or warranties\n  of any kind concerning the Work, express, implied, statutory or otherwise,\n  including without limitation warranties of title, merchantability, fitness\n  for a particular purpose, non infringement, or the absence of latent or\n  other defects, accuracy, or the present or absence of errors, whether or not\n  discoverable, all to the greatest extent permissible under applicable law.\n\n  c. Affirmer disclaims responsibility for clearing rights of other persons\n  that may apply to the Work or any use thereof, including without limitation\n  any person's Copyright and Related Rights in the Work. Further, Affirmer\n  disclaims responsibility for obtaining any necessary consents, permissions\n  or other rights required for any use of the Work.\n\n  d. Affirmer understands and acknowledges that Creative Commons is not a\n  party to this document and has no duty or obligation with respect to this\n  CC0 or use of the Work.\n\nFor more information, please see\n<http://creativecommons.org/publicdomain/zero/1.0/>\n"
+        },
+        {
+          "sourcePath": "Readme.txt",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt",
+          "local": "notices/vsco-Readme.txt",
+          "blob": "72e2bfeac69f91a77497254c4991a3c5fbb87bfb",
+          "bytes": 1838,
+          "text": "\t\t   ============\n\t\t    VSCO 2: CE\n\t\t        by\n\t        Versilian Studios\n \n\t\t   ============\n\t\t      README\n \n1. Contents\n    VSCO  2:  Community  Edition  contains  1,952\nhand-picked   samples   from   the  21,500-sample\nsource library. This set is provided and designed\nfor the creation of personal sample libraries for\nall purposes, both educational and commercial. It\ncan alternatively be used and manipulated into all\nforms of pads, sections, and combined with exist-\ning freeware  libraries  to create new blends and\nimprovements.\n    Update 1.1.0 adds an additional samples, brin-\nging the new total to 3,138 samples. Most of this\nis made up of legacy samples from VSCO 1 and Upri-\nght No. 1, as well as a few additions from VSCO 2.\n \n2. Terms\n    You  are  permitted  to use these samples for\nANY purpose. We ask that you do not sell the sam-\nples directly, and encourage you to keep any work\ndone on improving the sample set open and public.\n \n    Please  provide  credit to Versilian Studios/\nSam Gossner, and/or Ivy Audio/Simon Dalzell where\napplicable, and link to the VSCO: CE homepage.\n \n3. Sharing Branches\n    If you make an improvement or variation upon\nthe source material or create your own port, you\nare    welcome    to    share    it    with   us \n(contact@versilstudios.net), and we will be more\nthan happy to host and distribute it for you, or\nadvise you in the process.\n\n\n-Sam Gossner\nVersilian Studios LLC.\nJune 29th, 2016\n\n=========\nUPDATE 1.1.0\n- Added Lightweight Marimba, Xylophone, Tubular\nBells, Old Trombone, Piccolo, and Upright Nr. 1\nand relative instruments in sfz format.\n\n- Added samples from Miscellania I, II, and from\nVSCO 1's percussion set. These are available on\na strictly \"as-is\" basis, and sfz instruments will\nnot be derived from these.\n\n- Enhanced timpani with additional velocity layer."
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/Info.txt",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Info.txt",
+          "local": "notices/vsco-Info.txt",
+          "blob": "088d6fa7eaf935e2fce9ecd8b59aa08b3011e109",
+          "bytes": 220,
+          "text": "Upright Piano sampled by Simon Dalzell of Ivy Audio, Winter 2015-16.\n\nBearer is granted right to redistribute this sample set by Versilian Studios LLC.\n\nCredit to both original author and Versilian Studios is encouraged."
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/MappingChart.txt",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/MappingChart.txt",
+          "local": "notices/vsco-MappingChart.txt",
+          "blob": "e59ab607be6408ba065ba80f34f315c62548f879",
+          "bytes": 338,
+          "text": "Notation=KeyNumber\n000=21\n001=23\n002=25\n003=27\n004=29\n005=31\n006=33\n007=35\n008=37\n009=39\n010=41\n011=43\n012=45\n013=47\n014=49\n015=51\n016=53\n017=55\n018=57\n019=59\n020=61\n021=63\n022=65\n023=67\n024=69\n025=71\n026=73\n027=75\n028=77\n029=79\n030=81\n031=83\n032=85\n033=87\n034=89\n035=91\n036=93\n037=95\n038=97\n039=99\n040=101\n041=103\n042=105\n043=107\n044=108"
+        }
+      ],
+      "gainReference": "flac"
+    }
+  ]
+}

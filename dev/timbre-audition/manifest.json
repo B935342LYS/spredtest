@@ -1,0 +1,173 @@
+{
+  "date": "2026-11-29",
+  "instruments": [
+    {
+      "id": "vsco",
+      "name": "VSCO 2 CE · Upright Piano",
+      "author": "Simon Dalzell / Ivy Audio · Versilian Studios",
+      "license": "CC0-1.0",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "layer": "dyn2 / rr1",
+      "samples": [
+        {
+          "sourcePath": "Keys/Upright Piano/Player_dyn2_rr1_012.wav",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_012.wav",
+          "local": "samples/vsco-A2.wav",
+          "blob": "fd035ea95dc49897c9be8627b8124b73c56221db",
+          "bytes": 6306106,
+          "midi": 45,
+          "note": "A2",
+          "playback": {
+            "local": "samples/vsco-A2.flac",
+            "bytes": 2542529,
+            "sha256": "f3495f64b3c2bb1a35fc6dda8cdcbfbf0b0189704f9543ae0d58d4047e881f1b",
+            "conversion": "User-converted WAV to lossless FLAC; original 44100 Hz, 24-bit stereo PCM and frame count preserved; decoded PCM verified equal on 2026-11-29.",
+            "pcmMd5": "512b9258b198fa37d1a159e53f1dd626"
+          }
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/Player_dyn2_rr1_018.wav",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_018.wav",
+          "local": "samples/vsco-A3.wav",
+          "blob": "c8da939be405e5f6dd7b13b99aedfef76d5c56aa",
+          "bytes": 5748202,
+          "midi": 57,
+          "note": "A3",
+          "playback": {
+            "local": "samples/vsco-A3.flac",
+            "bytes": 2268694,
+            "sha256": "b298b3d826b927d15ae14269595a29b18dae06a5d607ab13b9408c7c04af6398",
+            "conversion": "User-converted WAV to lossless FLAC; original 44100 Hz, 24-bit stereo PCM and frame count preserved; decoded PCM verified equal on 2026-11-29.",
+            "pcmMd5": "bf8dfc51e883da43eac507d15c3b6ba8"
+          }
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/Player_dyn2_rr1_024.wav",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_024.wav",
+          "local": "samples/vsco-A4.wav",
+          "blob": "77f7bc50e751c377f8e3db7c88c14861395d1288",
+          "bytes": 3204940,
+          "midi": 69,
+          "note": "A4",
+          "playback": {
+            "local": "samples/vsco-A4.flac",
+            "bytes": 1280967,
+            "sha256": "65a09cf6e6a6b57d035af53147c41d5064f814d54e8d0b5f54d8d57d78bdf568",
+            "conversion": "User-converted WAV to lossless FLAC; original 44100 Hz, 24-bit stereo PCM and frame count preserved; decoded PCM verified equal on 2026-11-29.",
+            "pcmMd5": "a2c4f3b503e1a1aa7270afc3a970c54f"
+          }
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/Player_dyn2_rr1_030.wav",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_030.wav",
+          "local": "samples/vsco-A5.wav",
+          "blob": "bbc718ed37a516d761b10c4ededd14243b2ba64f",
+          "bytes": 3144364,
+          "midi": 81,
+          "note": "A5",
+          "playback": {
+            "local": "samples/vsco-A5.flac",
+            "bytes": 1236527,
+            "sha256": "817aa23f11e7755c03e602cfa4680c60457b9bdf8a5da07d4390d48137f643a1",
+            "conversion": "User-converted WAV to lossless FLAC; original 44100 Hz, 24-bit stereo PCM and frame count preserved; decoded PCM verified equal on 2026-11-29.",
+            "pcmMd5": "0969783c9f8c4abef04fec8353a8f96e"
+          }
+        }
+      ],
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE",
+          "local": "notices/vsco-LICENSE.txt",
+          "blob": "670154e3538863b2d9891fd5483160fbdfc89164",
+          "bytes": 6555
+        },
+        {
+          "sourcePath": "Readme.txt",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt",
+          "local": "notices/vsco-Readme.txt",
+          "blob": "72e2bfeac69f91a77497254c4991a3c5fbb87bfb",
+          "bytes": 1838
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/Info.txt",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Info.txt",
+          "local": "notices/vsco-Info.txt",
+          "blob": "088d6fa7eaf935e2fce9ecd8b59aa08b3011e109",
+          "bytes": 220
+        },
+        {
+          "sourcePath": "Keys/Upright Piano/MappingChart.txt",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/MappingChart.txt",
+          "local": "notices/vsco-MappingChart.txt",
+          "blob": "e59ab607be6408ba065ba80f34f315c62548f879",
+          "bytes": 338
+        }
+      ]
+    },
+    {
+      "id": "salamander",
+      "name": "Salamander Grand Piano v3",
+      "author": "Alexander Holm",
+      "license": "CC BY 3.0",
+      "repository": "https://github.com/sfzinstruments/SalamanderGrandPiano",
+      "commit": "3382bf9496bba2486f5ab0de55a264d1dfc38404",
+      "layer": "velocity layer 8 / 16",
+      "samples": [
+        {
+          "sourcePath": "Samples/A2v8.flac",
+          "url": "https://raw.githubusercontent.com/sfzinstruments/SalamanderGrandPiano/3382bf9496bba2486f5ab0de55a264d1dfc38404/Samples/A2v8.flac",
+          "local": "samples/salamander-A2.flac",
+          "blob": "d3859c5c2c2d54ffe7c50989bd38c39a4e0c2f05",
+          "bytes": 1901758,
+          "midi": 45,
+          "note": "A2"
+        },
+        {
+          "sourcePath": "Samples/A3v8.flac",
+          "url": "https://raw.githubusercontent.com/sfzinstruments/SalamanderGrandPiano/3382bf9496bba2486f5ab0de55a264d1dfc38404/Samples/A3v8.flac",
+          "local": "samples/salamander-A3.flac",
+          "blob": "b4620f98c824e392d397866958d2e0b95db3f7ee",
+          "bytes": 1787465,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "sourcePath": "Samples/A4v8.flac",
+          "url": "https://raw.githubusercontent.com/sfzinstruments/SalamanderGrandPiano/3382bf9496bba2486f5ab0de55a264d1dfc38404/Samples/A4v8.flac",
+          "local": "samples/salamander-A4.flac",
+          "blob": "f2d55a0077eca5782b8a70ae42bbe3230dc2cc26",
+          "bytes": 1382828,
+          "midi": 69,
+          "note": "A4"
+        },
+        {
+          "sourcePath": "Samples/A5v8.flac",
+          "url": "https://raw.githubusercontent.com/sfzinstruments/SalamanderGrandPiano/3382bf9496bba2486f5ab0de55a264d1dfc38404/Samples/A5v8.flac",
+          "local": "samples/salamander-A5.flac",
+          "blob": "06c2ab95dda24dfd66c6a29b2add45dca098163d",
+          "bytes": 1109347,
+          "midi": 81,
+          "note": "A5"
+        }
+      ],
+      "notices": [
+        {
+          "sourcePath": "LICENSE",
+          "url": "https://raw.githubusercontent.com/sfzinstruments/SalamanderGrandPiano/3382bf9496bba2486f5ab0de55a264d1dfc38404/LICENSE",
+          "local": "notices/salamander-LICENSE.txt",
+          "blob": "1a16e05564d2aaa880bbe9e506a0a0226d8742cc",
+          "bytes": 19467
+        },
+        {
+          "sourcePath": "README.md",
+          "url": "https://raw.githubusercontent.com/sfzinstruments/SalamanderGrandPiano/3382bf9496bba2486f5ab0de55a264d1dfc38404/README.md",
+          "local": "notices/salamander-README.md",
+          "blob": "98a08b1e883461eee1090e460acecc1e517d33d4",
+          "bytes": 4980
+        }
+      ]
+    }
+  ]
+}

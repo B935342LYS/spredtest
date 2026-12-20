@@ -16,6 +16,7 @@ import { syncGamePitchOverlay } from "./game_pitch_overlay";
 import { createGamePitchInputRuntime, type GamePitchInputRuntime } from "./game_pitch_input";
 import {
   DEFAULT_GAME_SYNC_OFFSET_MS,
+  canChangeGameSync,
   GAME_SYNC_OFFSET_STEP_MS,
   createEmptyGameScoreSummary,
   type PracticeJudgeMode,
@@ -167,6 +168,8 @@ export function bindGameModeControls(
    */
   const setSyncOffset = (nextOffsetMs: number): void => {
     const state = session.getState();
+    // 설정창 밖에서 전달된 요청도 저장 전에 현재 상태로 차단한다.
+    if (!canChangeGameSync(state)) return;
 
     session.setState({
       ...state,
@@ -282,6 +285,7 @@ export function bindGameModeControls(
   });
 
   dom.gameSyncButton.addEventListener("click", () => {
+    if (!canChangeGameSync(session.getState())) return;
     syncGameModeUi(dom, session.getState());
     dom.practiceSyncDialog.showModal();
   });
@@ -314,6 +318,7 @@ export function bindGameModeControls(
   dom.practiceSyncFinePlusButton.addEventListener("click", () => setSyncOffset(session.getState().gameSyncOffsetMs + 1));
 
   dom.practiceSyncResetButton.addEventListener("click", () => {
+    if (!canChangeGameSync(session.getState())) return;
     setSyncOffset(DEFAULT_GAME_SYNC_OFFSET_MS);
     dom.practiceSyncMarker.classList.remove("visible");
   });

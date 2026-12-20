@@ -1,0 +1,54 @@
+[
+    {
+        "file":  "bach-invention-10.mid",
+        "title":  "Bach — Invention 10, BWV 781",
+        "sourcePage":  "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=62",
+        "downloadUrl":  "https://www.mutopiaproject.org/ftp/BachJS/BWV781/bach-invention-10/bach-invention-10.mid",
+        "license":  "Public Domain (as labelled on the source page)",
+        "maintainer":  "Allen Garvin",
+        "retrievedAt":  "2026-12-11",
+        "generator":  "LilyPond",
+        "modified":  false,
+        "bytes":  4147,
+        "sha256":  "64eed7d404ddbf668bef6a7e1d227390081e13731b9f2bf6c07792d6562eb822"
+    },
+    {
+        "file":  "bach-prelude-c-major.mid",
+        "title":  "Bach — WTC I Prelude 1, BWV 846",
+        "sourcePage":  "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=5",
+        "downloadUrl":  "https://www.mutopiaproject.org/ftp/BachJS/BWV846/wtk1-prelude1/wtk1-prelude1.mid",
+        "license":  "Public Domain (as labelled on the source page)",
+        "maintainer":  "Tobias Erbsland",
+        "retrievedAt":  "2026-12-11",
+        "generator":  "LilyPond",
+        "modified":  false,
+        "bytes":  4676,
+        "sha256":  "874e07d0479542971bfceaf420d6117da8d602d89d26eea4610e7dd1ef58bf26"
+    },
+    {
+        "file":  "joplin-entertainer.mid",
+        "title":  "Joplin — The Entertainer",
+        "sourcePage":  "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=263",
+        "downloadUrl":  "https://www.mutopiaproject.org/ftp/JoplinS/entertainer/entertainer.mid",
+        "license":  "Public Domain (as labelled on the source page)",
+        "maintainer":  "Chris Sawer",
+        "retrievedAt":  "2026-12-11",
+        "generator":  "LilyPond",
+        "modified":  false,
+        "bytes":  22084,
+        "sha256":  "33e4e81ee64ffb2edf90d1c6a1ddee7276507296bfb915c2bb775231a467f066"
+    },
+    {
+        "file":  "beethoven-moonlight-guitar-duo.mid",
+        "title":  "Beethoven — Moonlight, movement 1 (two-guitar arrangement)",
+        "sourcePage":  "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2101",
+        "downloadUrl":  "https://www.mutopiaproject.org/ftp/BeethovenLv/O27/moonlight-guitar-duo/moonlight-guitar-duo.mid",
+        "license":  "Public Domain (as labelled on the source page)",
+        "maintainer":  "Jeffrey Olson",
+        "retrievedAt":  "2026-12-11",
+        "generator":  "LilyPond",
+        "modified":  false,
+        "bytes":  9693,
+        "sha256":  "a0d3ae4355720be0e694c00f1c4eba0ab8ce94ae6bd83fca126eccf4eb12f0bc"
+    }
+]

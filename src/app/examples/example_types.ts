@@ -2,7 +2,7 @@
  * Examples 기능에서 사용하는 manifest, provider, 오류 타입을 정의한다.
  */
 
-/** Examples manifest에서 허용하는 track id. */
+/** Examples 원격 manifest의 허용 ID. ScoreFile 확장과 별개인 catalog 계약을 유지한다. */
 export type ExampleTrackId = "basic" | "optional" | "extra";
 
 /** Examples catalog에 표시할 track별 난이도 값. */

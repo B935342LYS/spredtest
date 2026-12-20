@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>회귀 코드 · 피아노 음색 비교</title>
+  <link rel="stylesheet" href="audition.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">회귀 코드 / 음색 청취실</p>
+    <h1>두 피아노, 같은 주법.</h1>
+    <p><a href="codec.html">VSCO 손실 압축 비교 열기 → FLAC / MP3 / Opus</a></p>
+    <p class="intro">기본음을 먼저 듣고, 같은 조건에서 주법을 더해 비교하세요.<br>모든 음은 샘플의 자연 감쇠를 유지합니다.</p>
+  </header>
+
+  <section class="controls" aria-label="공통 재생 조건">
+    <div class="control-grid">
+      <label>음역<select id="note"><option value="45">A2 · 낮은 음</option><option value="57" selected>A3 · 중간 음</option><option value="69">A4 · 높은 음</option><option value="81">A5 · 아주 높은 음</option></select></label>
+      <label>템포<select id="bpm"><option value="60">60 BPM</option><option value="90">90 BPM</option><option value="120" selected>120 BPM</option><option value="160">160 BPM</option></select></label>
+      <label>길이<select id="length"><option value="2" selected>2마디</option><option value="4">4마디</option><option value="full">녹음 끝까지</option></select></label>
+      <label>출력 음량 <output id="volume-label">65%</output><input id="volume" type="range" min="0" max="100" value="65" aria-label="출력 음량"></label>
+    </div>
+    <div class="conditions"><span id="duration-label">4/4 · 2마디 = 4.0초</span><label class="check"><input id="match" type="checkbox" checked> 시작 음량 맞추기</label></div>
+    <fieldset>
+      <legend>들어볼 주법</legend>
+      <div class="modes">
+        <label><input type="radio" name="effect" value="plain" checked><span>기본음</span></label>
+        <label><input type="radio" name="effect" value="vibrato"><span>비브라토</span></label>
+        <label><input type="radio" name="effect" value="gliss-up"><span>글리산도 ↗</span></label>
+        <label><input type="radio" name="effect" value="gliss-down"><span>글리산도 ↘</span></label>
+        <label><input type="radio" name="effect" value="tremolo"><span>트레몰로</span></label>
+        <label><input type="radio" name="effect" value="combined"><span>글리산도 + 비브라토</span></label>
+      </div>
+    </fieldset>
+    <p id="effect-description" class="hint">음정·음량 변조 없이 원래의 타건과 감쇠를 듣습니다.</p>
+  </section>
+
+  <section class="candidates" aria-label="피아노 후보">
+    <article class="candidate" id="card-vsco">
+      <div class="card-top"><span class="letter">A</span><span class="license">CC0</span></div>
+      <h2>VSCO 2 CE</h2><p class="instrument">Upright Piano · 업라이트 피아노</p>
+      <p class="sample-info" id="info-vsco">샘플 정보 준비 중</p>
+      <button type="button" class="play" data-play="vsco">A 재생</button>
+    </article>
+    <article class="candidate" id="card-salamander">
+      <div class="card-top"><span class="letter">B</span><span class="license">CC BY 3.0</span></div>
+      <h2>Salamander</h2><p class="instrument">Grand Piano v3 · 그랜드 피아노</p>
+      <p class="sample-info" id="info-salamander">샘플 정보 준비 중</p>
+      <button type="button" class="play" data-play="salamander">B 재생</button>
+    </article>
+  </section>
+
+  <section class="transport" aria-label="비교 재생">
+    <div class="transport-buttons"><button id="compare" type="button">A → B 이어 듣기</button><button id="reverse" type="button">B → A 이어 듣기</button><button id="stop" type="button">■ 정지</button></div>
+    <progress id="progress" max="1" value="0" aria-label="재생 진행"></progress>
+    <p id="status" role="status" aria-live="polite">샘플을 준비하고 있습니다.</p>
+  </section>
+
+  <aside class="listening-notes">
+    <h2>이렇게 비교해 보세요</h2>
+    <ol><li><strong>A3 · 기본음</strong>으로 타건감과 감쇠를 비교합니다.</li><li><strong>비브라토 → 글리산도 → 트레몰로</strong>에서 변조된 음색을 듣습니다.</li><li><strong>A2 / A5 · 60 BPM · 2마디</strong>로 긴 음과 음역 차이를 확인합니다.</li></ol>
+    <p>2마디는 4/4 기준 120 BPM에서 4초, 60 BPM에서 8초입니다. 감쇠 길이를 마디 수에 맞춰 늘리지 않습니다. 샘플이 먼저 끝나면 그대로 무음이 됩니다.</p>
+    <p>글리산도는 한 샘플의 재생 속도를 연속 변경합니다. 트레몰로는 다시 타건하지 않고 음량을 끊어 주는 방식입니다. 리버브·반복 재생·인공적인 지속음은 사용하지 않습니다.</p>
+  </aside>
+
+  <details class="sources"><summary>비교 조건과 음원 출처</summary>
+    <p>음색 후보를 고르기 위한 로컬 시청본입니다. 각 라이브러리의 전체 악기·전체 벨로시티를 평가하는 페이지는 아닙니다. VSCO dyn2/rr1과 Salamander v8의 A2/A3/A4/A5 원본 파일을 사용합니다. 두 녹음의 타건 세기가 동일하다는 의미는 아닙니다.</p>
+    <p>시작 음량 맞추기는 처음 0.4초의 RMS를 기준으로 고정 gain을 적용합니다(목표 −24 dBFS, peak 상한 −6 dBFS). 시간에 따라 gain을 올리거나 감쇠를 보상하지 않습니다. 끄면 두 후보 모두 원본에 같은 0.5 gain을 적용합니다. 완전한 지각 음량 일치를 보장하지 않습니다.</p>
+    <p>비브라토는 5 Hz / ±35 cents, 트레몰로는 8 Hz / on 60% / 경계 2ms로 현재 구현의 방식을 따릅니다. 글리산도는 Hz 기준 선형으로 한 옥타브 이동합니다. 발음 시작 5ms·선택 길이 끝 30ms의 클릭 방지 페이드만 적용합니다.</p>
+    <p><a href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 CE</a> — Simon Dalzell / Ivy Audio, Versilian Studios. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p>
+    <p><a href="https://github.com/sfzinstruments/SalamanderGrandPiano">Salamander Grand Piano v3</a> — Alexander Holm. <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. 원음 파일을 변경하지 않고 재생 시 음량·음높이를 처리합니다.</p>
+    <p>VSCO는 사용자가 WAV를 FLAC으로 무손실 변환한 파일을 재생합니다. 44.1 kHz·24-bit·스테레오와 전체 길이를 유지했으며, 디코딩한 오디오 데이터가 원본과 정확히 일치함을 확인했습니다. Salamander는 원본 FLAC을 재생합니다. 절단·음량 가공·리샘플링을 파일에 적용하지 않았습니다. SFZ 엔진과 별도 release/resonance 샘플은 사용하지 않았으며, 재생 코드는 자체 작성했습니다.</p>
+    <details><summary>고정 버전·사용 파일·라이선스 전문</summary><pre id="source-notices">출처 정보 준비 중</pre></details>
+  </details>
+</main>
+<script src="audition.js" defer></script>
+</body>
+</html>

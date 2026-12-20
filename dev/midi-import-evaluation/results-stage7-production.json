@@ -1,0 +1,44 @@
+{
+  "node": "v24.22.3",
+  "browser": "159.0.8154.58",
+  "basePath": "/spred-midi-test/",
+  "timingNote": "Single run, Playwright action/auto-wait included; not pure CPU timings. Audio scheduling checked, no human listening.",
+  "results": [
+    {
+      "file": "bach-invention-10.mid",
+      "readyMs": 43.12110000000007,
+      "applyMs": 25.241599999999835,
+      "scheduledNotes": 5,
+      "columns": 1152,
+      "cells": 2200,
+      "roundtrip": true
+    },
+    {
+      "file": "bach-prelude-c-major.mid",
+      "readyMs": 36.1284999999998,
+      "applyMs": 25.278600000000097,
+      "scheduledNotes": 2,
+      "columns": 560,
+      "cells": 1518,
+      "roundtrip": true
+    },
+    {
+      "file": "joplin-entertainer.mid",
+      "readyMs": 84.26250000000005,
+      "applyMs": 26.693399999999883,
+      "scheduledNotes": 7,
+      "columns": 1214,
+      "cells": 4812,
+      "roundtrip": true
+    },
+    {
+      "file": "beethoven-moonlight-guitar-duo.mid",
+      "readyMs": 75.26720000000023,
+      "applyMs": 32.46379999999999,
+      "scheduledNotes": 4,
+      "columns": 1096,
+      "cells": 3428,
+      "roundtrip": true
+    }
+  ]
+}

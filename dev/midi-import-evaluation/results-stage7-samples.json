@@ -1,0 +1,145 @@
+{
+  "node": "v24.22.3",
+  "results": [
+    {
+      "file": "bach-invention-10.mid",
+      "format": 1,
+      "ppq": 384,
+      "sourceTracks": 3,
+      "durationSeconds": 50.232528,
+      "groups": [
+        {
+          "id": "1:0:1:0:0:6",
+          "name": "one",
+          "channel": 1,
+          "program": 6,
+          "notes": 226
+        },
+        {
+          "id": "2:0:2:0:0:6",
+          "name": "two",
+          "channel": 2,
+          "program": 6,
+          "notes": 213
+        }
+      ],
+      "assignedGroups": [
+        "1:0:1:0:0:6",
+        "2:0:2:0:0:6"
+      ],
+      "notes": 439,
+      "columns": 1152,
+      "cells": 2200,
+      "jsonBytes": 117345,
+      "tupletCells": 0,
+      "mode": "normal",
+      "approximateBoundaries": 0,
+      "maxMillisecondsError": 0
+    },
+    {
+      "file": "bach-prelude-c-major.mid",
+      "format": 1,
+      "ppq": 384,
+      "sourceTracks": 3,
+      "durationSeconds": 140,
+      "groups": [
+        {
+          "id": "1:0:0:0:0:0",
+          "name": "lower:2",
+          "channel": 0,
+          "program": 0,
+          "notes": 134
+        },
+        {
+          "id": "2:0:1:0:0:0",
+          "name": "upper:",
+          "channel": 1,
+          "program": 0,
+          "notes": 415
+        }
+      ],
+      "assignedGroups": [
+        "1:0:0:0:0:0",
+        "2:0:1:0:0:0"
+      ],
+      "notes": 549,
+      "columns": 560,
+      "cells": 1518,
+      "jsonBytes": 84942,
+      "tupletCells": 0,
+      "mode": "normal",
+      "approximateBoundaries": 0,
+      "maxMillisecondsError": 0
+    },
+    {
+      "file": "joplin-entertainer.mid",
+      "format": 1,
+      "ppq": 384,
+      "sourceTracks": 3,
+      "durationSeconds": 252.9165655,
+      "groups": [
+        {
+          "id": "1:0:0:0:0:0",
+          "name": "up:",
+          "channel": 0,
+          "program": 0,
+          "notes": 1394
+        },
+        {
+          "id": "2:0:1:0:0:0",
+          "name": "down:",
+          "channel": 1,
+          "program": 0,
+          "notes": 1227
+        }
+      ],
+      "assignedGroups": [
+        "1:0:0:0:0:0",
+        "2:0:1:0:0:0"
+      ],
+      "notes": 2621,
+      "columns": 1214,
+      "cells": 4812,
+      "jsonBytes": 242769,
+      "tupletCells": 0,
+      "mode": "normal",
+      "approximateBoundaries": 0,
+      "maxMillisecondsError": 0
+    },
+    {
+      "file": "beethoven-moonlight-guitar-duo.mid",
+      "format": 1,
+      "ppq": 384,
+      "sourceTracks": 3,
+      "durationSeconds": 274,
+      "groups": [
+        {
+          "id": "1:0:0:0:0:0",
+          "name": "up:",
+          "channel": 0,
+          "program": 0,
+          "notes": 724
+        },
+        {
+          "id": "2:0:1:0:0:0",
+          "name": "dn:",
+          "channel": 1,
+          "program": 0,
+          "notes": 337
+        }
+      ],
+      "assignedGroups": [
+        "1:0:0:0:0:0",
+        "2:0:1:0:0:0"
+      ],
+      "notes": 1061,
+      "columns": 1096,
+      "cells": 3428,
+      "jsonBytes": 192192,
+      "tupletCells": 1061,
+      "mode": "normal",
+      "approximateBoundaries": 0,
+      "maxMillisecondsError": 0
+    }
+  ]
+}

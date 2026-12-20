@@ -1,0 +1,793 @@
+{
+  "runtime": "v26.13.1",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.58",
+    "revision": "@dddaafb376caed960222ec039fe068737c3bb2db",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.52"
+  },
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor           ",
+  "cpuRate": 4,
+  "memoryBytes": 33454911488,
+  "midiVersion": "1.2.4",
+  "bundleSha256": "15b70c68bd81c968fea736b3ae42120429d58de25ec5bb5741b1138b74d0c4ec",
+  "workerSha256": "108ffa7075bfe17b6d34fe6f4ac1add302e552d0d1372b9b640c80d6ea1b2ef3",
+  "runnerSha256": "58d65a1a4c91df1eb9be2582d53beb3f473fce8a8a1c93c8257060d91c904565",
+  "scope": "Synthetic fixed 120 BPM; browser pipeline excludes Canvas draw, audio preparation and product MIDI normalization. No real DAW files. Heap snapshots are retained live estimates, not peak memory.",
+  "scores": [
+    {
+      "spec": {
+        "name": "5m-quarter",
+        "seconds": 300,
+        "spb": 4,
+        "voices": 1,
+        "noteColumns": 4
+      },
+      "columns": 2400,
+      "cells": 7200,
+      "notes": 1800,
+      "bytes": 351823,
+      "times": {
+        "generate": 1.2000000029802322,
+        "validate": 3.7999999970197678,
+        "index": 5.4000000059604645,
+        "parse": 3.5,
+        "analyze": 10.5,
+        "renderInput": 4,
+        "stringify": 0.7999999970197678,
+        "utf8": 1.800000011920929,
+        "jsonParse": 1.5999999940395355,
+        "reloadValidate": 5.299999997019768
+      },
+      "timerDelayMs": 38.400000005960464,
+      "heapBefore": 8737961,
+      "heapAfter": 17798756,
+      "liveHeap": {
+        "usedSize": 17319496,
+        "totalSize": 28401664,
+        "embedderHeapUsedSize": 668064,
+        "backingStorageSize": 494336
+      }
+    },
+    {
+      "spec": {
+        "name": "5m-quarter",
+        "seconds": 300,
+        "spb": 4,
+        "voices": 1,
+        "noteColumns": 4
+      },
+      "columns": 2400,
+      "cells": 7200,
+      "notes": 1800,
+      "bytes": 351823,
+      "times": {
+        "generate": 1.2000000029802322,
+        "validate": 4.200000002980232,
+        "index": 5.700000002980232,
+        "parse": 3.6000000089406967,
+        "analyze": 10.799999997019768,
+        "renderInput": 4,
+        "stringify": 0.7999999970197678,
+        "utf8": 1.9000000059604645,
+        "jsonParse": 1.5999999940395355,
+        "reloadValidate": 5.299999997019768
+      },
+      "timerDelayMs": 40,
+      "heapBefore": 8764673,
+      "heapAfter": 17598640,
+      "liveHeap": {
+        "usedSize": 17119380,
+        "totalSize": 27877376,
+        "embedderHeapUsedSize": 668064,
+        "backingStorageSize": 494336
+      }
+    },
+    {
+      "spec": {
+        "name": "5m-quarter",
+        "seconds": 300,
+        "spb": 4,
+        "voices": 1,
+        "noteColumns": 4
+      },
+      "columns": 2400,
+      "cells": 7200,
+      "notes": 1800,
+      "bytes": 351823,
+      "times": {
+        "generate": 1.2000000029802322,
+        "validate": 3.4000000059604645,
+        "index": 5,
+        "parse": 5.0999999940395355,
+        "analyze": 10.900000005960464,
+        "renderInput": 3.8999999910593033,
+        "stringify": 0.800000011920929,
+        "utf8": 1.800000011920929,
+        "jsonParse": 1.5,
+        "reloadValidate": 4.5999999940395355
+      },
+      "timerDelayMs": 39,
+      "heapBefore": 8467445,
+      "heapAfter": 17369516,
+      "liveHeap": {
+        "usedSize": 16890352,
+        "totalSize": 28139520,
+        "embedderHeapUsedSize": 668064,
+        "backingStorageSize": 494336
+      }
+    },
+    {
+      "spec": {
+        "name": "20m-hold",
+        "seconds": 1200,
+        "spb": 4,
+        "voices": 1
+      },
+      "columns": 9600,
+      "cells": 28800,
+      "notes": 3,
+      "bytes": 1386826,
+      "times": {
+        "generate": 1.8999999910593033,
+        "validate": 18.100000008940697,
+        "index": 20.899999991059303,
+        "parse": 8.700000002980232,
+        "analyze": 34.20000000298023,
+        "renderInput": 6,
+        "stringify": 4.700000002980232,
+        "utf8": 5.5,
+        "jsonParse": 5.700000002980232,
+        "reloadValidate": 16.700000002980232
+      },
+      "timerDelayMs": 123,
+      "heapBefore": 8518833,
+      "heapAfter": 35047671,
+      "liveHeap": {
+        "usedSize": 33521224,
+        "totalSize": 55635968,
+        "embedderHeapUsedSize": 668064,
+        "backingStorageSize": 1529339
+      }
+    },
+    {
+      "spec": {
+        "name": "20m-hold",
+        "seconds": 1200,
+        "spb": 4,
+        "voices": 1
+      },
+      "columns": 9600,
+      "cells": 28800,
+      "notes": 3,
+      "bytes": 1386826,
+      "times": {
+        "generate": 1.6000000089406967,
+        "validate": 21.899999991059303,
+        "index": 20,
+        "parse": 7.200000002980232,
+        "analyze": 30,
+        "renderInput": 6.700000002980232,
+        "stringify": 4.700000002980232,
+        "utf8": 5.4000000059604645,
+        "jsonParse": 9.5,
+        "reloadValidate": 16.700000002980232
+      },
+      "timerDelayMs": 124.5,
+      "heapBefore": 8387357,
+      "heapAfter": 33717111,
+      "liveHeap": {
+        "usedSize": 32190748,
+        "totalSize": 57208832,
+        "embedderHeapUsedSize": 668064,
+        "backingStorageSize": 1529339
+      }
+    },
+    {
+      "spec": {
+        "name": "20m-hold",
+        "seconds": 1200,
+        "spb": 4,
+        "voices": 1
+      },
+      "columns": 9600,
+      "cells": 28800,
+      "notes": 3,
+      "bytes": 1386826,
+      "times": {
+        "generate": 1.4000000059604645,
+        "validate": 18.099999994039536,
+        "index": 19.700000002980232,
+        "parse": 8.799999997019768,
+        "analyze": 31.5,
+        "renderInput": 6.100000008940697,
+        "stringify": 4.799999997019768,
+        "utf8": 5.200000002980232,
+        "jsonParse": 5.4000000059604645,
+        "reloadValidate": 16
+      },
+      "timerDelayMs": 117.59999999403954,
+      "heapBefore": 7646029,
+      "heapAfter": 33996183,
+      "liveHeap": {
+        "usedSize": 32468988,
+        "totalSize": 55635968,
+        "embedderHeapUsedSize": 785944,
+        "backingStorageSize": 1529339
+      }
+    },
+    {
+      "spec": {
+        "name": "20m-chord-spb12",
+        "seconds": 1200,
+        "spb": 12,
+        "voices": 4
+      },
+      "columns": 28800,
+      "cells": 345600,
+      "notes": 12,
+      "bytes": 16808853,
+      "times": {
+        "generate": 21.400000005960464,
+        "validate": 220.09999999403954,
+        "index": 201.6000000089407,
+        "parse": 197.59999999403954,
+        "analyze": 369.40000000596046,
+        "renderInput": 57.599999994039536,
+        "stringify": 90,
+        "utf8": 51.80000001192093,
+        "jsonParse": 85,
+        "reloadValidate": 260.69999998807907
+      },
+      "timerDelayMs": 1555.7000000029802,
+      "heapBefore": 8094501,
+      "heapAfter": 257352610,
+      "liveHeap": {
+        "usedSize": 240403376,
+        "totalSize": 290762752,
+        "embedderHeapUsedSize": 836672,
+        "backingStorageSize": 16951366
+      }
+    },
+    {
+      "spec": {
+        "name": "20m-chord-spb12",
+        "seconds": 1200,
+        "spb": 12,
+        "voices": 4
+      },
+      "columns": 28800,
+      "cells": 345600,
+      "notes": 12,
+      "bytes": 16808853,
+      "times": {
+        "generate": 23.200000002980232,
+        "validate": 245.90000000596046,
+        "index": 206.59999999403954,
+        "parse": 192.5,
+        "analyze": 375.70000000298023,
+        "renderInput": 56.5,
+        "stringify": 86.19999998807907,
+        "utf8": 52.6000000089407,
+        "jsonParse": 90.5,
+        "reloadValidate": 253.09999999403954
+      },
+      "timerDelayMs": 1583.6000000089407,
+      "heapBefore": 7570325,
+      "heapAfter": 255142306,
+      "liveHeap": {
+        "usedSize": 238193736,
+        "totalSize": 291266560,
+        "embedderHeapUsedSize": 385672,
+        "backingStorageSize": 16951366
+      }
+    },
+    {
+      "spec": {
+        "name": "20m-chord-spb12",
+        "seconds": 1200,
+        "spb": 12,
+        "voices": 4
+      },
+      "columns": 28800,
+      "cells": 345600,
+      "notes": 12,
+      "bytes": 16808853,
+      "times": {
+        "generate": 20,
+        "validate": 221.29999999701977,
+        "index": 189.59999999403954,
+        "parse": 133.90000000596046,
+        "analyze": 355.6000000089407,
+        "renderInput": 55.79999999701977,
+        "stringify": 87.79999999701977,
+        "utf8": 52.80000001192093,
+        "jsonParse": 80.59999999403954,
+        "reloadValidate": 257.79999999701977
+      },
+      "timerDelayMs": 1456.1000000089407,
+      "heapBefore": 7636565,
+      "heapAfter": 258573458,
+      "liveHeap": {
+        "usedSize": 241624252,
+        "totalSize": 291966976,
+        "embedderHeapUsedSize": 385672,
+        "backingStorageSize": 16951366
+      }
+    },
+    {
+      "spec": {
+        "name": "60m-silence",
+        "seconds": 3600,
+        "spb": 4,
+        "voices": 1,
+        "silence": true
+      },
+      "columns": 28800,
+      "cells": 12,
+      "notes": 3,
+      "bytes": 8297,
+      "times": {
+        "generate": 0.3999999910593033,
+        "validate": 0.29999999701976776,
+        "index": 0.10000000894069672,
+        "parse": 0.20000000298023224,
+        "analyze": 0,
+        "renderInput": 5.699999988079071,
+        "stringify": 0.20000000298023224,
+        "utf8": 0.20000000298023224,
+        "jsonParse": 0.09999999403953552,
+        "reloadValidate": 0.30000001192092896
+      },
+      "timerDelayMs": 8,
+      "heapBefore": 7561013,
+      "heapAfter": 9124538,
+      "liveHeap": {
+        "usedSize": 7508572,
+        "totalSize": 16515072,
+        "embedderHeapUsedSize": 668104,
+        "backingStorageSize": 150810
+      }
+    },
+    {
+      "spec": {
+        "name": "60m-silence",
+        "seconds": 3600,
+        "spb": 4,
+        "voices": 1,
+        "silence": true
+      },
+      "columns": 28800,
+      "cells": 12,
+      "notes": 3,
+      "bytes": 8297,
+      "times": {
+        "generate": 0.29999999701976776,
+        "validate": 0.4000000059604645,
+        "index": 0.29999999701976776,
+        "parse": 0.20000000298023224,
+        "analyze": 0.20000000298023224,
+        "renderInput": 5.899999991059303,
+        "stringify": 0.20000000298023224,
+        "utf8": 0.20000000298023224,
+        "jsonParse": 0,
+        "reloadValidate": 0.3999999910593033
+      },
+      "timerDelayMs": 8.5,
+      "heapBefore": 7896185,
+      "heapAfter": 9470214,
+      "liveHeap": {
+        "usedSize": 9321556,
+        "totalSize": 15466496,
+        "embedderHeapUsedSize": 668104,
+        "backingStorageSize": 150810
+      }
+    },
+    {
+      "spec": {
+        "name": "60m-silence",
+        "seconds": 3600,
+        "spb": 4,
+        "voices": 1,
+        "silence": true
+      },
+      "columns": 28800,
+      "cells": 12,
+      "notes": 3,
+      "bytes": 8297,
+      "times": {
+        "generate": 0.5,
+        "validate": 0.10000000894069672,
+        "index": 0.19999998807907104,
+        "parse": 0.30000001192092896,
+        "analyze": 0.19999998807907104,
+        "renderInput": 6.300000011920929,
+        "stringify": 0.09999999403953552,
+        "utf8": 0.20000000298023224,
+        "jsonParse": 0.20000000298023224,
+        "reloadValidate": 0.3999999910593033
+      },
+      "timerDelayMs": 9,
+      "heapBefore": 8354585,
+      "heapAfter": 9944966,
+      "liveHeap": {
+        "usedSize": 9796308,
+        "totalSize": 15466496,
+        "embedderHeapUsedSize": 668104,
+        "backingStorageSize": 150810
+      }
+    },
+    {
+      "spec": {
+        "name": "5m-spb96",
+        "seconds": 300,
+        "spb": 96,
+        "voices": 1
+      },
+      "columns": 57600,
+      "cells": 172800,
+      "notes": 3,
+      "bytes": 8441628,
+      "times": {
+        "generate": 23.099999994039536,
+        "validate": 110.20000000298023,
+        "index": 134.20000000298023,
+        "parse": 133.79999999701977,
+        "analyze": 149.5,
+        "renderInput": 29.599999994039536,
+        "stringify": 44.20000000298023,
+        "utf8": 25.700000002980232,
+        "jsonParse": 31.899999991059303,
+        "reloadValidate": 123.79999999701977
+      },
+      "timerDelayMs": 806.5,
+      "heapBefore": 7887557,
+      "heapAfter": 139124945,
+      "liveHeap": {
+        "usedSize": 130542948,
+        "totalSize": 198172672,
+        "embedderHeapUsedSize": 385672,
+        "backingStorageSize": 8584141
+      }
+    },
+    {
+      "spec": {
+        "name": "5m-spb96",
+        "seconds": 300,
+        "spb": 96,
+        "voices": 1
+      },
+      "columns": 57600,
+      "cells": 172800,
+      "notes": 3,
+      "bytes": 8441628,
+      "times": {
+        "generate": 21.200000002980232,
+        "validate": 121.59999999403954,
+        "index": 148,
+        "parse": 57.29999999701977,
+        "analyze": 191.20000000298023,
+        "renderInput": 28.700000002980232,
+        "stringify": 39.79999999701977,
+        "utf8": 28,
+        "jsonParse": 42.1000000089407,
+        "reloadValidate": 137.90000000596046
+      },
+      "timerDelayMs": 816.7999999970198,
+      "heapBefore": 7627485,
+      "heapAfter": 150885825,
+      "liveHeap": {
+        "usedSize": 142303804,
+        "totalSize": 199667712,
+        "embedderHeapUsedSize": 385672,
+        "backingStorageSize": 8584141
+      }
+    },
+    {
+      "spec": {
+        "name": "5m-spb96",
+        "seconds": 300,
+        "spb": 96,
+        "voices": 1
+      },
+      "columns": 57600,
+      "cells": 172800,
+      "notes": 3,
+      "bytes": 8441628,
+      "times": {
+        "generate": 25.200000002980232,
+        "validate": 125.5,
+        "index": 170.70000000298023,
+        "parse": 72,
+        "analyze": 189.5,
+        "renderInput": 27,
+        "stringify": 45.1000000089407,
+        "utf8": 28.19999998807907,
+        "jsonParse": 32.900000005960464,
+        "reloadValidate": 132.79999999701977
+      },
+      "timerDelayMs": 849.9000000059605,
+      "heapBefore": 7530593,
+      "heapAfter": 145033053,
+      "liveHeap": {
+        "usedSize": 136451044,
+        "totalSize": 197799936,
+        "embedderHeapUsedSize": 385672,
+        "backingStorageSize": 8584141
+      }
+    }
+  ],
+  "midi": [
+    {
+      "count": 10000,
+      "bytes": 40026,
+      "mode": "main",
+      "repeat": 0,
+      "wallMs": 3.0999999940395355,
+      "parseMs": 3.0999999940395355,
+      "pulses": 0,
+      "events": 10001
+    },
+    {
+      "count": 10000,
+      "bytes": 40026,
+      "mode": "worker",
+      "repeat": 0,
+      "parseMs": 0.9000000059604645,
+      "events": 10001,
+      "wallMs": 6.4000000059604645,
+      "pulses": 0
+    },
+    {
+      "count": 10000,
+      "bytes": 40026,
+      "mode": "cancel",
+      "repeat": 0,
+      "cancelled": true,
+      "terminateCallMs": 0,
+      "wallMs": 3.699999988079071,
+      "pulses": 0
+    },
+    {
+      "count": 10000,
+      "bytes": 40026,
+      "mode": "main",
+      "repeat": 1,
+      "wallMs": 1.5,
+      "parseMs": 1.5,
+      "pulses": 0,
+      "events": 10001
+    },
+    {
+      "count": 10000,
+      "bytes": 40026,
+      "mode": "worker",
+      "repeat": 1,
+      "parseMs": 0.5999999940395355,
+      "events": 10001,
+      "wallMs": 4.399999991059303,
+      "pulses": 0
+    },
+    {
+      "count": 10000,
+      "bytes": 40026,
+      "mode": "cancel",
+      "repeat": 1,
+      "cancelled": true,
+      "terminateCallMs": 0,
+      "wallMs": 3.7000000029802322,
+      "pulses": 0
+    },
+    {
+      "count": 10000,
+      "bytes": 40026,
+      "mode": "main",
+      "repeat": 2,
+      "wallMs": 0.800000011920929,
+      "parseMs": 0.800000011920929,
+      "pulses": 0,
+      "events": 10001
+    },
+    {
+      "count": 10000,
+      "bytes": 40026,
+      "mode": "worker",
+      "repeat": 2,
+      "parseMs": 0.5999999940395355,
+      "events": 10001,
+      "wallMs": 4.100000008940697,
+      "pulses": 0
+    },
+    {
+      "count": 10000,
+      "bytes": 40026,
+      "mode": "cancel",
+      "repeat": 2,
+      "cancelled": true,
+      "terminateCallMs": 0,
+      "wallMs": 3.5999999940395355,
+      "pulses": 0
+    },
+    {
+      "count": 100000,
+      "bytes": 400026,
+      "mode": "main",
+      "repeat": 0,
+      "wallMs": 5.299999997019768,
+      "parseMs": 5.299999997019768,
+      "pulses": 0,
+      "events": 100001
+    },
+    {
+      "count": 100000,
+      "bytes": 400026,
+      "mode": "worker",
+      "repeat": 0,
+      "parseMs": 3.7000000029802322,
+      "events": 100001,
+      "wallMs": 9.099999994039536,
+      "pulses": 0
+    },
+    {
+      "count": 100000,
+      "bytes": 400026,
+      "mode": "cancel",
+      "repeat": 0,
+      "cancelled": true,
+      "terminateCallMs": 0,
+      "wallMs": 4,
+      "pulses": 0
+    },
+    {
+      "count": 100000,
+      "bytes": 400026,
+      "mode": "main",
+      "repeat": 1,
+      "wallMs": 5.399999991059303,
+      "parseMs": 5.399999991059303,
+      "pulses": 0,
+      "events": 100001
+    },
+    {
+      "count": 100000,
+      "bytes": 400026,
+      "mode": "worker",
+      "repeat": 1,
+      "parseMs": 2.7000000029802322,
+      "events": 100001,
+      "wallMs": 6.200000002980232,
+      "pulses": 0
+    },
+    {
+      "count": 100000,
+      "bytes": 400026,
+      "mode": "cancel",
+      "repeat": 1,
+      "cancelled": true,
+      "terminateCallMs": 0,
+      "wallMs": 3.6000000089406967,
+      "pulses": 0
+    },
+    {
+      "count": 100000,
+      "bytes": 400026,
+      "mode": "main",
+      "repeat": 2,
+      "wallMs": 5.300000011920929,
+      "parseMs": 5.300000011920929,
+      "pulses": 0,
+      "events": 100001
+    },
+    {
+      "count": 100000,
+      "bytes": 400026,
+      "mode": "worker",
+      "repeat": 2,
+      "parseMs": 2.5,
+      "events": 100001,
+      "wallMs": 6.200000002980232,
+      "pulses": 0
+    },
+    {
+      "count": 100000,
+      "bytes": 400026,
+      "mode": "cancel",
+      "repeat": 2,
+      "cancelled": true,
+      "terminateCallMs": 0,
+      "wallMs": 3.5,
+      "pulses": 0
+    },
+    {
+      "count": 500000,
+      "bytes": 2000026,
+      "mode": "main",
+      "repeat": 0,
+      "wallMs": 45.599999994039536,
+      "parseMs": 45.599999994039536,
+      "pulses": 0,
+      "events": 500001
+    },
+    {
+      "count": 500000,
+      "bytes": 2000026,
+      "mode": "worker",
+      "repeat": 0,
+      "parseMs": 14.200000002980232,
+      "events": 500001,
+      "wallMs": 20.299999997019768,
+      "pulses": 1
+    },
+    {
+      "count": 500000,
+      "bytes": 2000026,
+      "mode": "cancel",
+      "repeat": 0,
+      "cancelled": true,
+      "terminateCallMs": 0,
+      "wallMs": 4.600000008940697,
+      "pulses": 0
+    },
+    {
+      "count": 500000,
+      "bytes": 2000026,
+      "mode": "main",
+      "repeat": 1,
+      "wallMs": 29.200000002980232,
+      "parseMs": 29.200000002980232,
+      "pulses": 0,
+      "events": 500001
+    },
+    {
+      "count": 500000,
+      "bytes": 2000026,
+      "mode": "worker",
+      "repeat": 1,
+      "parseMs": 10.799999997019768,
+      "events": 500001,
+      "wallMs": 15.600000008940697,
+      "pulses": 0
+    },
+    {
+      "count": 500000,
+      "bytes": 2000026,
+      "mode": "cancel",
+      "repeat": 1,
+      "cancelled": true,
+      "terminateCallMs": 0,
+      "wallMs": 4.399999991059303,
+      "pulses": 0
+    },
+    {
+      "count": 500000,
+      "bytes": 2000026,
+      "mode": "main",
+      "repeat": 2,
+      "wallMs": 40.20000000298023,
+      "parseMs": 40.20000000298023,
+      "pulses": 0,
+      "events": 500001
+    },
+    {
+      "count": 500000,
+      "bytes": 2000026,
+      "mode": "worker",
+      "repeat": 2,
+      "parseMs": 13.5,
+      "events": 500001,
+      "wallMs": 21,
+      "pulses": 1
+    },
+    {
+      "count": 500000,
+      "bytes": 2000026,
+      "mode": "cancel",
+      "repeat": 2,
+      "cancelled": true,
+      "terminateCallMs": 0,
+      "wallMs": 4.5999999940395355,
+      "pulses": 0
+    }
+  ]
+}

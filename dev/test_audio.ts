@@ -1,4 +1,9 @@
 import { readFileSync } from "node:fs";
+import "./test_sample_playback";
+import "./test_sample_bank";
+import "./test_sample_scheduler";
+import { PIANO_SAMPLES } from "../src/audio/sample_bank";
+import { createSamplePlaybackPath, createSamplePlaybackPlan, integrateSampleOffset } from "../src/audio/sample_playback_path";
 
 import { analyzeDocument } from "../src/core/analyze/analyze_full";
 import type {
@@ -1666,6 +1671,25 @@ for (const cancelKind of ["stop", "pause", "pauseAtSeconds", "newPlay", "dispose
       assertNear(controller.getCurrentScoreSeconds(), 1, "Newest play origin must be preserved.");
     }
     controller.dispose();
+  }
+}
+
+// 실제 builder의 hold 확장·bridge·잇단음·화음 이벤트도 샘플 경로로 소비할 수 있는지 확인한다.
+for (const schedule of [effectSchedule, anchorOverlapSchedule, singleAnchorMuteSchedule,
+  tupletBoundaryGlissSchedule, longAnchorExtensionSchedule, sharedExtensionSchedule,
+  overlapSchedule, threePitchChordSchedule, duplicatePitchSchedule, duplicatePlusChordSchedule]) {
+  for (const event of schedule.events) {
+    const path = createSamplePlaybackPath(event, PIANO_SAMPLES);
+    assert(path !== null, `Built event needs a sample path: ${event.eventId}`);
+    if (path === null) continue;
+    const middle = (event.startSeconds + event.endSeconds) / 2;
+    const plan = createSamplePlaybackPlan(path, middle, event.endSeconds, path.totalOffsetSeconds + 1);
+    assert(plan !== null, `Built event needs a resume plan: ${event.eventId}`);
+    if (plan === null) continue;
+    assertNear(plan.bufferOffsetSeconds, integrateSampleOffset(path, middle), "Original event resume offset.");
+    const remainingArea = plan.segments.reduce((sum, segment) => sum
+      + (segment.endSeconds - segment.startSeconds) * (segment.startRate + segment.endRate) / 2, 0);
+    assertNear(remainingArea + plan.bufferOffsetSeconds, path.totalOffsetSeconds, "Clipping must preserve total sample progress.");
   }
 }
 

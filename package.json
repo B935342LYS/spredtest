@@ -2,12 +2,15 @@
   "name": "regression-code",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=24.22.3 <25"
-  },
+  "engines": { "node": ">=24.22.3 <25" },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "node scripts/check-licenses.mjs && node scripts/check-piano-assets.mjs && tsc --noEmit && vite build && node scripts/check-licenses.mjs --bundle && node scripts/check-piano-assets.mjs --bundle",
+    "prepare:piano": "node scripts/prepare-piano-assets.mjs",
+    "test:piano-assets": "node scripts/check-piano-assets.mjs",
+    "test:piano-browser": "node dev/test_piano_assets_browser.cjs",
+    "test:sample-backend": "node dev/test_sample_backend_browser.cjs",
+    "test:timbre-ui": "node dev/test_timbre_ui_browser.cjs",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "test:score": "tsx ./dev/test_score.ts",
@@ -19,21 +22,31 @@
     "test:edit-effects": "tsx ./dev/test_edit_effects.ts",
     "test:layout": "tsx ./dev/test_layout_apply.ts",
     "test:analyze": "tsx ./dev/test_analyze.ts",
+    "test:midi-contract": "tsx ./dev/test_midi_contract.ts",
+    "test:midi": "tsx ./dev/test_midi.ts && tsx ./dev/test_midi_normalize.ts && tsx ./dev/test_midi_timing.ts && tsx ./dev/test_midi_quantize.ts && tsx ./dev/test_midi_scorefile.ts && tsx ./dev/test_midi_session.ts",
+    "test:midi-browser": "node ./dev/test_midi_worker_browser.cjs",
+    "test:midi-ui": "node ./dev/test_midi_ui_browser.cjs",
+    "test:midi-compat": "tsx ./dev/test_midi_compat.ts",
+    "test:midi-samples": "tsx ./dev/test_midi_samples.ts",
+    "test:midi-samples-browser": "npm run test:midi-samples && npm run build && node ./dev/test_midi_samples_browser.cjs",
     "test:track": "tsx ./dev/test_track.ts",
     "test:view": "tsx ./dev/test_view.ts",
     "test:youtube": "tsx ./dev/test_youtube.ts",
     "test:audio": "tsx ./dev/test_audio.ts",
     "test:game": "tsx ./dev/test_game.ts",
+    "test:practice-graph-browser": "node dev/test_practice_graph_browser.cjs",
+    "test:practice-graph-baseline": "tsx dev/practice-graph-baseline/run.ts",
+    "bench:practice-graph": "tsx dev/practice-graph-baseline/run.ts --measure",
+    "bench:practice-graph-browser": "node dev/practice-graph-baseline/browser.cjs",
+    "bench:practice-graph-compare": "node dev/practice-graph-baseline/compare.cjs",
+    "capture:practice-graph-baseline": "tsx dev/practice-graph-baseline/run.ts --capture",
     "test:hit-effect": "node dev/test_game_hit_effect_browser.cjs",
     "test:partial": "tsx ./dev/test_partial_rebuild.ts",
     "test:examples": "tsx ./dev/test_examples.ts",
     "inspect:sheet": "node --experimental-specifier-resolution=node ./src/dev/inspect_sheet.ts",
     "bench:edit-noop": "tsx ./dev/benchmark_noop_edit.ts",
-    "test:midi": "tsx ./dev/test_midi.ts && tsx ./dev/test_midi_normalize.ts && tsx ./dev/test_midi_timing.ts && tsx ./dev/test_midi_quantize.ts && tsx ./dev/test_midi_scorefile.ts && tsx ./dev/test_midi_session.ts",
-    "test:midi-contract": "tsx ./dev/test_midi_contract.ts",
-    "test:midi-compat": "tsx ./dev/test_midi_compat.ts",
-    "test:midi-ui": "node ./dev/test_midi_ui_browser.cjs",
-    "test:midi-browser": "node ./dev/test_midi_worker_browser.cjs"
+    "bench:edit-rebuild": "tsx ./dev/benchmark_edit_rebuild.ts",
+    "bench:render": "node ./dev/benchmark_render_browser.cjs"
   },
   "devDependencies": {
     "@types/node": "^20.12.0",
@@ -42,7 +55,7 @@
     "vite": "^8.3.8"
   },
   "dependencies": {
-    "pitchy": "^4.1.0",
-    "midi-file": "1.2.4"
+    "midi-file": "1.2.4",
+    "pitchy": "^4.1.0"
   }
 }

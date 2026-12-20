@@ -1,3 +1,23 @@
+.practice-graph { min-width: 0; margin-top: 16px; border-top: 1px solid #94a3b844; padding-top: 12px; }
+.practice-graph h3 { margin: 0 0 6px; font-size: 15px; }
+.practice-graph-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 28px; }
+.practice-graph .practice-graph-select { width: 124px; max-width: 50%; min-width: 0; height: 26px; padding: 2px 4px; font-size: 11px; margin: 0; }
+.practice-graph-plot { position: relative; height: 260px; min-width: 0; }
+.practice-graph-chart { display: block; width: 100%; height: 260px; touch-action: pan-y; }
+.practice-graph-legend { height: 18px; line-height: 18px; font-size: 11px; margin: 0; white-space: nowrap; }
+.practice-graph-message { position: absolute; inset: 24px 44px 32px 44px; display: grid; place-content: center; text-align: center; font-size: 13px; margin: 0; padding: 8px; pointer-events: none; }
+.practice-graph-markers { position: absolute; inset: 0; pointer-events: none; }
+.practice-graph-marker { position: absolute; transform: translate(-50%, -50%); width: 14px; height: 14px; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; pointer-events: auto; }
+.practice-graph-marker:hover { background: #f59e0b33; }
+.practice-graph-marker:focus-visible { outline: 2px solid #b45309; }
+.practice-graph-tooltip { position: absolute; left: 12px; right: 12px; bottom: 28px; white-space: nowrap; padding: 6px; border: 1px solid #b45309; border-radius: 4px; background: var(--surface, white); color: var(--text); font-size: 11px; pointer-events: none; }
+.practice-graph [hidden] { display: none; }
+.practice-graph-chart:focus-visible { outline: 2px solid #9333ea; outline-offset: 2px; }
+.practice-graph-readout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); height: 36px; line-height: 18px; font-size: 12px; }
+.practice-graph-readout span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.practice-graph-stamp { grid-column: 1 / -1; }
+
+
 .practice-result-form {
   display: grid;
   gap: 14px;
@@ -102,6 +122,8 @@
 .practice-result-grid .result-judge-timing-miss strong {
   color: #c83333;
 }
+
+
 
 .practice-result-grid .result-effect-gliss,
 .practice-result-grid .result-effect-gliss strong,
@@ -362,3 +384,7 @@
   white-space: nowrap;
 }
 
+
+.practice-graph-cursor { position: absolute; inset: 0; pointer-events: none; clip-path: inset(24px 44px 32px 44px); }
+.practice-graph-cursor-line { position: absolute; top: 24px; height: 204px; width: 1px; background: currentColor; opacity: .4; }
+.practice-graph-cursor-dot { position: absolute; width: 8px; height: 8px; box-sizing: border-box; border: 2px solid; border-radius: 50%; background: var(--surface, white); transform: translate(-50%, -50%); }

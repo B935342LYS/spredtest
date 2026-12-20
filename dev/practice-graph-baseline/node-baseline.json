@@ -1,0 +1,236 @@
+{
+  "node": "v24.22.3",
+  "platform": "win32",
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor           ",
+  "sourceCommit": "b371e2c27f5e6f72339c1c62a7fcc74575f4c262",
+  "recordedAt": "2026-12-19T00:59:14.059Z",
+  "repeats": 5,
+  "warmups": 1,
+  "scope": "Node synthetic prebuilt judge results; excludes microphone, target search, rendering, realtime frame/GC profiling. Timers add overhead. dispose is current legacy behavior.",
+  "metrics": [
+    {
+      "name": "empty",
+      "attempts": 0,
+      "rows": 0,
+      "features": 0,
+      "dtoBytes": 0,
+      "peakBufferedReferences": 0,
+      "observeTotalMs": {
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "observeCallMs": {
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "finishMs": {
+        "median": 0.016799999999989268,
+        "p95": 0.023300000000006094,
+        "max": 0.023300000000006094
+      },
+      "disposeMs": {
+        "median": 0.006100000000003547,
+        "p95": 0.011600000000015598,
+        "max": 0.011600000000015598
+      }
+    },
+    {
+      "name": "single",
+      "attempts": 1,
+      "rows": 2,
+      "features": 0,
+      "dtoBytes": 70,
+      "peakBufferedReferences": 4,
+      "observeTotalMs": {
+        "median": 0.026399999999995316,
+        "p95": 0.041400000000010095,
+        "max": 0.041400000000010095
+      },
+      "observeCallMs": {
+        "median": 0.026399999999995316,
+        "p95": 0.041400000000010095,
+        "max": 0.041400000000010095
+      },
+      "finishMs": {
+        "median": 0.034199999999998454,
+        "p95": 0.06589999999999918,
+        "max": 0.06589999999999918
+      },
+      "disposeMs": {
+        "median": 0.014000000000010004,
+        "p95": 0.019600000000025375,
+        "max": 0.019600000000025375
+      }
+    },
+    {
+      "name": "mixed-easy",
+      "attempts": 161,
+      "rows": 131,
+      "features": 15,
+      "dtoBytes": 5140,
+      "peakBufferedReferences": 55,
+      "observeTotalMs": {
+        "median": 0.48670000000001323,
+        "p95": 0.9052000000003204,
+        "max": 0.9052000000003204
+      },
+      "observeCallMs": {
+        "median": 0.0014999999999929514,
+        "p95": 0.008700000000004593,
+        "max": 0.1542999999999779
+      },
+      "finishMs": {
+        "median": 0.11570000000000391,
+        "p95": 0.24030000000001905,
+        "max": 0.24030000000001905
+      },
+      "disposeMs": {
+        "median": 0.032100000000014006,
+        "p95": 0.06559999999998922,
+        "max": 0.06559999999998922
+      }
+    },
+    {
+      "name": "mixed-standard",
+      "attempts": 161,
+      "rows": 160,
+      "features": 21,
+      "dtoBytes": 6377,
+      "peakBufferedReferences": 58,
+      "observeTotalMs": {
+        "median": 0.3543000000000518,
+        "p95": 0.6862999999998749,
+        "max": 0.6862999999998749
+      },
+      "observeCallMs": {
+        "median": 0.0013000000000147338,
+        "p95": 0.0053000000000054115,
+        "max": 0.09180000000000632
+      },
+      "finishMs": {
+        "median": 0.12560000000001992,
+        "p95": 0.14240000000000919,
+        "max": 0.14240000000000919
+      },
+      "disposeMs": {
+        "median": 0.02719999999999345,
+        "p95": 0.04650000000000887,
+        "max": 0.04650000000000887
+      }
+    },
+    {
+      "name": "mixed-pro",
+      "attempts": 161,
+      "rows": 161,
+      "features": 31,
+      "dtoBytes": 6782,
+      "peakBufferedReferences": 74,
+      "observeTotalMs": {
+        "median": 0.46209999999993556,
+        "p95": 0.5323000000001059,
+        "max": 0.5323000000001059
+      },
+      "observeCallMs": {
+        "median": 0.0013000000000147338,
+        "p95": 0.005400000000008731,
+        "max": 0.15579999999999927
+      },
+      "finishMs": {
+        "median": 0.10480000000001155,
+        "p95": 0.1325000000000216,
+        "max": 0.1325000000000216
+      },
+      "disposeMs": {
+        "median": 0.037599999999997635,
+        "p95": 0.04949999999999477,
+        "max": 0.04949999999999477
+      }
+    },
+    {
+      "name": "three-minutes",
+      "attempts": 1721,
+      "rows": 552,
+      "features": 216,
+      "dtoBytes": 27312,
+      "peakBufferedReferences": 95,
+      "observeTotalMs": {
+        "median": 3.4082999999997696,
+        "p95": 3.633000000002369,
+        "max": 3.633000000002369
+      },
+      "observeCallMs": {
+        "median": 0.0009000000000014552,
+        "p95": 0.0028999999999541615,
+        "max": 0.2950000000000159
+      },
+      "finishMs": {
+        "median": 0.20109999999999673,
+        "p95": 0.31860000000000355,
+        "max": 0.31860000000000355
+      },
+      "disposeMs": {
+        "median": 0.013199999999983447,
+        "p95": 0.01959999999996853,
+        "max": 0.01959999999996853
+      }
+    },
+    {
+      "name": "one-hour",
+      "attempts": 35921,
+      "rows": 794,
+      "features": 124,
+      "dtoBytes": 32378,
+      "peakBufferedReferences": 95,
+      "observeTotalMs": {
+        "median": 41.63839999999959,
+        "p95": 41.80349999999373,
+        "max": 41.80349999999373
+      },
+      "observeCallMs": {
+        "median": 0.0006000000000767614,
+        "p95": 0.0016000000000531145,
+        "max": 0.5001000000000317
+      },
+      "finishMs": {
+        "median": 0.21599999999995134,
+        "p95": 0.3048000000000002,
+        "max": 0.3048000000000002
+      },
+      "disposeMs": {
+        "median": 0.020099999999956708,
+        "p95": 0.02039999999999509,
+        "max": 0.02039999999999509
+      }
+    },
+    {
+      "name": "two-hours",
+      "attempts": 71921,
+      "rows": 791,
+      "features": 141,
+      "dtoBytes": 32902,
+      "peakBufferedReferences": 95,
+      "observeTotalMs": {
+        "median": 83.1935000000085,
+        "p95": 83.49720000002276,
+        "max": 83.49720000002276
+      },
+      "observeCallMs": {
+        "median": 0.0006000000000767614,
+        "p95": 0.0016000000000531145,
+        "max": 0.6666999999999916
+      },
+      "finishMs": {
+        "median": 0.23739999999997963,
+        "p95": 0.31780000000003383,
+        "max": 0.31780000000003383
+      },
+      "disposeMs": {
+        "median": 0.019800000000032014,
+        "p95": 0.02229999999985921,
+        "max": 0.02229999999985921
+      }
+    }
+  ]
+}

@@ -6,12 +6,12 @@ import type {
   AppDom,
   AppState,
 } from "../app_types";
+import { finalizePracticeScore } from "./practice_score";
 import {
   type GamePitchFrame,
-  type GameScoreSummary,
+  canChangeGameSync,
   formatGameSyncOffsetMs,
   getGameScoreSummary,
-  isFullComboSummary,
   isGameModeLocked,
   isGameModeOpen,
 } from "./game_types";
@@ -65,6 +65,7 @@ export function syncGameModeUi(dom: AppDom, state: AppState): void {
       : formatGameStatus(state);
 
   dom.gamePanel.dataset.state = state.gameMode.kind;
+  dom.gameSyncButton.disabled = !canChangeGameSync(state);
   dom.gamePanel.dataset.judgeMode = state.practiceJudgeMode;
   dom.gameStatus.textContent = statusText;
   dom.gameStatus.title = statusText;
@@ -79,7 +80,7 @@ export function syncGameModeUi(dom: AppDom, state: AppState): void {
   setGamePanelValue(dom.gameVibBonusCount, String(summary.vibBonusCount), 4);
   setGamePanelValue(dom.gameTremBonusCount, String(summary.tremBonusCount), 4);
   setGamePanelValue(dom.gameCombo, String(summary.bestCombo));
-  setGamePanelValue(dom.gameScore, String(Math.round(summary.score)), 10);
+  setGamePanelValue(dom.gameScore, String(finalizePracticeScore(summary, state.practiceJudgeMode)), 10);
   dom.gameHitEffectModeInput.value = String(["off", "simple", "glow"].indexOf(state.gameHitEffectMode));
   dom.gameHitEffectModeInput.setAttribute("aria-valuetext", state.gameHitEffectMode);
   dom.practiceSyncValue.textContent = formatGameSyncOffsetMs(state.gameSyncOffsetMs);
@@ -185,103 +186,6 @@ function formatMicState(frame: GamePitchFrame): string {
     case null:
       return "reject";
   }
-}
-
-/**
- * practice result dialog에 최종 점수 집계를 표시한 뒤 연다.
- * - 인수 : dom : 앱에서 제어하는 DOM 요소
- * - 인수 : summary : finished 상태에서 보여줄 점수 집계
- * - 반환값 : 없음
- */
-export function openPracticeResultDialog(dom: AppDom, summary: GameScoreSummary): void {
-  dom.resultMode.textContent = "Standard";
-  dom.resultAccuracy.textContent = formatAccuracyPercent(summary.accuracyPercent);
-  dom.resultTimingAccuracy.textContent = formatAccuracyPercent(summary.timingAccuracyPercent);
-  dom.resultScore.textContent = String(Math.round(summary.score));
-  dom.resultPerfectCount.textContent = String(summary.perfectCount);
-  dom.resultOkCount.textContent = String(summary.okCount);
-  dom.resultBadCount.textContent = String(summary.badCount);
-  dom.resultMissCount.textContent = String(summary.missCount);
-  dom.resultTimingEarlyCount.textContent = String(summary.timingEarlyCount);
-  dom.resultTimingLateCount.textContent = String(summary.timingLateCount);
-  dom.resultTimingBadCount.textContent = String(summary.timingBadCount);
-  dom.resultTimingMissCount.textContent = String(summary.timingMissCount);
-  dom.resultGlissBonusCount.textContent = String(summary.glissBonusCount);
-  dom.resultVibBonusCount.textContent = String(summary.vibBonusCount);
-  dom.resultTremBonusCount.textContent = String(summary.tremBonusCount);
-  dom.resultEffectBonusScore.textContent = `+${Math.round(summary.effectBonusScore)}`;
-  dom.resultBestCombo.textContent = String(summary.bestCombo);
-  dom.resultFullCombo.hidden = !isFullComboSummary(summary);
-
-  if (!dom.practiceResultDialog.open) {
-    dom.practiceResultDialog.showModal();
-  }
-}
-
-/**
- * practice result dialog에 score metadata와 최종 점수 집계를 표시한 뒤 연다.
- * - 인수 : dom : 앱에서 제어하는 DOM 요소
- * - 인수 : state : finished 상태에서 보여줄 앱 상태
- * - 반환값 : 없음
- */
-export function openPracticeResultDialogForState(dom: AppDom, state: AppState): void {
-  const summary = getGameScoreSummary(state.gameMode);
-  const title = formatResultMetadataText(state.document.score.musicData.musicTitle);
-  const artist = formatResultMetadataText(state.document.score.musicData.musicArtist);
-
-  dom.resultTitle.textContent = title;
-  dom.resultTitle.title = title;
-  dom.resultArtist.textContent = artist;
-  dom.resultArtist.title = artist;
-  dom.resultMode.textContent = formatPracticeJudgeModeLabel(state.practiceJudgeMode);
-  dom.resultAccuracy.textContent = formatAccuracyPercent(summary.accuracyPercent);
-  dom.resultTimingAccuracy.textContent = formatAccuracyPercent(summary.timingAccuracyPercent);
-  dom.resultScore.textContent = String(Math.round(summary.score));
-  dom.resultPerfectCount.textContent = String(summary.perfectCount);
-  dom.resultOkCount.textContent = String(summary.okCount);
-  dom.resultBadCount.textContent = String(summary.badCount);
-  dom.resultMissCount.textContent = String(summary.missCount);
-  dom.resultTimingEarlyCount.textContent = String(summary.timingEarlyCount);
-  dom.resultTimingLateCount.textContent = String(summary.timingLateCount);
-  dom.resultTimingBadCount.textContent = String(summary.timingBadCount);
-  dom.resultTimingMissCount.textContent = String(summary.timingMissCount);
-  dom.resultGlissBonusCount.textContent = String(summary.glissBonusCount);
-  dom.resultVibBonusCount.textContent = String(summary.vibBonusCount);
-  dom.resultTremBonusCount.textContent = String(summary.tremBonusCount);
-  dom.resultEffectBonusScore.textContent = `+${Math.round(summary.effectBonusScore)}`;
-  dom.resultBestCombo.textContent = String(summary.bestCombo);
-  dom.resultFullCombo.hidden = !isFullComboSummary(summary);
-
-  if (!dom.practiceResultDialog.open) {
-    dom.practiceResultDialog.showModal();
-  }
-}
-
-/**
- * practice judge mode를 result dialog 표시 이름으로 바꾼다.
- * - 인수 : mode : practice 판정 모드
- * - 반환값 : 표시할 mode 이름
- */
-function formatPracticeJudgeModeLabel(mode: AppState["practiceJudgeMode"]): string {
-  switch (mode) {
-    case "easy":
-      return "Easy";
-    case "standard":
-      return "Standard";
-    case "pro":
-      return "Pro";
-  }
-}
-
-/**
- * result dialog에 넣을 score metadata 문자열을 정리한다.
- * - 인수 : value : ScoreFile musicData 원본 문자열
- * - 반환값 : 빈 값이면 unknown, 아니면 trim된 문자열
- */
-function formatResultMetadataText(value: string): string {
-  const trimmed = value.trim();
-
-  return trimmed.length === 0 ? "unknown" : trimmed;
 }
 
 /**

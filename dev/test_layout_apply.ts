@@ -1,10 +1,12 @@
 import { readFileSync } from "node:fs";
+import { createTrimConfirmationMessage } from "../src/app/cell_deletion";
 import { runLayoutPitchShiftTests } from "./test_layout_pitch_shift";
 import { runLayoutPitchApplyTests } from "./test_layout_pitch_apply";
 
 import {
   applyLayoutDraftEditToState,
   createInitialState,
+  applyTrimRightColumnsToState,
 } from "../src/app/app_runtime";
 import {
   applyLayoutDraftToScore,
@@ -80,6 +82,39 @@ function installLocalStorageMock(): void {
 const fixtureUrl = new URL("./test_cases/minimal-valid-score.json", import.meta.url);
 const jsonText = readFileSync(fixtureUrl, "utf8");
 const loadResult = loadRuntimeDocument(jsonText);
+
+// Trim의 경계 셀·비활성 트랙·전역 셀 안내가 실제 삭제 수와 일치해야 한다.
+if (loadResult.ok) {
+  const score = structuredClone(loadResult.document.score);
+  const count = score.globalLines.columnCount;
+  const row = score.layout.rowDefinitions.find((candidate) => candidate.type === "note")!;
+  score.globalLines.cells = [
+    ...score.globalLines.cells.filter((cell) => cell.col === 0),
+    { rowId: "global-bpm", col: count - 1, rawText: "120" },
+  ];
+  score.tracks = score.tracks.map((track) => ({ ...track, cells: [
+    { rowId: row.rowId, col: count - 3, rawText: "A" },
+    { rowId: row.rowId, col: count - 2, rawText: "A" },
+  ] }));
+  const before = JSON.stringify(score);
+  const message = createTrimConfirmationMessage(score, 2);
+  assert(message.includes(`delete ${score.tracks.length + 1} cell(s)`), "Trim must count every track and global cell.");
+  assert(message.includes("global-bpm (global, bpm): 1 cell(s)"), "Trim must describe global rows.");
+  assert(message.includes(`${score.tracks.length} cell(s)`), "Trim must group duplicate row IDs across tracks.");
+  assert(JSON.stringify(score) === before, "Confirmation must not mutate the score.");
+  const loaded = loadRuntimeDocument(before);
+  assert(loaded.ok, "Trim fixture must be valid.");
+  if (loaded.ok) {
+    const next = applyTrimRightColumnsToState(createInitialState(loaded.document), 2);
+    assert(next.document.score.globalLines.cells.every((cell) => cell.col === 0), "Trim must remove global boundary cells and preserve start values.");
+    assert(next.document.score.tracks.every((track) => track.cells.length === 1), "Trim must preserve cells just before the boundary.");
+    assert(next.statusMessage.text.includes(`Removed ${score.tracks.length + 1} cell(s)`), "Confirmation and actual deletion must agree.");
+    assert(createTrimConfirmationMessage(next.document.score, 1).includes("delete"), "The next boundary includes the preserved cells.");
+  }
+  score.globalLines.cells = [];
+  score.tracks = score.tracks.map((track) => ({ ...track, cells: [] }));
+  assert(createTrimConfirmationMessage(score, 2) === "Trim 2 column(s) from the right?", "Empty Trim must retain the original prompt.");
+}
 
 installLocalStorageMock();
 

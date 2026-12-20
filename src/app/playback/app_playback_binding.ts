@@ -4,6 +4,9 @@
 
 import type { GameHitEffectController } from "../game/game_hit_effect";
 import { createGameInputHistory } from "../game/game_input_history";
+import { createPracticeGraphSession, type PracticeGraphSession } from "../game/graph/practice_graph_session";
+import { buildPracticeGraphTimeline } from "../game/graph/data/practice_graph_timeline";
+import type { PracticeGraphData } from "../game/graph/practice_graph_display_types";
 import type {
   AppDom,
   AppState,
@@ -18,6 +21,7 @@ import type { AppNotePreviewRuntime } from "./app_note_preview";
 import type { YoutubePlaybackControl } from "../youtube/youtube_binding";
 import {
   createEmptyGameScoreSummary,
+  canChangeGameSync,
   isGameModeLocked,
   type GameEffectBonusResult,
   type GamePitchFrame,
@@ -47,7 +51,10 @@ import {
   showGameEffectBonusOverlay,
   showGameJudgeOverlay,
 } from "../game/game_judge_overlay";
-import { openPracticeResultDialogForState, syncGameModeUi } from "../game/game_ui";
+import { syncGameModeUi } from "../game/game_ui";
+import { openPracticeResultDialog } from "../game/result/practice_result_ui";
+import { createPracticeStartConditions, buildPracticeResult } from "../game/result/practice_result_builder";
+import type { PracticeStartConditions } from "../game/result/practice_result_types";
 import { saveGameDisplayOffsetMsToLocalStorage } from "../../infra/game_preferences";
 import {
   scrollLeftToScoreSeconds,
@@ -97,6 +104,9 @@ export function bindPlaybackControls(
   let suppressScrollSeek = false;
   let lastPlaybackScoreSeconds: number | null = null;
   let lastGameScoringSeconds: number | null = null;
+  let practiceGraph: PracticeGraphSession | null = null;
+  let graphFailed = false;
+  let practiceStart: PracticeStartConditions | null = null;
   const inputHistory = createGameInputHistory();
   let consumedTimingOnsetIds = new Set<number>();
   let judgedTimingEventIds = new Set<string>();
@@ -115,6 +125,10 @@ export function bindPlaybackControls(
    * - 반환값 : 없음
    */
   const resetPracticeTimingState = (): void => {
+    practiceGraph?.dispose();
+    practiceGraph = null;
+    graphFailed = false;
+    practiceStart = null;
     session.gameHitEffect.clear();
     inputHistory.reset();
     consumedTimingOnsetIds = new Set<number>();
@@ -409,6 +423,16 @@ export function bindPlaybackControls(
         state.practiceJudgeMode,
       );
 
+      // 그래프는 입력 무효·득점 제외에서도 관측한다. 오류가 기존 채점과 onset 소비를 막지 않게 한다.
+      try {
+        practiceGraph?.observe(judgeScoreSeconds, sample);
+      } catch (error) {
+        practiceGraph?.dispose();
+        practiceGraph = null;
+        graphFailed = true;
+        console.error("Practice graph collection failed", error);
+      }
+
       if (sample === null) {
         if (effectBonus !== null) {
           showGameEffectBonusOverlay(dom, session.getState(), effectBonus);
@@ -461,7 +485,7 @@ export function bindPlaybackControls(
    * - 반환값 : finished 처리를 수행했으면 true
    */
   const finishPracticePlayback = (state: AppState): boolean => {
-    if (state.gameMode.kind !== "playing") {
+    if (state.gameMode.kind !== "playing" || session.getState().gameMode.kind !== "playing" || !practiceStart) {
       return false;
     }
 
@@ -484,7 +508,18 @@ export function bindPlaybackControls(
     session.setState(nextState);
     syncGameModeUi(dom, nextState);
     syncLeftStatus(dom, nextState);
-    openPracticeResultDialogForState(dom, nextState);
+    let graph: PracticeGraphData | null = null;
+    try { graph = practiceGraph?.finish() ?? null; }
+    catch (error) {
+      graphFailed = true;
+      console.error("Practice graph finalization failed", error);
+      practiceGraph?.dispose();
+    }
+    practiceGraph = null;
+    const result = buildPracticeResult(practiceStart, nextState.gameMode.summary,
+      graphFailed ? { kind: "error" } : graph ? { kind: "data", data: graph } : { kind: "missing" });
+    practiceStart = null;
+    openPracticeResultDialog(dom, result);
 
     return true;
   };
@@ -566,6 +601,7 @@ export function bindPlaybackControls(
    */
   const setDisplayOffset = (offsetMs: number): void => {
     const state = session.getState();
+    if (!canChangeGameSync(state)) return;
     const nextState = { ...state, gameDisplayOffsetMs: saveGameDisplayOffsetMsToLocalStorage(offsetMs) };
     session.setState(nextState);
     syncGameModeUi(dom, nextState);
@@ -615,6 +651,8 @@ export function bindPlaybackControls(
   };
   // capture 단계에서 정지시켜 game binding이 설정창을 열기 전에 악보 소리를 차단한다.
   dom.gameSyncButton.addEventListener("click", () => {
+    // capture 단계에서도 잠금을 먼저 확인하여 pause·세대 변경을 막는다.
+    if (!canChangeGameSync(session.getState())) return;
     syncPauseGeneration += 1;
     pausePlaybackForSync();
   }, { capture: true });
@@ -734,6 +772,26 @@ export function bindPlaybackControls(
 
     lastGameScoringSeconds = null;
     resetPracticeTimingState();
+    // 그래프 초기화 실패와 독립적으로 시작 조건을 보관한다. Pause/Resume에서는 재생성하지 않는다.
+    practiceStart = createPracticeStartConditions({ title: currentState.document.score.musicData.musicTitle,
+      artist: currentState.document.score.musicData.musicArtist, mode: currentState.practiceJudgeMode,
+      activeTrackIds: currentState.activeTrackIds,
+      effectiveTrackDifficulty: normalizeGameTrackDifficulty(currentState.document.score.musicData.scoreDifficulty) });
+    // 연습 시작 당시의 활성 이벤트와 실제 재생 범위로 그래프 수명을 고정한다.
+    try {
+      const mapper = runtime.timeMapper;
+      const practiceRange = createPracticeRangeStateFromApp(currentState, runtime);
+      const startMs = (practiceRange.enabled ? practiceRange.startSeconds : Math.max(0, Number(dom.seekInput.value))) * 1000;
+      const endMs = (practiceRange.enabled ? practiceRange.endSeconds : mapper.getDurationSeconds()) * 1000;
+      if (endMs > startMs) {
+        practiceGraph = createPracticeGraphSession(buildPracticeGraphTimeline(currentState.analysis,
+          currentState.activeTrackIds, mapper, { startMs, endMs }), currentState.practiceJudgeMode,
+          currentState.gameSyncOffsetMs, currentState.gameDisplayOffsetMs);
+      }
+    } catch (error) {
+      graphFailed = true;
+      console.error("Practice graph initialization failed", error);
+    }
     effectBonusTargets = collectGameEffectBonusTargets(
       currentState.analysis,
       currentState.activeTrackIds,

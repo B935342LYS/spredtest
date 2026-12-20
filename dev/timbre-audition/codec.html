@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>회귀 코드 · 손실 압축 청취 비교</title>
+  <link rel="stylesheet" href="audition.css">
+</head>
+<body data-manifest="codec-manifest.json">
+<main>
+  <header>
+    <p class="eyebrow">회귀 코드 / 음색 청취실</p>
+    <h1>같은 피아노, 세 가지 압축.</h1>
+    <p class="intro">VSCO의 동일한 녹음을 FLAC · MP3 192 · Opus 128로 비교합니다.<br>세 형식 모두 FLAC에서 구한 동일한 고정 음량 보정값을 사용합니다.</p>
+  </header>
+
+  <section class="controls" aria-label="공통 재생 조건">
+    <div class="control-grid">
+      <label>음역<select id="note"><option value="45">A2 · 낮은 음</option><option value="57" selected>A3 · 중간 음</option><option value="69">A4 · 높은 음</option><option value="81">A5 · 아주 높은 음</option></select></label>
+      <label>템포<select id="bpm"><option value="60">60 BPM</option><option value="90">90 BPM</option><option value="120" selected>120 BPM</option><option value="160">160 BPM</option></select></label>
+      <label>길이<select id="length"><option value="2" selected>2마디</option><option value="4">4마디</option><option value="full">녹음 끝까지</option></select></label>
+      <label>출력 음량 <output id="volume-label">65%</output><input id="volume" type="range" min="0" max="100" value="65" aria-label="출력 음량"></label>
+    </div>
+    <div class="conditions"><span id="duration-label">4/4 · 2마디 = 4.0초</span><label class="check"><input id="match" type="checkbox" checked> FLAC 기준 공통 음량 보정</label></div>
+    <label>음정 이동<select id="transpose"><option value="0">원래 음정</option><option value="-2">−2반음</option><option value="2">+2반음</option><option value="-12">−1옥타브</option><option value="12">+1옥타브</option></select></label><br><br><fieldset>
+      <legend>들어볼 주법</legend>
+      <div class="modes">
+        <label><input type="radio" name="effect" value="plain" checked><span>기본음</span></label>
+        <label><input type="radio" name="effect" value="vibrato"><span>비브라토</span></label>
+        <label><input type="radio" name="effect" value="gliss-up"><span>글리산도 ↗</span></label>
+        <label><input type="radio" name="effect" value="gliss-down"><span>글리산도 ↘</span></label>
+        <label><input type="radio" name="effect" value="tremolo"><span>트레몰로</span></label>
+        <label><input type="radio" name="effect" value="combined"><span>글리산도 + 비브라토</span></label>
+      </div>
+    </fieldset>
+    <p id="effect-description" class="hint">음정·음량 변조 없이 원래의 타건과 감쇠를 듣습니다.</p>
+  </section>
+
+  <section class="candidates codec-candidates" aria-label="압축 형식"><article class="candidate" id="card-flac"><div class="card-top"><span class="letter">A</span><span class="license">VSCO · CC0</span></div><h2>FLAC</h2><p class="instrument">무손실 기준</p><p class="sample-info" id="info-flac">샘플 정보 준비 중</p><button type="button" class="play" data-play="flac">A 재생</button></article>
+<article class="candidate" id="card-mp3"><div class="card-top"><span class="letter">B</span><span class="license">VSCO · CC0</span></div><h2>MP3</h2><p class="instrument">192 kbps · CBR</p><p class="sample-info" id="info-mp3">샘플 정보 준비 중</p><button type="button" class="play" data-play="mp3">B 재생</button></article>
+<article class="candidate" id="card-opus"><div class="card-top"><span class="letter">C</span><span class="license">VSCO · CC0</span></div><h2>Opus</h2><p class="instrument">목표 128 kbps · VBR</p><p class="sample-info" id="info-opus">샘플 정보 준비 중</p><button type="button" class="play" data-play="opus">C 재생</button></article></section>
+
+  <section class="transport" aria-label="비교 재생">
+    <div class="transport-buttons"><button id="compare" type="button">A → B → C 이어 듣기</button><button id="reverse" type="button">C → B → A 이어 듣기</button><button type="button" data-sequence="flac,mp3">FLAC → MP3</button><button type="button" data-sequence="flac,opus">FLAC → Opus</button><button id="stop" type="button">■ 정지</button></div>
+    <progress id="progress" max="1" value="0" aria-label="재생 진행"></progress>
+    <p id="status" role="status" aria-live="polite">샘플을 준비하고 있습니다.</p>
+  </section>
+
+<aside class="listening-notes"><h2>이렇게 비교해 보세요</h2><ol><li>A3 기본음에서 타건 직후와 작아지는 꼬리 소리를 비교합니다.</li><li>A2와 A5에서 같은 비교를 반복합니다.</li><li>음정 이동 −2반음·−1옥타브, 하향 글리산도에서 거친 소리나 잔향 차이를 듣습니다.</li><li>비브라토·트레몰로·복합 주법도 비교합니다. 정지는 버튼 또는 Escape입니다.</li></ol><p>4/4 두 마디는 120 BPM에서 4초, 60 BPM에서 8초입니다. 자연 감쇠를 유지하고 재타건·loop·리버브를 추가하지 않습니다. ‘녹음 끝까지’는 디코딩된 원본 길이 기준이므로 하향 변조의 늘어난 끝부분이 모두 포함되지는 않습니다.</p><p>이 페이지는 청취용이며 다운로드 속도 측정 도구가 아닙니다. 선택한 음역의 세 형식을 미리 준비하고 버퍼를 재사용합니다. 형식별 소리 시작 위치는 브라우저 디코딩 결과를 그대로 사용하며 별도 padding 보정을 적용하지 않습니다.</p><p><a href="index.html">이전 VSCO / Salamander 악기 비교</a></p></aside>
+<details class="sources"><summary>압축 조건과 출처</summary><p>VSCO 2 CE Upright Piano · Simon Dalzell / Ivy Audio · Versilian Studios · CC0-1.0. dyn2/rr1의 동일 A2/A3/A4/A5 WAV에서 MP3와 Opus를 각각 직접 인코딩했습니다. 사용자 FLAC과 원본 WAV는 보존합니다.</p><p>MP3: libmp3lame, 192 kbps CBR, 44.1 kHz, stereo. Opus: libopus, 목표 128 kbps VBR, audio, 48 kHz, stereo. 절단·EQ·파일별 정규화는 없습니다. 실제 용량은 카드에 표시합니다.</p><p>고정 gain은 FLAC의 처음 0.4초 RMS −24 dBFS 목표 및 peak −6 dBFS 상한으로 계산해 세 형식이 공유합니다. 끄면 모두 0.5 gain입니다. 비브라토 5 Hz/±35 cents, 트레몰로 8 Hz/on 60%, Hz 선형 gliss를 적용합니다.</p><p><a href="https://ffmpeg.org/ffmpeg-codecs.html">FFmpeg 공식 인코딩 옵션</a>을 참고했습니다. 기존 설치된 FFmpeg를 변환 도구로만 실행하며 제품 의존성이나 배포물에 포함하지 않습니다.</p><details><summary>파일별 출처·변환 기록·고지 전문</summary><pre id="source-notices">출처 정보 준비 중</pre></details></details>
+</main>
+<script src="audition.js" defer></script>
+</body>
+</html>

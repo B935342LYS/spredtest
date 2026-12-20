@@ -1,0 +1,80 @@
+{
+  "node": "v24.22.3",
+  "browser": "159.0.8154.58",
+  "results": [
+    {
+      "seconds": 1200,
+      "chord": 1,
+      "spb": 4,
+      "loadMs": 58.80000001192093,
+      "prepareOrBuildMs": 153.59999999403954,
+      "buildAndDeliveryMs": 153.40000000596046,
+      "totalMs": 212.30000001192093,
+      "cells": 28804,
+      "jsonBytes": 1392556,
+      "neededApproval": false,
+      "ticks": 18,
+      "maxTimerGapMs": 72.69999998807907,
+      "maxObservedHeap": 51604176,
+      "maxWorkerHeap": 27984296,
+      "samples": 7
+    },
+    {
+      "seconds": 1200,
+      "chord": 4,
+      "spb": 12,
+      "loadMs": 25,
+      "prepareOrBuildMs": 3.2999999821186066,
+      "buildAndDeliveryMs": 1948.5,
+      "totalMs": 1976.7999999821186,
+      "cells": 345604,
+      "jsonBytes": 16814583,
+      "neededApproval": true,
+      "ticks": 118,
+      "maxTimerGapMs": 836.9000000059605,
+      "maxObservedHeap": 271094796,
+      "maxWorkerHeap": 172309008,
+      "samples": 15
+    },
+    {
+      "seconds": 3600,
+      "chord": 1,
+      "spb": 4,
+      "silence": true,
+      "loadMs": 28.599999994039536,
+      "prepareOrBuildMs": 1.800000011920929,
+      "buildAndDeliveryMs": 2,
+      "totalMs": 32.5,
+      "cells": 16,
+      "jsonBytes": 14027,
+      "neededApproval": true,
+      "ticks": 6,
+      "maxTimerGapMs": 11.199999988079071,
+      "maxObservedHeap": 1290248,
+      "maxWorkerHeap": 404100,
+      "samples": 3
+    },
+    {
+      "seconds": 300,
+      "chord": 1,
+      "spb": 96,
+      "loadMs": 21.299999982118607,
+      "prepareOrBuildMs": 1.800000011920929,
+      "buildAndDeliveryMs": 929.6999999880791,
+      "totalMs": 952.7999999821186,
+      "cells": 172804,
+      "jsonBytes": 8447358,
+      "neededApproval": true,
+      "ticks": 53,
+      "maxTimerGapMs": 463,
+      "maxObservedHeap": 279433396,
+      "maxWorkerHeap": 121918280,
+      "samples": 9
+    }
+  ],
+  "cancellation": {
+    "cancelMs": 20.400000005960464,
+    "retry": true
+  },
+  "memoryNote": "25ms polling observed JS heap maximum, not guaranteed peak/RSS; worker termination and GC can miss samples. Build+delivery includes computation and clone, not isolated transfer cost."
+}
