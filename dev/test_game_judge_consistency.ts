@@ -264,4 +264,41 @@ for (const timing of foreignTimings) {
     summary.timingBadCount, summary.timingMissCount, summary.timingAccuracyPercent], [0, 0, 0, 0, 0, 0]);
   assert.equal(summary.score, validSample.scoreContribution);
 }
-console.log("Practice judge consistency: track/candidate permutations, early Attack and Easy timing passed.");
+// Gliss 중간 도착 뒤 sustain은 실제 앞 연결이 있을 때만 새 Attack 없이 집계한다.
+for (const kind of ["connected", "outgoing", "isolated", "wrong-id", "other-track", "internal"] as const) {
+  const connected = kind === "connected" || kind === "outgoing";
+  const cells: ScoreCell[] = [
+    { rowId: "s1-note-66", col: 4, rawText: kind === "internal" ? "-@g(a,M)" : "F#@g(a,M)" },
+    ...[5, 6, 7].map((col) => ({ rowId: "s1-note-66", col,
+      rawText: kind === "outgoing" && col === 7 ? "-@g(b,S)" : "-" })),
+    { rowId: "s1-note-66", col: 8, rawText: "F#" },
+  ];
+  const start: ScoreCell = { rowId: "s1-note-66", col: 0,
+    rawText: kind === "wrong-id" ? "F#@g(x,S)@m(25)" : "F#@g(a,S)@m(25)" };
+  if (kind !== "isolated" && kind !== "other-track") cells.unshift(start);
+  if (kind === "internal") cells.unshift({ rowId: "s1-note-66", col: 3, rawText: "F#" });
+  if (kind === "outgoing") cells.push({ rowId: "s1-note-66", col: 12, rawText: "F#@g(b,E)" });
+  const { analysis, mapper } = analyze({ basic: cells, optional: kind === "other-track" ? [start] : [] });
+  for (const mode of ["easy", "standard", "pro"] as const) {
+    let summary = createEmptyGameScoreSummary();
+    for (const seconds of [0.65, 0.8, 0.95]) {
+      const targets = collectGameJudgeTargetsAtSeconds(analysis, ["basic"], mapper, seconds);
+      assert.equal(targets[0].attackRequired, !connected, kind);
+      const sample = judgeGameScoringSample(frame, targets, seconds, difficulty, timingAt(null), mode)!;
+      assert.equal(sample.label, "Perfect", kind);
+      assert.equal(sample.scoreEligible, connected || mode === "easy", kind);
+      assert.equal(sample.timingOnsetId, null);
+      summary = applyGameScoringSample(summary, sample, mode);
+    }
+    assert.equal(summary.perfectCount, connected || mode === "easy" ? 3 : 0, kind);
+    assert.equal(summary.bestCombo, connected || mode === "easy" ? 3 : 0, kind);
+    assert.equal(summary.timingOnTimeCount, 0);
+    // 도착음 다음의 별도 일반음까지 면제가 전파되지는 않는다.
+    const next = judgeGameScoringSample(frame,
+      collectGameJudgeTargetsAtSeconds(analysis, ["basic"], mapper, 1.05),
+      1.05, difficulty, timingAt(null), mode)!;
+    assert.equal(next.targetStartSeconds, 1);
+    assert.equal(next.scoreEligible, mode === "easy");
+  }
+}
+console.log("Practice judge consistency: track/candidate permutations, early Attack, connected mid and Easy timing passed.");

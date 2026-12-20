@@ -155,7 +155,7 @@ export function collectGameJudgeTargetsAtSeconds(
         endSeconds,
         targetMidi: event.sound.midi,
         targetCentOffset: event.sound.centOffset,
-        attackRequired: isAttackRequiredNoteEvent(event),
+        attackRequired: isAttackRequiredNoteEvent(event, trackResult.events),
         tremRelaxed: isTremRelaxed,
         rapidRepeatTrem: isRapidRepeatTrem,
       });
@@ -791,9 +791,10 @@ function getExplicitTremRelaxedTargetIdAtSeconds(
 /**
  * note event가 새 attack 확인을 요구하는지 판단한다.
  * - 인수 : event : 판정 target으로 변환할 note event
- * - 반환값 : gliss 종료 anchor처럼 legato 문맥이면 false, 일반 note이면 true
+ * - 인수 : trackEvents : 같은 트랙의 실제 Gliss 연결을 확인할 분석 이벤트
+ * - 반환값 : 기존 end 또는 앞 Gliss에서 연결된 첫 mid이면 false, 일반 note이면 true
  */
-function isAttackRequiredNoteEvent(event: NoteEvent): boolean {
+function isAttackRequiredNoteEvent(event: NoteEvent, trackEvents: readonly AnalyzedEvent[]): boolean {
   // 롱노트 끝에서 다음 글리산도가 시작되면 glissRole에는 마지막 역할만 남는다.
   // 첫 셀이 앞 글리산도의 도착점이면 재발음을 요구하지 않는다.
   const first = event.glissAnchors[0];
@@ -801,6 +802,22 @@ function isAttackRequiredNoteEvent(event: NoteEvent): boolean {
   if (first?.role === "end" && head && first.source.rowId === head.rowId &&
     first.source.col === head.col && first.source.slotIndex === head.slotIndex) {
     return false;
+  }
+  // 첫 셀이 mid인 음만 실제 유입 연결을 확인한다. 고립된 M과 sustain 도중의 M은 면제하지 않는다.
+  if (first?.role === "mid" && head && first.source.rowId === head.rowId &&
+    first.source.col === head.col && first.source.slotIndex === head.slotIndex) {
+    const hasIncomingGliss = trackEvents.some((candidate) => {
+      if (candidate.eventKind !== "gliss" || candidate.trackId !== event.trackId ||
+        candidate.glissId !== first.glissId || candidate.toKind !== "mid") {
+        return false;
+      }
+      const destination = candidate.sourceCells[1];
+      return destination?.rowId === head.rowId && destination.col === head.col &&
+        destination.slotIndex === head.slotIndex;
+    });
+    if (hasIncomingGliss) {
+      return false;
+    }
   }
   return event.glissRole?.role !== "end";
 }
