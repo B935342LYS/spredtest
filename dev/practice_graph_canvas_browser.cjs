@@ -147,8 +147,8 @@ async function testPracticeCanvas(page) {
       c.addPoint({ series: 'pitch', atMs: 0, rawAccuracy: 1, shortMean: null, breakBefore: true });
       c.addPoint({ series: 'pitch', atMs: 10000, rawAccuracy: .5, shortMean: null, breakBefore: true });
       c.addPoint({ series: 'timing', atMs: 2000, rawAccuracy: .8, shortMean: null, breakBefore: true });
-      c.addFeature({ series: 'pitch', kind: 'instant', startMs: 10000, atMs: 10000, endMs: 10000, minimum: 0, count: 2, segmentId: 0, rawError: 240, errorSource: 'measured' });
-      c.addFeature({ series: 'timing', kind: 'instant', startMs: 150, atMs: 150, endMs: 150, minimum: 0, count: 1, segmentId: 0, rawError: -350, errorSource: 'measured' });
+      c.addFeature({ series: 'pitch', kind: 'sustained', startMs: 9000, atMs: 10000, endMs: 11000, minimum: 0, count: 2, segmentId: 0, rawError: 240, errorSource: 'measured' });
+      c.addFeature({ series: 'timing', kind: 'repeated', startMs: 100, atMs: 150, endMs: 200, minimum: 0, count: 1, segmentId: 0, rawError: -350, errorSource: 'measured' });
       renderPracticeGraph(document.querySelector('#practice-result'), structuredClone(c.finish()));
     });
     drawn = await drawing(page);
@@ -158,13 +158,15 @@ async function testPracticeCanvas(page) {
     assert.equal(drawn.commands.filter(c => c.method === 'fillText').length, 0);
     const markers = page.locator('.practice-graph-marker'); assert.equal(await markers.count(), 2);
     {
-      assert.match(await markers.nth(0).getAttribute('aria-label'), /^0:00.15 · timing error : 350.0 ms$/);
-      assert.match(await markers.nth(1).getAttribute('aria-label'), /^0:10.00 · pitch error : 240.0 cent$/);
+      assert.equal(drawn.commands.filter(c => c.method === 'fillRect').length, 0, 'failure intervals must not shade the chart');
+      assert.equal(await markers.nth(0).getAttribute('aria-label'), '0:00.15 · timing error : 350.0 ms · Repeated errors (0:00.10–0:00.20)');
+      assert.equal(await markers.nth(1).getAttribute('aria-label'), '0:10.00 · pitch error : 240.0 cent · Sustained errors (0:09.00–0:11.00)');
       assert.equal(await markers.nth(0).evaluate(b => b.style.top), '219px');
       assert.equal(await markers.nth(1).evaluate(b => b.style.top), '126px');
     }
     const height = await dialog.evaluate(d => d.scrollHeight);
     await markers.nth(0).focus(); assert.equal(await page.locator('.practice-graph-tooltip').isVisible(), true);
+    assert.match(await page.locator('.practice-graph-tooltip').textContent(), /Repeated errors \(0:00.10–0:00.20\)/);
     assert.equal(await dialog.evaluate(d => d.scrollHeight), height);
     await chart.focus(); await page.keyboard.press('End');
     assert.equal(await cursor.isVisible(), true);

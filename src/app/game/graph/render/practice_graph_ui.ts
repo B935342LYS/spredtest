@@ -47,7 +47,11 @@ function prepareMarkers(graph: PracticeGraphData): PracticeGraphMarker[] {
     const error = graph.features.errorSource[i] === 1
       ? `${Math.abs(graph.features.rawError[i]).toFixed(1)} ${series === "pitch" ? "cent" : "ms"}`
       : "—";
-    const label = `${time(atMs + graph.rangeStartMs)} · ${series} error : ${error}`;
+    // 지속·반복 실패 구간은 배경 대신 대표점 조회에서 설명한다.
+    const interval = !summary && kind >= 2
+      ? ` · ${kind === 2 ? "Sustained errors" : "Repeated errors"} (${time(f.startMs[i] + graph.rangeStartMs)}–${time(f.endMs[i] + graph.rangeStartMs)})`
+      : "";
+    const label = `${time(atMs + graph.rangeStartMs)} · ${series} error : ${error}${interval}`;
 
     return {
       atMs,
