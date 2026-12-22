@@ -1,4 +1,5 @@
 import "./test_practice_result";
+import "./test_practice_record_run";
 import "./test_game_judge_consistency";
 import "./test_game_input_history";
 import "./test_practice_graph_input";

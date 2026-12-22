@@ -28,6 +28,7 @@ export type PlaybackControllerInput = {
 
 /** UI/app 계층이 사용할 playback controller 계약. */
 export type PlaybackController = {
+  normalizeStartSeconds(scoreSeconds: number, loop?: PlaybackLoopState): number;
   playFromStart(loop?: PlaybackLoopState): Promise<void>;
   playFromSeconds(scoreSeconds: number, loop?: PlaybackLoopState): Promise<void>;
   pause(): void;
@@ -64,6 +65,17 @@ export function createPlaybackController(
   let intervalId: ReturnType<typeof setInterval> | null = null;
 
   return {
+    /**
+     * 실제 schedule 길이와 loop 규칙으로 요청 시작 위치를 보정한다.
+     * - 인수 : scoreSeconds : 요청한 악보 시각(초)
+     * - 인수 : loop : 반복 범위, 생략하면 반복 없음
+     * - 반환값 : playFromSeconds에 전달할 정규화 시작 위치
+     */
+    normalizeStartSeconds(scoreSeconds: number, loop: PlaybackLoopState = LOOP_OFF): number {
+      return normalizeStartScoreSeconds(
+        scoreSeconds, normalizeLoop(loop, input.schedule.durationSeconds), input.schedule.durationSeconds,
+      );
+    },
     async playFromStart(loop: PlaybackLoopState = LOOP_OFF): Promise<void> {
       await this.playFromSeconds(0, loop);
     },

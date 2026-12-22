@@ -38,7 +38,9 @@ async function main() {
     // 테스트 응답에만 probe를 삽입한다. 카운트다운 대기/실제 오디오 재생만 생략한다.
     await page.route('**/src/app/main.ts*', async route => {
       const response = await route.fetch();
-      const text = await response.text();
+      let text = await response.text();
+      assert.ok(text.includes('openPracticeResultDialog(dom, completion.result);'));
+      text = text.replace('openPracticeResultDialog(dom, completion.result);', 'window.__completions = [...(window.__completions || []), completion]; window.__practiceResult = completion.result; window.__graphResult = completion.result.graph.kind === "data" ? completion.result.graph.data : null; openPracticeResultDialog(dom, completion.result);');
       assert.ok(text.includes('const appSession = {'));
       await route.fulfill({ response, body: text.replace('const appSession = {',
         'window.__graphApp = {getState: () => state, setState: next => state = next, getRuntime: () => playbackRuntime, loadScoreJsonText}; const appSession = {') });
@@ -47,15 +49,13 @@ async function main() {
       const response = await route.fetch();
       let text = await response.text();
       assert.match(text, /togglePlayback\(\);\s*};\s*const updateMasterVolumeFromInput/);
-      text = text.replace(/togglePlayback\(\);\s*};\s*const updateMasterVolumeFromInput/, '}; const updateMasterVolumeFromInput');
-      text = text.replace('await wait(1000)', 'await wait(0)');
-      assert.match(text, /openPracticeResultDialog\(dom, result\);/);
-      text = text.replace('openPracticeResultDialog(dom, result);',
-        'window.__graphResult = graph; window.__practiceResult = result; openPracticeResultDialog(dom, result);');
+      // 이 suite는 오디오를 생략하고 확정 시작 이후의 그래프 경로만 검사한다.
+      text = text.replace(/togglePlayback\(\);\s*};\s*const updateMasterVolumeFromInput/, 'practicePlaybackStarted = session.practiceRecords.confirmStart(practiceRun, practiceStartSeconds); }; const updateMasterVolumeFromInput');
+      text = text.replace(/await wait\((?:1000|1e3)\)/, 'await wait(0)');
       assert.match(text, /return\s*{\s*stopPlaybackAnimation,?\s*};/);
       text = text.replace(/return\s*{\s*stopPlaybackAnimation,?\s*};/, `window.__graphPlayback = {
         start: startPracticeCountdown, score: updatePracticeScoring, timing: updatePracticeTimingInput,
-        finish: (state = session.getState()) => finishPracticePlayback(state), stop: stopPlaybackAnimation,
+        finish: (state = session.getState()) => finishPracticePlayback(state, "targets-complete"), stop: stopPlaybackAnimation,
         natural: () => finishPracticeAfterNaturalPlaybackEnd(session.getState(), session.getPlaybackRuntime()),
         hasSession: () => practiceGraph !== null,
         startConditions: () => practiceStart,
@@ -219,6 +219,7 @@ async function main() {
           try { playback.natural(); playback.natural(); }
           finally { runtime.controller.getCurrentScoreSeconds = original; }
         }
+        if (window.__completions.at(-1).reason !== (ranged ? 'range-end' : 'playback-end')) throw new Error('actual completion reason');
         playback.finish(stale);
         if (window.__graphCalculations !== before + 1 || playback.hasSession()) throw new Error('completion count mismatch');
         if (window.__graphResult.rangeStartMs !== start * 1000 || window.__graphResult.rangeEndMs !== end * 1000) throw new Error('completion range mismatch');

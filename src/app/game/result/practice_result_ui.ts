@@ -11,6 +11,14 @@ import { renderPracticeGraph } from "../graph/render/practice_graph_ui";
  * - 반환값 : 없음
  */
 export function openPracticeResultDialog(dom: AppDom, result: PracticeResult): void {
+  dom.practiceResultDialog.dataset.mode = result.mode;
+  // 저장 상세/이전 실행의 조작 버튼이 새 결과에 남지 않게 기본 표시부터 복원한다.
+  dom.practiceResultDialog.querySelector("h2")!.textContent = "Practice Result";
+  (dom.practiceResultDialog.querySelector(".practice-record-save") as HTMLElement).hidden = true;
+  const difficulty = dom.practiceResultDialog.querySelector<HTMLElement>(".result-difficulty")!;
+  const trackNames = { basic: "Basic", optional: "Optional", extra: "Extra" };
+  difficulty.textContent = result.activeTrackIds.map(id => `${trackNames[id]}.${result.effectiveTrackDifficulty[id]}`).join(" / ") || "—";
+  difficulty.title = difficulty.textContent;
   const title = result.title;
   const artist = result.artist;
 

@@ -278,6 +278,9 @@ export type AppDom = {
   practiceSyncBeat: HTMLElement;
   practiceRulesDialog: HTMLDialogElement;
   practiceResultDialog: HTMLDialogElement;
+  practiceRecordsButton: HTMLButtonElement;
+  practiceRecordsDialog: HTMLDialogElement;
+  practiceRecordDeleteDialog: HTMLDialogElement;
   resultTitle: HTMLElement;
   resultArtist: HTMLElement;
   resultMode: HTMLElement;

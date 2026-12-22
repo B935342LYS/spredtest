@@ -1,3 +1,4 @@
+import { PRACTICE_RECORD_LIMIT } from "./game/records/practice_record_policy";
 /**
  * 브라우저 앱 진입점이다.
  * sample RuntimeDocument를 로드하고 DOM event를 app 상태 갱신 흐름에 연결한다.
@@ -66,6 +67,10 @@ import {
 } from "./youtube/youtube_binding";
 import { createGameHitEffectController } from "./game/game_hit_effect";
 import { bindGameModeControls } from "./game/game_binding";
+import { createPracticeRecordService } from "./game/records/practice_record_service";
+import { createPracticeRecordDb } from "../infra/practice_record_db";
+import { bindPracticeRecords, type PracticeRecordsUi } from "./game/records/practice_records_ui";
+import { openPracticeResultDialog } from "./game/result/practice_result_ui";
 import { isGameModeLocked } from "./game/game_types";
 import {
   beginPerfSession,
@@ -111,9 +116,19 @@ async function boot(): Promise<void> {
 
   let state = templateLoadResult.state;
   const gameHitEffect = createGameHitEffectController(dom, () => state);
+  // DB는 실제 조회/승인 저장 때 연다. 제품 상한은 실측 후 설정한다.
+  let recordsUi: PracticeRecordsUi | undefined;
+  const practiceRecordDb = createPracticeRecordDb({ onNotice: notice => recordsUi?.onDbNotice(notice) });
+  const practiceRecords = createPracticeRecordService(completion => {
+    openPracticeResultDialog(dom, completion.result);
+    recordsUi?.showCompletion(completion);
+  }, { db: practiceRecordDb, limit: PRACTICE_RECORD_LIMIT, onStatus: status => recordsUi?.onStatus(status),
+    onRecordsChanged: () => recordsUi?.onRecordsChanged() });
+  recordsUi = bindPracticeRecords(dom, practiceRecords, () => state,
+    () => playbackRuntime ? playbackRuntime.timeMapper.getDurationSeconds() * 1000 : 0);
   window.addEventListener("pagehide", (event) => {
     if (event.persisted) gameHitEffect.clear(true);
-    else gameHitEffect.dispose();
+    else { gameHitEffect.dispose(); practiceRecordDb.close(); }
   });
   let playbackRuntime: AppPlaybackRuntime;
   let notePreviewRuntime: AppNotePreviewRuntime;
@@ -357,7 +372,9 @@ async function boot(): Promise<void> {
         return { kind: "rejected" };
       }
 
+      if (changed) practiceRecords.chartChanged();
       state = { ...nextState, busy: { kind: "idle" } };
+      if (changed) recordsUi?.chartChanged();
       if (changed && activeHistoryTransaction !== null && options.recordHistory !== false &&
           options.historyAfter === undefined) {
         activeHistoryTransaction.edits.push(...edits);
@@ -592,6 +609,7 @@ async function boot(): Promise<void> {
    * - 반환값 : 없음. 교체 후 출력 실패는 호출자가 처리한다.
    */
   const commitLoadedState = (nextState: AppState): void => {
+    practiceRecords.chartChanged();
     dom.editToggle.checked = false;
     documentGeneration += 1;
     state = {
@@ -607,6 +625,7 @@ async function boot(): Promise<void> {
       busy: { kind: "idle" },
     };
     // 새 악보의 기본 레이아웃을 표시하므로 선택만 초기화해 같은 저장 슬롯을 다시 적용할 수 있게 한다.
+    recordsUi?.chartChanged();
     dom.layoutPresetToolbarSelect.value = "default";
     midiOutputRetry.hidden = true;
     midiControl?.invalidateDocument();
@@ -658,9 +677,11 @@ async function boot(): Promise<void> {
 
   const appSession = {
     gameHitEffect,
+    practiceRecords,
     getState: () => state,
     setState: (nextState: typeof state): void => {
       nextState = timbre?.keepBusy(nextState) ?? nextState;
+      const recordChartChanged = nextState.document !== state.document;
       if (nextState.document !== state.document) {
         // 외부 비동기 구조 변경이 터치 도중 도착하면 오래된 후보를 적용하지 않는다.
         if (activeHistoryTransaction?.touchOwner !== undefined) {
@@ -670,12 +691,14 @@ async function boot(): Promise<void> {
           return;
         }
         documentGeneration += 1;
+        practiceRecords.chartChanged();
       }
       if (nextState.document !== state.document || nextState.gameMode.kind === "off") gameHitEffect.clear();
       else if (nextState.gameMode.kind !== "playing") gameHitEffect.clear(true);
       const effectLayoutChanged = nextState.layout !== state.layout || nextState.analysis !== state.analysis;
       const gameModeChanged = nextState.gameMode.kind !== state.gameMode.kind;
       state = nextState;
+      if (recordChartChanged) recordsUi?.chartChanged();
       midiControl?.invalidateDocument();
       timbre?.refreshLayout();
       // 마이크 pitch/점수 상태는 효과 좌표를 바꾸지 않으므로 기존 표시 RAF에 맡긴다.

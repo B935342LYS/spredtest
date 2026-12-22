@@ -229,7 +229,9 @@
 }
 
 .practice-result-dialog {
-  width: min(520px, calc(100vw - 32px));
+  width: min(1040px, calc(100vw - 32px), calc((100dvh - 32px) * 1.7));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--text);

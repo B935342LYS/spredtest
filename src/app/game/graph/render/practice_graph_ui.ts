@@ -143,7 +143,7 @@ export function renderPracticeGraph(
   toolbar.className = "practice-graph-toolbar";
   toolbar.append(legend, select);
   host.append(heading, toolbar, plot, output);
-  (dialog.querySelector("form") ?? dialog).append(host);
+  (dialog.querySelector(".practice-result-graph-slot") ?? dialog.querySelector("form") ?? dialog).append(host);
 
   // 결과창을 교체하거나 닫을 때 이번 화면의 리스너와 관찰자를 함께 해제한다.
   const abort = new AbortController();

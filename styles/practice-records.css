@@ -1,0 +1,134 @@
+.practice-records-dialog [hidden], .practice-record-save[hidden], .practice-record-save [hidden] { display: none !important; }
+.player-main:has(.player-practice-actions) { padding-bottom: var(--ui-panel-padding-y); }
+.player-practice-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+.player-practice-actions .practice-mode-button { position: static; }
+.player-practice-actions .practice-records-button { min-height: var(--ui-small-control-height); font-size: var(--ui-small-font-size); padding: 0 6px; }
+.practice-records-dialog {
+  container-type: inline-size;
+  width: min(830px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--surface);
+  padding: 18px;
+  font: 14px Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.practice-record-delete-dialog { width: min(460px, calc(100vw - 24px)); border: 1px solid var(--line); border-radius: 8px; }
+.practice-records-dialog::backdrop, .practice-record-delete-dialog::backdrop { background: rgb(23 32 38 / 52%); }
+.practice-records-content { display: grid; gap: 12px; min-width: 0; }
+.practice-records-dialog .practice-records-content { gap: 0; }
+.practice-records-dialog .dialog-title-row { margin-bottom: 14px; }
+.practice-records-dialog h2 { font-size: 21px; letter-spacing: -.4px; }
+.practice-records-content h2, .practice-records-content h3, .practice-records-content p { margin: 0; overflow-wrap: anywhere; }
+.practice-records-content button, .practice-record-save button, .result-records-button { min-height: 32px; white-space: normal; }
+.practice-record-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.practice-record-actions [aria-pressed="true"] { border-color: var(--accent); background: var(--accent-weak); font-weight: bold; }
+.records-tabs { display: flex; gap: 14px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.practice-records-dialog .records-tabs button { min-height: 0; padding: 7px 3px 10px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; color: var(--muted); background: transparent; font-size: 14px; }
+.practice-records-dialog .records-tabs button[aria-pressed="true"] { color: var(--records-accent); border-bottom-color: var(--records-accent); font-weight: bold; }
+.practice-records-dialog .records-close, .practice-result-form .records-close-icon { min-height: 30px; min-width: 30px; padding: 0 6px; font-size: 20px; line-height: 1; }
+.practice-records-dialog .records-tabs .records-refresh { font-size: 22px; line-height: 18px; margin-left: auto; }
+.records-context { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
+.records-context > div { min-width: 0; }
+.practice-records-dialog .records-chart-title { font-size: 17px; line-height: 1.3; }
+.practice-records-dialog .records-chart-meta { font-size: 13px; line-height: 1.5; margin-top: 3px; }
+.records-top-ten { font-size: 14px; color: var(--records-accent); white-space: nowrap; }
+.records-chart-picker { display: grid; gap: 12px; }
+.records-chart-picker label { display: grid; gap: 5px; min-width: 0; }
+.records-chart-picker input, .records-chart-picker select { width: 100%; min-width: 0; }
+.records-search { min-height: 36px; margin-bottom: 12px; }
+.records-list:not(:empty) { border: 1px solid var(--line); border-radius: 6px; overflow: auto; }
+.records-table { width: 100%; border-collapse: collapse; font-size: 13px; white-space: nowrap; }
+.records-table th, .records-table td { padding: 6px 5px; border-bottom: 1px solid var(--line); text-align: right; line-height: 16px; vertical-align: middle; }
+.records-table tbody tr:last-child td { border-bottom: 0; }
+.records-table th { color: var(--muted); background: var(--surface-muted); font-weight: 600; }
+.records-table th { padding-block: 10px; font-size: 12px; }
+.records-table th:first-child, .records-table td:first-child, .records-table th:last-child, .records-table td:last-child { text-align: center; }
+.records-table th:nth-child(2), .records-table td:nth-child(2), .records-table th:nth-child(3), .records-table td:nth-child(3) { text-align: left; }
+.records-table td:nth-child(3) { padding-block: 4px; }
+.record-rank, .record-score { font-weight: bold; font-variant-numeric: tabular-nums; }
+.record-score { font-size: 13px; }
+.record-date { white-space: pre-line; }
+.record-date span { display: block; }
+.record-date span + span { font-size: 11px; }
+.record-mode { display: inline-block; padding: 2px 6px; margin-bottom: 2px; border-radius: 4px; font-weight: 600; font-size: 12px; line-height: 14px; }
+.record-mode[data-mode="easy"] { color: #1d4ed8; background: #eaf1ff; }
+.record-mode[data-mode="standard"] { color: #14734a; background: #e8f5ed; }
+.record-mode[data-mode="pro"] { color: #b91c1c; background: #fdecec; }
+.practice-records-dialog { --records-accent: #1f5138; --records-tint: #f6fbf7; }
+.practice-records-dialog[data-mode="easy"] { --records-accent: #1d4ed8; --records-tint: #f4f8ff; }
+.practice-records-dialog[data-mode="pro"] { --records-accent: #991b1b; --records-tint: #fff5f5; }
+.practice-records-dialog .practice-record-actions [aria-pressed="true"], .record-current { background: var(--records-tint); }
+.practice-records-dialog .practice-record-actions [aria-pressed="true"] { color: var(--records-accent); border-color: var(--records-accent); }
+.record-current td:first-child { box-shadow: inset 3px 0 var(--records-accent); }
+.record-actions { gap: 4px; flex-wrap: nowrap; justify-content: center; }
+.practice-records-dialog .record-actions button, .practice-records-dialog .record-delete-group { min-height: 25px; font-size: 12px; padding: 3px 7px; line-height: 16px; }
+.practice-records-dialog .record-details { color: var(--records-accent); }
+.practice-records-dialog .record-delete, .practice-records-dialog .record-delete-group { color: #ac342e; border-color: #e6c7c4; background: white; }
+.records-groups { display: grid; max-height: 476px; overflow-y: auto; }
+.records-message:empty, .records-db-notice:empty, .records-corruption:empty { display: none; }
+.records-group { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.records-group:last-child { border-bottom: 0; }
+.records-group-open { flex: 1; min-width: 0; display: grid; gap: 0; padding: 3px 0; line-height: 1.5; text-align: left; background: transparent; border: 0; overflow-wrap: anywhere; }
+.records-group-open strong { font-size: 14px; color: var(--records-accent); }
+.records-group-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.records-group-heading strong { min-width: 0; }
+.records-group-heading .records-current-badge { color: var(--records-accent); background: var(--records-tint); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font-size: 11px; white-space: nowrap; }
+.records-group-open:hover strong { text-decoration: underline; }
+.record-delete-group { flex: none; margin-right: 4px; }
+.records-group-open span, .records-chart-meta { font-size: 12px; color: var(--muted); }
+.records-manage { justify-self: start; }
+.records-storage-meter { flex: 1; min-width: 55px; width: auto; height: 5px; accent-color: var(--records-accent); }
+.records-storage-meter[data-warning="true"] { accent-color: #b45309; }
+.record-accuracy, .record-tracks, .record-date { display: block; color: var(--muted); font-size: 12px; }
+.record-tracks { line-height: 15px; }
+.practice-record-save, .records-retry { border: 1px solid var(--line); border-radius: 6px; background: var(--surface-muted); padding: 12px; }
+.practice-record-save p { margin: 0 0 8px; }
+.practice-record-save { background: #fafafa; font-size: 12px; }
+.practice-save-help { color: var(--muted); font-size: 11px; line-height: 14px; }
+@media (min-width: 740px) and (max-height: 700px) {
+  .practice-record-save { padding: 6px 8px; }
+  .practice-record-save p { margin-bottom: 4px; }
+}
+.practice-records-content .records-return-result { font-size: 22px; line-height: 1; min-width: 36px; }
+.records-footer, .records-version-note { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.records-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 14px; line-height: 1.5; }
+.records-count { color: var(--records-accent); }
+.records-corruption { flex-basis: 100%; }
+.records-message:not(:empty), .records-db-notice:not(:empty) { padding-block: 8px; }
+.records-retry { margin-top: 12px; }
+.records-message[data-error="true"], .practice-save-status[data-error="true"] { color: var(--danger); }
+.records-confirm-delete, .records-delete-chart, .records-cleanup, .record-delete, .record-delete-group { color: var(--danger); }
+@container (max-width: 655px) {
+  .records-chart-picker { grid-template-columns: minmax(0, 1fr); }
+  .records-table, .records-table tbody { display: block; }
+  .records-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .records-table .practice-record-row { display: grid; grid-template-columns: auto minmax(65px, 1fr) minmax(65px, 1fr) auto; align-items: center; gap: 6px; border-bottom: 1px solid var(--line); padding: 10px; }
+  .records-table td { display: block; border: 0; padding: 0; min-width: 0; }
+  .records-table td:first-child { grid-area: 1 / 1; box-shadow: none; }
+  .records-table td:first-child::before { content: "#"; }
+  .records-table td:nth-child(2) { grid-area: 2 / 1 / 3 / 3; }
+  .record-date span { display: inline; }
+  .record-date span + span::before { content: " "; }
+  .records-table td:nth-child(3) { grid-area: 1 / 2 / 2 / 4; display: flex; flex-wrap: wrap; gap: 3px 8px; align-items: center; }
+  .records-table td:nth-child(4) { grid-area: 1 / 4; text-align: right; }
+  .records-table td:nth-child(5) { grid-area: 3 / 1 / 4 / 3; }
+  .records-table td:nth-child(6) { grid-area: 3 / 3; }
+  .records-table td:nth-child(7) { grid-area: 3 / 4; text-align: right; }
+  .records-table td:nth-child(8) { grid-area: 2 / 3 / 3 / 5; justify-self: end; }
+  .records-table td:nth-child(5)::before, .records-table td:nth-child(6)::before { content: attr(data-label) " "; font-size: 11px; color: var(--muted); }
+  .records-table td:nth-child(7)::before { content: "Combo "; font-size: 11px; color: var(--muted); }
+  .record-mode { margin: 0; }
+  .record-current { box-shadow: inset 3px 0 var(--records-accent); }
+}
+@container (max-width: 336px) {
+  .records-table td:nth-child(8) { grid-area: 4 / 1 / 5 / 5; justify-self: start; }
+  .records-table td:nth-child(2) { grid-area: 2 / 1 / 3 / 5; }
+  .record-date { white-space: normal; }
+  .records-table td:nth-child(5)::before, .records-table td:nth-child(6)::before, .records-table td:nth-child(7)::before { display: block; }
+  .records-group { gap: 4px; }
+  .practice-records-dialog .record-delete-group { padding-inline: 4px; }
+}

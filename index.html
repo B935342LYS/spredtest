@@ -112,7 +112,6 @@
                 <div class="player-main">
                     <span class="status-pill playback-status">stopped</span>
                     <button type="button" class="details-button">Details</button>
-                    <button type="button" class="practice-mode-button" aria-pressed="false">practice mode (beta)</button>
                     <div class="music-meta">
                         <span class="artist">unknown</span>
                         <span aria-hidden="true">-</span>
@@ -143,6 +142,10 @@
                             </select>
                         </label>
                         <span class="status-pill step-info">BPM: --</span>
+                    </div>
+                    <div class="player-practice-actions">
+                        <button type="button" class="practice-records-button">Leaderboard</button>
+                        <button type="button" class="practice-mode-button" aria-pressed="false">practice mode (beta)</button>
                     </div>
                 </div>
                 <div class="game-panel" data-state="off" aria-live="polite">
@@ -823,10 +826,13 @@
                 <h2>Practice Result</h2>
                 <button type="submit" class="practice-result-close-button" aria-label="Close">Close</button>
             </div>
+            <div class="practice-result-columns">
+            <section class="practice-result-summary" aria-label="Result summary">
             <div class="practice-result-meta">
                 <span>Title <strong class="result-title">unknown</strong></span>
                 <span>Artist <strong class="result-artist">unknown</strong></span>
                 <span>Mode <strong class="result-mode">Standard</strong></span>
+                <span>Difficulty <strong class="result-difficulty">—</strong></span>
             </div>
             <div class="result-full-combo" hidden>FULL COMBO</div>
             <div class="practice-result-grid">
@@ -846,6 +852,72 @@
                 <span class="result-effect-vib">Vib! <strong class="result-vib-bonus-count">0</strong></span>
                 <span class="result-effect-trem">Trem! <strong class="result-trem-bonus-count">0</strong></span>
                 <span class="result-effect-bonus">Effect Bonus <strong class="result-effect-bonus-score">+0</strong></span>
+            </div>
+            </section>
+            <section class="practice-result-visual" aria-label="Graph and record saving">
+                <div class="practice-result-graph-slot"></div>
+                <section class="practice-record-save" aria-label="Record saving" hidden>
+                    <p class="practice-save-status" role="status"></p>
+                    <p class="practice-save-help" hidden>Keeps your best 10 results on this device.</p>
+                    <div class="practice-record-actions">
+                        <button type="button" class="practice-save-yes" hidden>Yes</button>
+                        <button type="button" class="practice-save-no" hidden>No</button>
+                        <button type="button" class="practice-save-retry" hidden>Retry</button>
+                    </div>
+                </section>
+                <button type="button" class="result-records-button">Leaderboard</button>
+            </section>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="practice-records" class="practice-records-dialog" aria-labelledby="practice-records-title">
+        <div class="practice-records-content">
+            <div class="dialog-title-row">
+                <h2 id="practice-records-title">Leaderboard</h2>
+                <button type="button" class="records-close" aria-label="Close" title="Close">×</button>
+            </div>
+            <nav class="records-tabs" aria-label="Record source">
+                <button type="button" class="records-current" aria-pressed="true">Current song</button>
+                <button type="button" class="records-all" aria-pressed="false">All records</button>
+                <button type="button" class="records-refresh" aria-label="Refresh" title="Refresh" hidden>↻</button>
+            </nav>
+            <div class="records-chart-picker" hidden>
+                <input class="records-search" type="search" autocomplete="off" placeholder="Search by song" aria-label="Search by song">
+            </div>
+            <div class="records-groups" hidden></div>
+            <div class="records-context">
+                <div><h3 class="records-chart-title">Current song</h3><p class="records-chart-meta"></p></div>
+                <strong class="records-top-ten">Top 10</strong>
+            </div>
+            <p class="records-message" role="status"></p>
+            <p class="records-db-notice" role="status"></p>
+            <div class="records-list" aria-label="Practice records"></div>
+            <section class="records-retry" hidden aria-label="Recent unsaved result">
+                <p class="records-retry-status" role="status"></p>
+                <div class="practice-record-actions">
+                    <button type="button" class="records-return-result" aria-label="Back to result" title="Back to result">↶</button>
+                    <button type="button" class="records-retry-button">Retry</button>
+                    <button type="button" class="records-dont-save">Don't Save</button>
+                </div>
+            </section>
+            <footer class="records-footer">
+                <p class="records-count"></p>
+                <progress class="records-storage-meter" max="1000" value="0" aria-label="Record storage"></progress>
+                <button type="button" class="records-manage" hidden>Manage records</button>
+                <p class="records-corruption" hidden></p>
+                <button type="button" class="records-cleanup" hidden>Remove corrupted records</button>
+            </footer>
+        </div>
+    </dialog>
+    <dialog id="practice-record-delete" class="practice-record-delete-dialog" aria-labelledby="record-delete-title">
+        <form method="dialog" class="practice-records-content">
+            <h2 id="record-delete-title">Delete records?</h2>
+            <p class="records-delete-description"></p>
+            <p>Deleted records cannot be recovered. Your score and layout saves are not affected.</p>
+            <div class="practice-record-actions">
+                <button type="submit" value="cancel" autofocus>Cancel</button>
+                <button type="submit" value="delete" class="records-confirm-delete">Delete</button>
             </div>
         </form>
     </dialog>

@@ -11,6 +11,7 @@ import { fitScoreHeight } from "../app_view_binding";
 import { saveGameHitEffectModeToLocalStorage, saveGameSyncOffsetMsToLocalStorage } from "../../infra/game_preferences";
 import { createGameSyncPreview, type GameSyncPreview } from "./game_sync_preview";
 import type { GameHitEffectController } from "./game_hit_effect";
+import type { PracticeRecordService } from "./records/practice_record_service";
 import { syncGameModeUi } from "./game_ui";
 import { syncGamePitchOverlay } from "./game_pitch_overlay";
 import { createGamePitchInputRuntime, type GamePitchInputRuntime } from "./game_pitch_input";
@@ -25,6 +26,7 @@ import {
 
 /** 게임 모드 binding이 app 상태를 읽고 갱신하기 위한 session 입력. */
 export type GameBindingSession = {
+  practiceRecords: PracticeRecordService;
   getState(): AppState;
   setState(nextState: AppState): void;
   render(): void;
@@ -144,6 +146,7 @@ export function bindGameModeControls(
   const exitPracticeMode = (): void => {
     const state = session.getState();
 
+    session.practiceRecords.leavePractice();
     requestId += 1;
     pitchInputRuntime?.dispose();
     pitchInputRuntime = null;

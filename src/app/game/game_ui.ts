@@ -100,6 +100,8 @@ export function syncGameModeUi(dom: AppDom, state: AppState): void {
   dom.practiceModeButton.setAttribute("aria-pressed", String(isOpen));
   dom.practiceModeButton.classList.toggle("on", isOpen);
   dom.practiceModeButton.classList.toggle("off", !isOpen);
+  dom.practiceRecordsButton.disabled = state.busy.kind !== "idle" ||
+    state.gameMode.kind === "preparing" || state.gameMode.kind === "countdown" || state.gameMode.kind === "playing";
 }
 
 /**
