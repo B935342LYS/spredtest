@@ -14,6 +14,8 @@ import { createGameSyncPreview, type GameSyncPreview } from "./game_sync_preview
 import type { GameHitEffectController } from "./game_hit_effect";
 import type { PracticeRecordService } from "./records/practice_record_service";
 import { syncGameModeUi } from "./game_ui";
+import { saveGameMinRmsToLocalStorage } from "../../infra/game_preferences";
+import { DEFAULT_GAME_MIN_RMS, sensitivityPositionToRms } from "./game_pitch_math";
 import { syncGamePitchOverlay } from "./game_pitch_overlay";
 import { createGamePitchInputRuntime, type GamePitchInputRuntime } from "./game_pitch_input";
 import {
@@ -337,6 +339,14 @@ export function bindGameModeControls(
     syncGameModeUi(dom, session.getState());
   });
 
+  /** 감도를 즉시 적용·저장한다. - 인수 : rms : 최소 RMS. - 반환값 : 없음. */
+  const setMinRms = (rms: number): void => {
+    session.setState({ ...session.getState(), gameMinRms: saveGameMinRmsToLocalStorage(rms) });
+    syncGameModeUi(dom, session.getState());
+  };
+  dom.gameSensitivityInput.addEventListener("input", () => setMinRms(sensitivityPositionToRms(Number(dom.gameSensitivityInput.value))));
+  dom.gameSensitivityResetButton.addEventListener("click", () => setMinRms(DEFAULT_GAME_MIN_RMS));
+
   dom.practiceModeButton.addEventListener("click", () => {
     const state = session.getState();
 
@@ -421,6 +431,7 @@ export function bindGameModeControls(
           stream,
           () => session.getState().layout,
           updatePitchFrame,
+          () => session.getState().gameMinRms,
         );
         const currentState = session.getState();
 

@@ -5,6 +5,7 @@
 import type { TrackId } from "../core/score/types";
 import { isTrackId } from "../core/score/score_definition";
 import { TRACK_UI_ORDER } from "../track/track_control";
+import { saveActiveTrackIdsToLocalStorage } from "../infra/track_preferences";
 import { applyActiveTrackIdsToState } from "./app_runtime";
 import type { AppDom, AppState } from "./app_types";
 import { isGameModeTrackChangeLocked } from "./game/game_types";
@@ -82,6 +83,8 @@ export function bindTrackControls(
       } else {
         session.resetPlaybackForCurrentState();
       }
+      // 악보 로드와 분리하여 사용자가 바꾼 선택만 저장한다.
+      saveActiveTrackIdsToLocalStorage(session.getState().activeTrackIds);
     });
   }
 }

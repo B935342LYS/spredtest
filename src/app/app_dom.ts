@@ -86,6 +86,8 @@ export function collectAppDom(): AppDom {
     gameJudgeOverlay: queryElement(".game-judge-overlay", HTMLElement),
     gameHitOverlay: queryElement(".game-hit-overlay", HTMLElement),
     gameHitEffectModeInput: queryElement(".game-hit-effect-mode", HTMLInputElement),
+    gameSensitivityInput: queryElement(".game-sensitivity", HTMLInputElement),
+    gameSensitivityResetButton: queryElement(".game-sensitivity-reset", HTMLButtonElement),
     selectionOverlay: queryElement(".selection-overlay", HTMLElement),
     pastePreviewOverlay: queryElement(".paste-preview-overlay", HTMLElement),
     layoutStage: queryElement(".layout-canvas-stage", HTMLElement),

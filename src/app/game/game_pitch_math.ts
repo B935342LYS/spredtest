@@ -4,6 +4,24 @@
 
 import type { CanvasScoreLayout } from "../../renderer/canvas_types";
 
+export const DEFAULT_GAME_MIN_RMS = 0.01;
+
+/** 문턱의 유효 범위를 검사한다. - 인수 : value : 입력값. - 반환값 : 유효값 또는 기본값. */
+export function normalizeGameMinRms(value: number): number {
+  return Number.isFinite(value) && value >= 0.002 && value <= 0.02 ? value : DEFAULT_GAME_MIN_RMS;
+}
+
+/** 감도 위치를 RMS 문턱으로 바꾼다. - 인수 : position : 0~100 위치. - 반환값 : 최소 RMS. */
+export function sensitivityPositionToRms(position: number): number {
+  const normalized = Number.isFinite(position) ? Math.round(Math.min(100, Math.max(0, position))) : 30;
+  return 0.02 * 10 ** (-normalized / 100);
+}
+
+/** 문턱을 슬라이더 위치로 바꾼다. - 인수 : rms : 최소 RMS. - 반환값 : 0~100 정수 위치. */
+export function rmsToSensitivityPosition(rms: number): number {
+  return Math.round(100 * Math.log10(0.02 / normalizeGameMinRms(rms)));
+}
+
 /**
  * frequency Hz 값을 가장 가까운 MIDI와 cent offset으로 변환한다.
  * - 인수 : frequencyHz : 분석된 주파수 Hz

@@ -50,6 +50,7 @@ import { createLayoutDraftBundle } from "./layout/layout_draft";
 import type { LayoutDraftBundle } from "./layout/layout_types";
 import { DEFAULT_ACTIVE_TRACK_IDS } from "../track/track_control";
 import { loadGameHitEffectModeFromLocalStorage, loadGameSyncOffsetMsFromLocalStorage, loadGameDisplayOffsetMsFromLocalStorage } from "../infra/game_preferences";
+import { loadGameMinRmsFromLocalStorage } from "../infra/game_preferences";
 import { touchScoreUpdatedAt } from "./score_timestamp";
 import {
   clampYoutubeOffsetMs,
@@ -200,6 +201,7 @@ export function createInitialState(
     gameSyncOffsetMs: loadGameSyncOffsetMsFromLocalStorage(),
     gameDisplayOffsetMs: loadGameDisplayOffsetMsFromLocalStorage(),
     gameHitEffectMode: loadGameHitEffectModeFromLocalStorage(),
+    gameMinRms: loadGameMinRmsFromLocalStorage(),
     youtubeLocalOffsetMs: loadYoutubeLocalOffsetMs(),
     practiceJudgeMode: "standard",
     gameMode: { kind: "off" },

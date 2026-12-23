@@ -191,18 +191,27 @@
   margin: 0;
 }
 
+.practice-sensitivity-controls,
 .practice-effect-setting {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: 76px minmax(40px, 180px) 64px;
+  align-items: start;
+  column-gap: 8px;
 }
 
+.practice-sensitivity-controls > label,
+.practice-effect-setting > label {
+  line-height: 28px;
+}
+
+.game-sensitivity-reset { min-height: 28px; }
+
+.practice-sensitivity-slider,
 .practice-effect-slider {
-  width: 180px;
-  max-width: 100%;
+  min-width: 0;
 }
 
+.game-sensitivity,
 .game-hit-effect-mode {
   display: block;
   width: 100%;
@@ -210,6 +219,9 @@
   margin: 0;
   accent-color: var(--accent);
 }
+
+.practice-sensitivity-labels { position: relative; }
+.practice-sensitivity-default { position: absolute; left: 30%; top: 3px; height: 5px; border-left: 1px solid currentColor; }
 
 .practice-effect-labels {
   display: flex;

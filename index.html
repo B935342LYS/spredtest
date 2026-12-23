@@ -628,9 +628,16 @@
                 </div>
             </div>
             <p class="practice-sync-help">Changes apply immediately and are saved in this browser.</p>
-            <h3>Effects</h3>
+            <div class="practice-sensitivity-controls">
+                <label for="practice-sensitivity">Sensitivity</label>
+                <div class="practice-sensitivity-slider">
+                    <input id="practice-sensitivity" class="game-sensitivity" type="range" min="0" max="100" step="1" value="30">
+                    <div class="practice-effect-labels practice-sensitivity-labels" aria-hidden="true"><span>−</span><span class="practice-sensitivity-default"></span><span>+</span></div>
+                </div>
+                <button type="button" class="game-sensitivity-reset" aria-label="Reset Sensitivity">Reset</button>
+            </div>
             <div class="practice-effect-setting">
-                <label for="practice-hit-effect">Effect Setting</label>
+                <label for="practice-hit-effect">Effect</label>
                 <div class="practice-effect-slider">
                     <input id="practice-hit-effect" class="game-hit-effect-mode" type="range" min="0" max="2" step="1" value="2" aria-valuetext="glow" aria-describedby="practice-effects-help">
                     <div class="practice-effect-labels" aria-hidden="true"><span>off</span><span>simple</span><span>glow</span></div>

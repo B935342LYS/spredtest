@@ -9,7 +9,31 @@ import {
   normalizeGameDisplayOffsetMs,
 } from "../app/game/game_types";
 
+import { DEFAULT_GAME_MIN_RMS, normalizeGameMinRms } from "../app/game/game_pitch_math";
+
 const GAME_SYNC_OFFSET_STORAGE_KEY = "regression-code:game-sync-offset-ms";
+const GAME_MIN_RMS_STORAGE_KEY = "regression-code:game-min-rms";
+
+/** RMS 문턱을 복원한다. - 인수 : 없음. - 반환값 : 저장값 또는 기본값 0.01. */
+export function loadGameMinRmsFromLocalStorage(): number {
+  try {
+    const raw = localStorage.getItem(GAME_MIN_RMS_STORAGE_KEY);
+    return raw === null ? DEFAULT_GAME_MIN_RMS : normalizeGameMinRms(Number(raw));
+  } catch {
+    return DEFAULT_GAME_MIN_RMS;
+  }
+}
+
+/** RMS 문턱을 저장한다. - 인수 : value : 최소 RMS. - 반환값 : 세션에 적용할 정규화값. */
+export function saveGameMinRmsToLocalStorage(value: number): number {
+  const normalized = normalizeGameMinRms(value);
+  try {
+    localStorage.setItem(GAME_MIN_RMS_STORAGE_KEY, String(normalized));
+  } catch {
+    // 저장 실패 시에도 현재 마이크 입력에는 조절값을 적용한다.
+  }
+  return normalized;
+}
 const GAME_DISPLAY_OFFSET_STORAGE_KEY = "regression-code:game-display-offset-ms";
 const GAME_HIT_EFFECT_STORAGE_KEY = "regression-code:game-hit-effect-mode";
 

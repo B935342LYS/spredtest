@@ -7,6 +7,7 @@ import type {
   AppState,
 } from "../app_types";
 import { finalizePracticeScore } from "./practice_score";
+import { rmsToSensitivityPosition } from "./game_pitch_math";
 import {
   type GamePitchFrame,
   canChangeGameSync,
@@ -81,6 +82,7 @@ export function syncGameModeUi(dom: AppDom, state: AppState): void {
   setGamePanelValue(dom.gameCombo, String(summary.bestCombo));
   setGamePanelValue(dom.gameScore, String(finalizePracticeScore(summary, state.practiceJudgeMode)), 10);
   dom.gameHitEffectModeInput.value = String(["off", "simple", "glow"].indexOf(state.gameHitEffectMode));
+  dom.gameSensitivityInput.value = String(rmsToSensitivityPosition(state.gameMinRms));
   dom.gameHitEffectModeInput.setAttribute("aria-valuetext", state.gameHitEffectMode);
   dom.practiceSyncValue.textContent = formatGameSyncOffsetMs(state.gameSyncOffsetMs);
   dom.practiceDisplayValue.textContent = `${state.gameDisplayOffsetMs >= 0 ? "+" : ""}${state.gameDisplayOffsetMs} ms`;

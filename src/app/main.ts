@@ -79,6 +79,7 @@ import {
   measurePerf,
 } from "../infra/perf_profiler";
 import templateScoreJson from "../assets/templates/default-score.json?raw";
+import { loadActiveTrackIdsFromLocalStorage } from "../infra/track_preferences";
 
 /** 드래그 중 성공한 편집을 하나의 이력으로 묶기 위한 시작 상태. */
 type ScoreEditHistoryTransaction = {
@@ -108,6 +109,7 @@ async function boot(): Promise<void> {
     templateScoreJson,
     "template score",
     "template",
+    loadActiveTrackIdsFromLocalStorage(),
   );
 
   if (!templateLoadResult.ok) {
@@ -621,6 +623,7 @@ async function boot(): Promise<void> {
       // 악보를 교체해도 저장소 접근 실패 시의 페이지 내 환경 보정을 보존한다.
       youtubeLocalOffsetMs: state.youtubeLocalOffsetMs,
       gameHitEffectMode: state.gameHitEffectMode,
+      gameMinRms: state.gameMinRms,
       gameSyncOffsetMs: state.gameSyncOffsetMs,
       gameDisplayOffsetMs: state.gameDisplayOffsetMs,
       practiceJudgeMode: state.practiceJudgeMode,

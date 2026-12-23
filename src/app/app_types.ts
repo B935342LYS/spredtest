@@ -159,6 +159,7 @@ export type AppState = {
   /** 브라우저 사용자 환경값으로 저장하는 Practice 화면 보정. 입력 판정과 독립적이다. */
   gameDisplayOffsetMs: number;
   gameHitEffectMode: GameHitEffectMode;
+  gameMinRms: number;
   /** ブ라우저에 저장하는 YouTube 환경 보정값. ScoreFile에 포함하지 않는다. */
   youtubeLocalOffsetMs: number;
   practiceJudgeMode: PracticeJudgeMode;
@@ -185,6 +186,8 @@ export type AppDom = {
   gameJudgeOverlay: HTMLElement;
   gameHitOverlay: HTMLElement;
   gameHitEffectModeInput: HTMLInputElement;
+  gameSensitivityInput: HTMLInputElement;
+  gameSensitivityResetButton: HTMLButtonElement;
   selectionOverlay: HTMLElement;
   pastePreviewOverlay: HTMLElement;
   layoutStage: HTMLElement;
