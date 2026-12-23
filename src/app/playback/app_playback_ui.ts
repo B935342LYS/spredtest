@@ -6,6 +6,7 @@ import type { AppDom, AppState } from "../app_types";
 import { syncHoldRangeControls } from "../edit/hold_range_interaction";
 import { syncLayoutScroll, syncTrackToggleButtons } from "../app_ui_sync";
 import { isGameModeLocked, normalizeGameDisplayOffsetMs } from "../game/game_types";
+import { syncPracticeModeButton } from "../game/game_ui";
 import { columnToX, xToColumn } from "../../renderer/canvas_coordinate";
 import { numberToTimeFraction } from "../../audio/tick_time_mapper";
 import type { AppPlaybackRuntime } from "./app_playback";
@@ -230,16 +231,19 @@ export function syncPlaybackUi(
   playbackRuntime: AppPlaybackRuntime,
 ): void {
   const playbackState = playbackRuntime.controller.getState();
+  syncPracticeModeButton(dom, state, playbackState.kind === "playing" || playbackRuntime.controller.isStarting());
   syncHoldRangeControls(dom, state, playbackState.kind === "playing");
   const currentScoreSeconds = playbackRuntime.controller.getCurrentScoreSeconds();
 
   syncSeekUi(dom, state, playbackRuntime, currentScoreSeconds);
   syncPlaybackStatus(dom, state.outputSyncError === undefined ? playbackState.kind : "Playback blocked: display/audio update failed.");
   dom.playButton.textContent = playbackState.kind === "playing" ? "❚❚" : "▶";
-  dom.playButton.disabled = state.outputSyncError !== undefined || state.busy.kind !== "idle" || state.activeTrackIds.length === 0 || playbackRuntime.isReady?.() === false;
+  dom.playButton.dataset.starting = String(playbackRuntime.controller.isStarting());
+  dom.playButton.disabled = state.gameMode.kind === "preparing" || playbackRuntime.controller.isStarting() || state.outputSyncError !== undefined || state.busy.kind !== "idle" || state.activeTrackIds.length === 0 || playbackRuntime.isReady?.() === false;
   dom.waveSelect.disabled = state.outputSyncError !== undefined || state.busy.kind !== "idle" || playbackState.kind === "playing" || isGameModeLocked(state.gameMode);
   dom.stopButton.disabled = state.busy.kind !== "idle";
-  dom.seekInput.disabled = state.outputSyncError !== undefined || state.busy.kind !== "idle" || isGameModeLocked(state.gameMode);
+  dom.seekInput.disabled = state.outputSyncError !== undefined || state.busy.kind !== "idle" ||
+    (isGameModeLocked(state.gameMode) && state.gameMode.kind !== "ready");
   syncTrackToggleButtons(dom, state, playbackState.kind === "playing");
 }
 

@@ -230,6 +230,20 @@ export function isGameModeOpen(state: GameModeState): boolean {
 }
 
 /**
+ * 일반 재생과 마이크 준비가 겹치지 않도록 신규 Practice 진입을 검사한다.
+ * - 인수 : state : 모드·작업·출력 오류 상태
+ * - 인수 : playbackBlocked : 실제 재생 또는 비동기 시작 대기 여부
+ * - 반환값 : 신규 진입 허용 여부
+ */
+export function canEnterPracticeMode(
+  state: { gameMode: { kind: GameModeState["kind"] }; busy: { kind: string }; outputSyncError?: unknown },
+  playbackBlocked: boolean,
+): boolean {
+  return state.gameMode.kind === "off" && state.busy.kind === "idle" &&
+    state.outputSyncError === undefined && !playbackBlocked;
+}
+
+/**
  * 게임 모드가 score 구조나 시간축 조작을 막아야 하는 상태인지 확인한다.
  * - 인수 : state : 현재 게임 모드 상태
  * - 반환값 : 세션이 준비/진행/정지/완료 상태이면 true

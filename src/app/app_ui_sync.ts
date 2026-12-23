@@ -361,8 +361,9 @@ export function syncUiControls(dom: AppDom, state: AppState): void {
   dom.layoutPresetToolbarSelect.disabled = isBusy || isGameLocked;
   dom.layoutModifyButton.disabled = isBusy || isGameLocked;
   dom.detailsButton.disabled = isBusy || isGameLocked;
-  dom.seekInput.disabled = isBusy || isGameLocked || state.outputSyncError !== undefined;
-  dom.playButton.disabled = isBusy || state.outputSyncError !== undefined || state.activeTrackIds.length === 0;
+  dom.seekInput.disabled = isBusy || (isGameLocked && state.gameMode.kind !== "ready") || state.outputSyncError !== undefined;
+  dom.playButton.disabled = isBusy || state.gameMode.kind === "preparing" || dom.playButton.dataset.starting === "true" ||
+    state.outputSyncError !== undefined || state.activeTrackIds.length === 0;
   dom.stopButton.disabled = isBusy;
   syncGameModeUi(dom, state);
   syncGamePitchOverlay(dom, state);

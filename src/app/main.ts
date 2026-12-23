@@ -118,6 +118,7 @@ async function boot(): Promise<void> {
   const gameHitEffect = createGameHitEffectController(dom, () => state);
   // DB는 실제 조회/승인 저장 때 연다. 제품 상한은 실측 후 설정한다.
   let recordsUi: PracticeRecordsUi | undefined;
+  let playbackControl: ReturnType<typeof bindPlaybackControls> | undefined;
   const practiceRecordDb = createPracticeRecordDb({ onNotice: notice => recordsUi?.onDbNotice(notice) });
   const practiceRecords = createPracticeRecordService(completion => {
     openPracticeResultDialog(dom, completion.result);
@@ -125,7 +126,8 @@ async function boot(): Promise<void> {
   }, { db: practiceRecordDb, limit: PRACTICE_RECORD_LIMIT, onStatus: status => recordsUi?.onStatus(status),
     onRecordsChanged: () => recordsUi?.onRecordsChanged() });
   recordsUi = bindPracticeRecords(dom, practiceRecords, () => state,
-    () => playbackRuntime ? playbackRuntime.timeMapper.getDurationSeconds() * 1000 : 0);
+    () => playbackRuntime ? playbackRuntime.timeMapper.getDurationSeconds() * 1000 : 0,
+    () => playbackControl?.resetCompletedPractice());
   window.addEventListener("pagehide", (event) => {
     if (event.persisted) gameHitEffect.clear(true);
     else { gameHitEffect.dispose(); practiceRecordDb.close(); }
@@ -709,6 +711,12 @@ async function boot(): Promise<void> {
     loadScoreJsonText,
     getPlaybackRuntime: () => playbackRuntime,
     /**
+     * 신규 Practice 진입 전에 일반 일시정지 위치를 초기화한다.
+     * - 인수 : 없음
+     * - 반환값 : 없음
+     */
+    preparePracticeEntry: (): void => playbackControl?.preparePracticeEntry(),
+    /**
      * UI의 loop 설정을 현재 재생 제어기에 즉시 전달한다.
      * - 인수 : 없음
      * - 반환값 : 없음
@@ -795,7 +803,8 @@ async function boot(): Promise<void> {
   youtubeControl = bindYoutubeControls(dom, appSession);
   bindGameModeControls(dom, appSession);
   bindViewControls(dom, appSession);
-  stopPlaybackAnimation = bindPlaybackControls(dom, appSession).stopPlaybackAnimation;
+  playbackControl = bindPlaybackControls(dom, appSession);
+  stopPlaybackAnimation = playbackControl.stopPlaybackAnimation;
   bindTrackControls(dom, appSession);
   bindFileControls(dom, appSession);
   // MIDI 출력 실패의 재시도는 새 문서를 유지하며 기존 재생/렌더 경로를 다시 연결한다.

@@ -97,13 +97,15 @@ function saveMessage(status: PracticeSaveStatus): string {
  * - 인수 : service : 기록 서비스
  * - 인수 : getState : 현재 악보/Practice 상태 조회
  * - 인수 : getDurationMs : 현재 재생 runtime의 전체 악보 길이 조회
+ * - 인수 : onReviewClosed : 완료 직후 열람을 마치고 연주 화면으로 복귀할 때의 재생 초기화
  * - 반환값 : main의 상태 통지용 컨트롤러
  */
 export function bindPracticeRecords(
   dom: AppDom,
   service: PracticeRecordService,
   getState: () => AppState,
-  getDurationMs: () => number
+  getDurationMs: () => number,
+  onReviewClosed: () => void,
 ): PracticeRecordsUi {
   const board = dom.practiceRecordsDialog, confirm = dom.practiceRecordDeleteDialog, resultDialog = dom.practiceResultDialog;
 
@@ -154,6 +156,8 @@ export function bindPracticeRecords(
   let generation = 0, detailGeneration = 0;
   let resultRunId: string | null = null;
   let pendingCompletion: PracticeCompletion | null = null;
+  // 저장 완료로 결과 참조가 해제되어도 열람 종료 시점까지 초기화 대기 ID는 유지한다.
+  let pendingReviewRunId: string | null = null;
   let savedResult = false;
   let groups: PracticeRecordGroup[] = [];
   let groupsReady = false;
@@ -359,6 +363,8 @@ export function bindPracticeRecords(
    * - 반환값 : 없음.
    */
   function onStatus(status: PracticeSaveStatus): void {
+    // 새 실제 시작·모드 종료·악보 변경은 이전 열람의 재생 초기화 권한도 끝낸다.
+    if (status.kind === "idle") pendingReviewRunId = null;
     // 새 실행/종료와 저장 확정 후에는 복귀용 그래프 참조를 해제한다.
     if (status.kind === "idle"
       || (["saved", "already-saved", "outside-top-ten"].includes(status.kind)
@@ -814,6 +820,20 @@ export function bindPracticeRecords(
     void retrySaving();
   });
 
+  /**
+   * 결과와 리더보드 열람을 모두 마친 완료 연주에 한 번만 재생 초기화를 요청한다.
+   * - 인수 : 없음
+   * - 반환값 : 없음
+   */
+  function finishCompletionReview(): void {
+    // close 이벤트는 지연 전달되므로 전환 의도가 아니라 현재 열린 창으로 복귀 여부를 판단한다.
+    if (resultDialog.open || board.open || confirm.open || pendingReviewRunId === null) return;
+    const runId = pendingReviewRunId;
+    pendingReviewRunId = null;
+    if (getState().gameMode.kind !== "finished" || service.getStatus().runId !== runId) return;
+    onReviewClosed();
+  }
+
   // 목록 닫힘 시 조회 세대를 무효화하고 하위 확인창·저장 상세창을 함께 정리한다.
   board.addEventListener("close", () => {
     if (board.open) return;
@@ -823,6 +843,7 @@ export function bindPracticeRecords(
     list.replaceChildren();
     if (confirm.open) confirm.close("cancel");
     if (savedResult && resultDialog.open) resultDialog.close();
+    finishCompletionReview();
   });
 
   // 저장 상세를 닫으면 목록 버튼으로 포커스를 돌리고 현재 연주 결과창의 기본 표시를 복원한다.
@@ -837,6 +858,7 @@ export function bindPracticeRecords(
     resultRunId = null;
     savedResult = false;
     savePanel.hidden = true;
+    finishCompletionReview();
   });
   return {
 
@@ -847,6 +869,7 @@ export function bindPracticeRecords(
      */
     showCompletion(completion) {
       pendingCompletion = completion;
+      pendingReviewRunId = completion.run.runId;
       latestRunId = completion.run.runId;
       resultRunId = completion.run.runId;
       savedResult = false;
@@ -887,6 +910,7 @@ export function bindPracticeRecords(
     chartChanged() {
       currentChartHash = null;
       pendingCompletion = null;
+      pendingReviewRunId = null;
       latestRunId = null;
       detailTrigger = null;
       generation += 1;

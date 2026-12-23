@@ -2,6 +2,11 @@
 .player-main:has(.player-practice-actions) { padding-bottom: var(--ui-panel-padding-y); }
 .player-practice-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
 .player-practice-actions .practice-mode-button { position: static; }
+.practice-mode-control { position: relative; display: inline-flex; }
+.practice-mode-lock { display: none; position: absolute; left: 6px; top: calc(50% - 6px); width: 12px; height: 12px; color: #1f5b3c; pointer-events: none; }
+.practice-mode-button[data-entry-locked="true"] { padding-left: 20px; }
+.practice-mode-button[data-entry-locked="true"] + .practice-mode-lock { display: block; }
+.app-shell[data-menu-theme="dark"] .practice-mode-lock { color: #c9f0d8; }
 .player-practice-actions .practice-records-button { min-height: var(--ui-small-control-height); font-size: var(--ui-small-font-size); padding: 0 6px; }
 .practice-records-dialog {
   container-type: inline-size;

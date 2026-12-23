@@ -10,6 +10,7 @@ import { finalizePracticeScore } from "./practice_score";
 import {
   type GamePitchFrame,
   canChangeGameSync,
+  canEnterPracticeMode,
   formatGameSyncOffsetMs,
   getGameScoreSummary,
   isGameModeLocked,
@@ -50,8 +51,6 @@ function formatGameStatus(state: AppState): string {
  */
 export function syncGameModeUi(dom: AppDom, state: AppState): void {
   const summary = getGameScoreSummary(state.gameMode);
-  const isOpen = isGameModeOpen(state.gameMode);
-  const isLocked = isGameModeLocked(state.gameMode);
   const modeButtons = [dom.gameEasyButton, dom.gameStandardButton, dom.gameProButton];
   const isModeChangeLocked = state.busy.kind !== "idle" ||
     (
@@ -95,13 +94,33 @@ export function syncGameModeUi(dom: AppDom, state: AppState): void {
     button.classList.toggle("off", !isSelected);
   }
   syncGameDiagnostics(dom, getVisiblePitchFrame(state));
-  dom.practiceModeButton.disabled = state.outputSyncError !== undefined || (state.busy.kind !== "idle" && !isLocked);
+  syncPracticeModeButton(dom, state);
+  dom.practiceRecordsButton.disabled = state.busy.kind !== "idle" ||
+    state.gameMode.kind === "preparing" || state.gameMode.kind === "countdown" || state.gameMode.kind === "playing";
+}
+
+/**
+ * 신규 진입 잠금과 기존 종료 버튼을 구분하여 표시한다.
+ * - 인수 : dom : 앱 DOM
+ * - 인수 : state : 현재 앱 상태
+ * - 인수 : playbackBlocked : 재생 UI가 전달하는 실제 재생/준비 상태. 생략 시 마지막 표시값 유지
+ * - 반환값 : 없음
+ */
+export function syncPracticeModeButton(
+  dom: AppDom, state: AppState,
+  playbackBlocked = dom.practiceModeButton.dataset.playbackBlocked === "true",
+): void {
+  const isOpen = isGameModeOpen(state.gameMode);
+  // 이 값은 UI 갱신용이다. 진입 이벤트는 controller 상태를 직접 재검사한다.
+  dom.practiceModeButton.dataset.playbackBlocked = String(playbackBlocked);
+  dom.practiceModeButton.dataset.entryLocked = String(!isOpen && playbackBlocked);
+  dom.practiceModeButton.disabled = isOpen
+    ? state.outputSyncError !== undefined || (state.busy.kind !== "idle" && !isGameModeLocked(state.gameMode))
+    : !canEnterPracticeMode(state, playbackBlocked);
   dom.practiceModeButton.textContent = isOpen ? "exit practice" : "practice mode (beta)";
   dom.practiceModeButton.setAttribute("aria-pressed", String(isOpen));
   dom.practiceModeButton.classList.toggle("on", isOpen);
   dom.practiceModeButton.classList.toggle("off", !isOpen);
-  dom.practiceRecordsButton.disabled = state.busy.kind !== "idle" ||
-    state.gameMode.kind === "preparing" || state.gameMode.kind === "countdown" || state.gameMode.kind === "playing";
 }
 
 /**

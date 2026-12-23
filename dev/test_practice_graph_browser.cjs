@@ -52,15 +52,15 @@ async function main() {
       // 이 suite는 오디오를 생략하고 확정 시작 이후의 그래프 경로만 검사한다.
       text = text.replace(/togglePlayback\(\);\s*};\s*const updateMasterVolumeFromInput/, 'practicePlaybackStarted = session.practiceRecords.confirmStart(practiceRun, practiceStartSeconds); }; const updateMasterVolumeFromInput');
       text = text.replace(/await wait\((?:1000|1e3)\)/, 'await wait(0)');
-      assert.match(text, /return\s*{\s*stopPlaybackAnimation,?\s*};/);
-      text = text.replace(/return\s*{\s*stopPlaybackAnimation,?\s*};/, `window.__graphPlayback = {
+      assert.match(text, /return\s*{\s*stopPlaybackAnimation,\s*resetCompletedPractice,\s*preparePracticeEntry,?\s*};/);
+      text = text.replace(/return\s*{\s*stopPlaybackAnimation,\s*resetCompletedPractice,\s*preparePracticeEntry,?\s*};/, `window.__graphPlayback = {
         start: startPracticeCountdown, score: updatePracticeScoring, timing: updatePracticeTimingInput,
         finish: (state = session.getState()) => finishPracticePlayback(state, "targets-complete"), stop: stopPlaybackAnimation,
         natural: () => finishPracticeAfterNaturalPlaybackEnd(session.getState(), session.getPlaybackRuntime()),
         hasSession: () => practiceGraph !== null,
         startConditions: () => practiceStart,
         syncGenerations: () => [syncPauseGeneration, countdownGeneration]
-      }; return {stopPlaybackAnimation};`);
+      }; return {stopPlaybackAnimation, resetCompletedPractice, preparePracticeEntry};`);
       await route.fulfill({ response, body: text });
     });
     await page.goto(process.env.TEST_URL || 'http://127.0.0.1:5199/', { waitUntil: 'networkidle' });

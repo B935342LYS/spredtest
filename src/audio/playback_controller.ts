@@ -40,6 +40,7 @@ export type PlaybackController = {
   getState(): PlaybackState;
   getCurrentScoreSeconds(): number;
   isPlaying(): boolean;
+  isStarting(): boolean;
   dispose(): void;
 };
 
@@ -61,6 +62,7 @@ export function createPlaybackController(
     loop: LOOP_OFF,
   };
   let playGeneration = 0;
+  let startingGeneration: number | null = null;
   let disposed = false;
   let intervalId: ReturnType<typeof setInterval> | null = null;
 
@@ -91,6 +93,7 @@ export function createPlaybackController(
         input.scheduler.resetScheduledEvents()
       );
       try {
+        startingGeneration = requestGeneration;
         await measurePerfAsync("playbackController.play.ensureStarted", () =>
           input.backend.ensureStarted()
         );
@@ -98,6 +101,8 @@ export function createPlaybackController(
         // 이미 취소·교체한 준비 요청의 실패는 현재 재생 요청에 전파하지 않는다.
         if (disposed || requestGeneration !== playGeneration) return;
         throw error;
+      } finally {
+        if (startingGeneration === requestGeneration) startingGeneration = null;
       }
 
       // stop/pause/dispose 또는 새 play 요청 뒤 완료된 비동기 준비는 재생을 시작하지 않는다.
@@ -257,6 +262,14 @@ export function createPlaybackController(
     },
     isPlaying(): boolean {
       return state.kind === "playing";
+    },
+    /**
+     * 취소되지 않은 오디오 준비 요청이 대기 중인지 확인한다.
+     * - 인수 : 없음
+     * - 반환값 : 현재 세대의 비동기 시작 대기 여부
+     */
+    isStarting(): boolean {
+      return !disposed && startingGeneration === playGeneration;
     },
     dispose(): void {
       disposed = true;

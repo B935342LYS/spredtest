@@ -20,7 +20,7 @@ async function main() {
       text = text.replace('openPracticeResultDialog(dom, completion.result);', 'window.__completions = [...(window.__completions || []), completion]; window.__practiceResult = completion.result; window.__graphResult = completion.result.graph.kind === "data" ? completion.result.graph.data : null; openPracticeResultDialog(dom, completion.result);');
       assert.ok(text.includes('const appSession = {'));
       await route.fulfill({ response, body: text.replace('const appSession = {',
-        'window.__startApp = {getState: () => state, setState: next => state = next, getRuntime: () => playbackRuntime, loadScoreJsonText}; const appSession = {') });
+        'window.__startApp = {getState: () => state, setState: next => state = next, getRuntime: () => playbackRuntime, getYoutube: () => youtubeControl, resetRuntime: resetPlaybackForCurrentState, loadScoreJsonText}; const appSession = {') });
     });
     await page.route('**/src/app/playback/app_playback_binding.ts*', async route => {
       const response = await route.fetch();
@@ -32,13 +32,13 @@ async function main() {
       assert.match(text, /const startMs = practiceStartSeconds[^;]+;/);
       text = text.replace(/const startMs = practiceStartSeconds[^;]+;/,
         '$& window.__preparedGraphStartMs = startMs;');
-      assert.match(text, /return\s*{\s*stopPlaybackAnimation,?\s*};/);
-      text = text.replace(/return\s*{\s*stopPlaybackAnimation,?\s*};/, `window.__startBinding = {
+      assert.match(text, /return\s*{\s*stopPlaybackAnimation,\s*resetCompletedPractice,\s*preparePracticeEntry,?\s*};/);
+      text = text.replace(/return\s*{\s*stopPlaybackAnimation,\s*resetCompletedPractice,\s*preparePracticeEntry,?\s*};/, `window.__startBinding = {
         start: startPracticeCountdown, toggle: togglePlayback, stop: stopPlaybackAnimation,
         started: () => practicePlaybackStarted, origin: () => practiceStartSeconds,
         conditions: () => practiceStart, run: () => practiceRun, graph: () => practiceGraph,
         finish: (reason = "targets-complete") => finishPracticePlayback(session.getState(), reason)
-      }; return {stopPlaybackAnimation};`);
+      }; return {stopPlaybackAnimation, resetCompletedPractice, preparePracticeEntry};`);
       await route.fulfill({ response, body: text });
     });
     await page.goto(process.env.TEST_URL || 'http://127.0.0.1:5199/', { waitUntil: 'networkidle' });
@@ -187,8 +187,132 @@ async function main() {
       ready();
       return 'completion metadata, eligibility, duplicate completion, shared origin, paused origin, cancellation, stale resolve, failure, mismatch, pause/resume, boundary normalization';
     });
+    const entryResult = await page.evaluate(async () => {
+      const { collectAppDom } = await import('/src/app/app_dom.ts');
+      const { syncPlaybackUi } = await import('/src/app/playback/app_playback_ui.ts');
+      const { syncGameModeUi } = await import('/src/app/game/game_ui.ts');
+      const app = window.__startApp, binding = window.__startBinding, dom = collectAppDom();
+      const runtime = app.getRuntime(), pending = [], permissions = [];
+      const check = (value, message) => { if (!value) throw new Error(message); };
+      const flush = () => new Promise(resolve => setTimeout(resolve, 25));
+      const sync = () => syncPlaybackUi(dom, app.getState(), app.getRuntime());
+      runtime.backend.ensureStarted = () => new Promise((resolve, reject) => pending.push({ resolve, reject }));
+      const context = new AudioContext();
+      const streams = [];
+      const grant = async () => {
+        const stream = context.createMediaStreamDestination().stream;
+        streams.push(stream); permissions.shift().resolve(stream); await flush(); return stream;
+      };
+      navigator.mediaDevices.getUserMedia = () => new Promise((resolve, reject) => permissions.push({ resolve, reject }));
+      const youtube = app.getYoutube(), originalStop = youtube.stop;
+      let youtubeStops = 0;
+      youtube.stop = () => { youtubeStops += 1; originalStop(); };
+      const exit = () => { if (app.getState().gameMode.kind !== 'off') dom.practiceModeButton.click(); };
+      const enter = () => { sync(); dom.practiceModeButton.click(); check(app.getState().gameMode.kind === 'preparing', 'entry requests microphone'); };
+      const stop = () => { dom.stopButton.click(); exit(); sync(); };
+      stop();
+
+      // 재생 준비 중 disabled뿐 아니라 강제로 보낸 이벤트도 진입을 막는다.
+      dom.playButton.click();
+      check(runtime.controller.isStarting() && dom.practiceModeButton.disabled, 'pending playback locks entry');
+      dom.practiceModeButton.dispatchEvent(new MouseEvent('click'));
+      check(permissions.length === 0 && app.getState().gameMode.kind === 'off', 'pending playback handler guard');
+      pending.shift().resolve(); await flush();
+      check(runtime.controller.isPlaying() && dom.practiceModeButton.disabled, 'playing locks entry');
+      syncGameModeUi(dom, app.getState());
+      check(dom.practiceModeButton.disabled, 'panel-only refresh preserves entry lock');
+      dom.practiceModeButton.dispatchEvent(new MouseEvent('click'));
+      check(permissions.length === 0, 'playing handler guard');
+      const lock = document.querySelector('.practice-mode-lock');
+      for (const theme of ['light', 'dark']) {
+        document.querySelector('.app-shell').dataset.menuTheme = theme;
+        check(getComputedStyle(lock).display !== 'none' && getComputedStyle(lock).opacity === '1', `${theme} opaque lock`);
+        check(getComputedStyle(dom.practiceModeButton).opacity === '0.48', `${theme} dim button`);
+        check(lock.getBoundingClientRect().width === 12, `${theme} lock size`);
+        check(dom.practiceModeButton.scrollWidth <= dom.practiceModeButton.clientWidth, `${theme} label fits`);
+      }
+      dom.playButton.click();
+      runtime.controller.pauseAtSeconds(0.75); sync();
+      check(!dom.practiceModeButton.disabled, 'paused permits entry');
+      const previousStops = youtubeStops;
+      enter();
+      check(runtime.controller.getState().kind === 'stopped' && runtime.controller.getCurrentScoreSeconds() === 0,
+        'general pause origin resets before microphone permission');
+      check(Number(dom.seekInput.value) === 0 && dom.scoreArea.scrollLeft === 0 && youtubeStops === previousStops + 1,
+        'seek, score view and YouTube reset together');
+      check(dom.playButton.disabled, 'microphone request locks Play');
+      dom.playButton.dispatchEvent(new MouseEvent('click'));
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true }));
+      check(pending.length === 0 && !runtime.controller.isStarting(), 'permission wait blocks click and Space');
+      dom.stopButton.click();
+      check(app.getState().gameMode.kind === 'preparing', 'Stop cannot invent a microphone-ready state');
+      await flush();
+      check(dom.playButton.disabled, 'permission wait stays locked after layout refresh');
+      await grant();
+      check(app.getState().gameMode.kind === 'ready' && !runtime.controller.isPlaying(), 'permission does not auto-play');
+      await binding.start(app.getState().gameMode.summary);
+      pending.shift().resolve(); await flush();
+      check(binding.origin() === 0 && runtime.controller.getState().scoreStartedAt === 0, 'paused entry starts full practice at zero');
+      check(binding.run().startSeconds === 0 && !binding.run().isRangePractice, 'full practice keeps zero-start record conditions');
+      check(!dom.practiceModeButton.disabled, 'Practice exit remains available during playing');
+      dom.playButton.click();
+      check(app.getState().gameMode.kind === 'paused' && dom.seekInput.disabled, 'Practice pause remains locked');
+      dom.playButton.click(); pending.shift().resolve(); await flush();
+      check(binding.origin() === 0 && binding.started(), 'Practice resume preserves origin');
+      const playing = app.getState();
+      app.setState({ ...playing, gameMode: { ...playing.gameMode, summary: { ...playing.gameMode.summary, missCount: 1 } } });
+      check(binding.finish() && window.__completions.at(-1).eligibility.kind === 'eligible', 'general paused history does not exclude full completion');
+      document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close()); await flush();
+      stop();
+
+      // 진입 후 사용자가 탐색 막대로 고른 시작점은 일반 paused 초기화와 별개다.
+      runtime.controller.pauseAtSeconds(0.75); enter(); await grant();
+      check(!dom.seekInput.disabled, 'ready permits explicit start selection');
+      dom.seekInput.value = '1';
+      dom.seekInput.dispatchEvent(new Event('input'));
+      dom.seekInput.dispatchEvent(new Event('change')); await flush();
+      await binding.start(app.getState().gameMode.summary);
+      pending.shift().resolve(); await flush();
+      check(binding.origin() === 1 && runtime.controller.getState().scoreStartedAt === 1, 'explicit ready seek retained');
+      stop();
+
+      runtime.controller.pauseAtSeconds(0.75);
+      app.setState({ ...app.getState(), loop: { ...app.getState().loop, enabled: true, startTick: 2, endTick: 16 } });
+      enter(); await grant();
+      check(!app.getState().loop.enabled, 'general Loop does not become Range Practice automatically');
+      app.setState({ ...app.getState(), loop: { ...app.getState().loop, enabled: true } });
+      await binding.start(app.getState().gameMode.summary);
+      pending.shift().resolve(); await flush();
+      check(binding.origin() === 0.25 && binding.run().isRangePractice, 'selected range origin wins');
+      stop();
+
+      // 취소·실패·새 요청의 늦은 응답이 잠금이나 마이크를 남기지 않는다.
+      dom.playButton.click(); const cancelledPlay = pending.shift();
+      dom.stopButton.click(); sync();
+      check(!runtime.controller.isStarting() && !dom.practiceModeButton.disabled, 'Stop immediately unlocks pending playback');
+      enter(); cancelledPlay.resolve(); await flush();
+      check(!runtime.controller.isPlaying() && app.getState().gameMode.kind === 'preparing', 'cancelled audio cannot start during permission wait');
+      exit(); const stale = await grant();
+      check(stale.getTracks().every(track => track.readyState === 'ended') && app.getState().gameMode.kind === 'off', 'late permission after exit stops tracks');
+      enter(); permissions.shift().reject(new Error('entry permission denied')); await flush();
+      check(app.getState().gameMode.kind === 'error' && !dom.practiceModeButton.disabled, 'permission error remains dismissible');
+      exit();
+      dom.playButton.click(); pending.shift().reject(new Error('general playback failed')); await flush();
+      check(!dom.practiceModeButton.disabled && !runtime.controller.isStarting(), 'audio failure unlocks entry');
+      enter(); const oldPermission = permissions.shift(); exit(); enter();
+      const oldStream = context.createMediaStreamDestination().stream; streams.push(oldStream);
+      oldPermission.resolve(oldStream); await flush();
+      check(oldStream.getTracks().every(track => track.readyState === 'ended') && app.getState().gameMode.kind === 'preparing', 'old permission cannot finish a newer request');
+      await grant(); stop();
+      enter(); app.resetRuntime(); const replacedStream = await grant();
+      check(app.getState().gameMode.kind === 'off' && replacedStream.getTracks().every(track => track.readyState === 'ended'), 'replaced runtime invalidates permission');
+      check(streams.every(stream => stream.getTracks().every(track => track.readyState === 'ended')), 'all microphone tracks released');
+      youtube.stop = originalStop; await context.close();
+      return 'playing/pending locks, both themes, forced events, paused origin, ready seek, range, resume, permission races, cancellation and failures';
+    });
     assert.deepEqual(errors, []);
     console.log(`Practice start browser passed: ${result}`);
+    console.log(`Practice entry browser passed: ${entryResult}`);
   } finally {
     await browser.close();
   }

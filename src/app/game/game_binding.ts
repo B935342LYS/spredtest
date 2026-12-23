@@ -7,6 +7,7 @@ import type {
   AppState,
 } from "../app_types";
 import { syncLeftStatus, syncUiControls } from "../app_ui_sync";
+import type { AppPlaybackRuntime } from "../playback/app_playback";
 import { fitScoreHeight } from "../app_view_binding";
 import { saveGameHitEffectModeToLocalStorage, saveGameSyncOffsetMsToLocalStorage } from "../../infra/game_preferences";
 import { createGameSyncPreview, type GameSyncPreview } from "./game_sync_preview";
@@ -18,6 +19,7 @@ import { createGamePitchInputRuntime, type GamePitchInputRuntime } from "./game_
 import {
   DEFAULT_GAME_SYNC_OFFSET_MS,
   canChangeGameSync,
+  canEnterPracticeMode,
   GAME_SYNC_OFFSET_STEP_MS,
   createEmptyGameScoreSummary,
   type PracticeJudgeMode,
@@ -30,6 +32,8 @@ export type GameBindingSession = {
   getState(): AppState;
   setState(nextState: AppState): void;
   render(): void;
+  getPlaybackRuntime(): AppPlaybackRuntime;
+  preparePracticeEntry(): void;
   gameHitEffect: GameHitEffectController;
 };
 
@@ -342,8 +346,9 @@ export function bindGameModeControls(
     }
 
     const currentRequestId = requestId + 1;
+    const entryRuntime = session.getPlaybackRuntime();
 
-    if (state.busy.kind !== "idle" || state.outputSyncError !== undefined) {
+    if (!canEnterPracticeMode(state, entryRuntime.controller.isPlaying() || entryRuntime.controller.isStarting())) {
       return;
     }
 
@@ -365,6 +370,8 @@ export function bindGameModeControls(
 
     const wasEditMode = state.mode.kind === "edit";
 
+    // 일반 paused의 resume 위치를 새 Practice에 넘기지 않는다.
+    session.preparePracticeEntry();
     requestId = currentRequestId;
     session.setState({
       ...state,
@@ -396,8 +403,15 @@ export function bindGameModeControls(
       audio: createMusicInputAudioConstraints(),
     })
       .then((stream) => {
-        if (requestId !== currentRequestId || session.getState().gameMode.kind === "off") {
+        if (requestId !== currentRequestId || session.getState().gameMode.kind !== "preparing") {
           stopMicrophoneStream(stream);
+          return;
+        }
+        // 권한 응답 전에 악보/runtime이 교체되거나 재생이 시작된 요청은 폐기한다.
+        if (session.getPlaybackRuntime() !== entryRuntime || entryRuntime.controller.isPlaying() ||
+            entryRuntime.controller.isStarting() || session.getState().outputSyncError !== undefined) {
+          stopMicrophoneStream(stream);
+          exitPracticeMode();
           return;
         }
 
@@ -426,7 +440,11 @@ export function bindGameModeControls(
         fitPracticeScoreHeight();
       })
       .catch((error: unknown) => {
-        if (requestId !== currentRequestId || session.getState().gameMode.kind === "off") {
+        if (requestId !== currentRequestId || session.getState().gameMode.kind !== "preparing") {
+          return;
+        }
+        if (session.getPlaybackRuntime() !== entryRuntime) {
+          exitPracticeMode();
           return;
         }
 

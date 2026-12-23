@@ -36,11 +36,11 @@ async function main() {
       const response = await route.fetch(); let text = await response.text();
       text = text.replace(/await wait\((?:1000|1e3)\)/, 'await wait(0)').replace('playCountdownBeep(count);', '')
         .replace('requestAnimationFrame(updatePlaybackScroll)', '0');
-      assert.match(text, /return\s*{\s*stopPlaybackAnimation,?\s*};/);
-      text = text.replace(/return\s*{\s*stopPlaybackAnimation,?\s*};/, `window.__recordsPlayback = {
+      assert.match(text, /return\s*{\s*stopPlaybackAnimation,\s*resetCompletedPractice,\s*preparePracticeEntry,?\s*};/);
+      text = text.replace(/return\s*{\s*stopPlaybackAnimation,\s*resetCompletedPractice,\s*preparePracticeEntry,?\s*};/, `window.__recordsPlayback = {
         start: startPracticeCountdown, stop: stopPlaybackAnimation,
         finish: () => finishPracticePlayback(session.getState(), "targets-complete")
-      }; return {stopPlaybackAnimation};`);
+      }; return {stopPlaybackAnimation, resetCompletedPractice, preparePracticeEntry};`);
       await route.fulfill({ response, body: text });
     });
     const fixture = JSON.parse(readFileSync(join(__dirname, 'test_cases/minimal-valid-score.json'), 'utf8'));
@@ -467,12 +467,142 @@ async function main() {
     assert.equal(await page.locator('.records-groups').evaluate(list => list.scrollTop), scroll);
     assert.equal(await page.locator('.records-group-open').last().evaluate(button => document.activeElement === button), true);
     await page.screenshot({ path: join(__dirname, '../../.agents/tmp/practice-records-groups.png') });
+    // U2: 실제 결과/리더보드 닫기와 Stop 공통 경로를 검증한다. 저장 데이터는 별도 곡으로 격리한다.
+    await closeBoard();
+    await page.evaluate(text => window.__recordsApp.loadScoreJsonText(text, 'review reset fixture'),
+      JSON.stringify({ ...fixture, musicData: { ...fixture.musicData, musicTitle: 'Review reset chart',
+        scoreDifficulty: { basic: 9, optional: 8, extra: 7 } } }));
+    const armReviewStop = () => page.evaluate(() => {
+      const controller = window.__recordsApp.runtime().controller;
+      if (window.__reviewController !== controller) {
+        const original = controller.stop.bind(controller);
+        controller.stop = () => { window.__reviewStopCount++; original(); };
+        window.__reviewController = controller;
+      }
+      window.__reviewStopCount = 0;
+      document.querySelector('.seek-input').value = '1';
+    });
+    const reviewState = () => page.evaluate(() => ({
+      stops: window.__reviewStopCount,
+      game: window.__recordsApp.getState().gameMode.kind,
+      playback: window.__recordsApp.runtime().controller.getState().kind,
+      seek: Number(document.querySelector('.seek-input').value),
+      board: document.querySelector('#practice-records').open
+    }));
+    const waitReady = () => page.waitForFunction(() => window.__recordsApp.getState().gameMode.kind === 'ready');
+
+    // 미응답 결과를 닫아도 저장 질문은 살아 있고, 실제 Play 한 번으로 새 연주가 시작된다.
+    await complete(); await status('awaiting-choice'); await armReviewStop();
+    await closeResult(); await waitReady();
+    assert.deepEqual(await reviewState(), { stops: 1, game: 'ready', playback: 'stopped', seek: 0, board: false });
+    await status('awaiting-choice');
+    assert.equal(await page.locator('.transport-button[aria-label="Play or pause"]').evaluate(button => document.activeElement === button), true);
+    const previousRun = await page.evaluate(() => window.__recordsApp.service.getStatus().runId);
+    await page.locator('.transport-button[aria-label="Play or pause"]').click();
+    await page.waitForFunction(() => window.__recordsApp.getState().gameMode.kind === 'playing');
+    await page.evaluate(() => document.querySelector('#practice-result').dispatchEvent(new Event('close')));
+    assert.equal((await reviewState()).stops, 1, 'late close must not stop the new run');
+    assert.equal(await page.evaluate(() => window.__recordsApp.service.getStatus().kind), 'idle');
+
+    // 결과 → 목록 → 현재 결과 전환은 초기화하지 않고 마지막 Escape에서만 처리한다.
+    await complete(); await status('awaiting-choice'); await armReviewStop();
+    assert.notEqual(await page.evaluate(() => window.__recordsApp.service.getStatus().runId), previousRun);
+    await page.locator('.result-records-button').click(); await waitLoaded();
+    assert.equal((await reviewState()).stops, 0);
+    await page.locator('.records-return-result').click();
+    await page.waitForTimeout(30);
+    assert.equal((await reviewState()).stops, 0);
+    await page.keyboard.press('Escape'); await waitReady();
+    assert.equal((await reviewState()).stops, 1);
+
+    // 방금 저장한 같은 기록의 Details 닫기는 목록만 남기고 위치를 유지한다.
+    await complete(); await status('awaiting-choice');
+    await page.locator('.practice-save-yes').click(); await status('saved'); await armReviewStop();
+    await page.locator('.result-records-button').click(); await waitRows(1);
+    await page.locator('.record-details').click();
+    await page.waitForFunction(() => document.querySelector('#practice-result').open);
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('#practice-result').open);
+    assert.deepEqual(await reviewState(), { stops: 0, game: 'finished', playback: 'playing', seek: 1, board: true });
+    assert.equal(await page.locator('.record-details').evaluate(button => document.activeElement === button), true);
+    await page.keyboard.press('Escape'); await waitReady();
+    assert.equal((await reviewState()).stops, 1);
+
+    // 초기화 후 같은 기록을 다시 보거나 중복 close를 받아도 탐색 위치를 되돌리지 않는다.
+    await page.evaluate(() => { document.querySelector('.seek-input').value = '1'; });
+    await page.locator('.practice-records-button').click(); await waitRows(1);
+    await page.locator('.record-details').click();
+    await page.waitForFunction(() => document.querySelector('#practice-result').open);
+    await closeResult(); await closeBoard();
+    await page.evaluate(() => {
+      document.querySelector('#practice-result').dispatchEvent(new Event('close'));
+      document.querySelector('#practice-records').dispatchEvent(new Event('close'));
+    });
+    assert.equal((await reviewState()).stops, 1);
+    assert.equal((await reviewState()).seek, 1);
+
+    // 저장 중 닫기와 저장 실패 후 목록 재시도는 초기화와 독립적으로 같은 run을 유지한다.
+    await page.evaluate(() => {
+      const db = window.__recordsApp.db, original = db.save;
+      db.save = async (...args) => {
+        db.save = original;
+        await new Promise(resolve => { window.__releaseReviewSave = resolve; });
+        return original(...args);
+      };
+    });
+    await complete(); await status('saving'); await armReviewStop();
+    const savingRun = await page.evaluate(() => window.__recordsApp.service.getStatus().runId);
+    await closeResult(); await waitReady(); await status('saving');
+    await page.evaluate(() => window.__releaseReviewSave()); await status('saved');
+    assert.equal(await page.evaluate(() => window.__recordsApp.service.getStatus().runId), savingRun);
+    assert.equal((await reviewState()).stops, 1);
+    await page.evaluate(() => {
+      const db = window.__recordsApp.db, original = db.save;
+      db.save = async () => { db.save = original; throw new Error('review save failure'); };
+    });
+    await complete(); await status('failed'); await armReviewStop();
+    const failedRun = await page.evaluate(() => window.__recordsApp.service.getStatus().runId);
+    await closeResult(); await waitReady(); await status('failed');
+    await page.locator('.practice-records-button').click(); await waitLoaded();
+    await page.locator('.records-retry-button').click(); await status('saved');
+    assert.equal(await page.evaluate(() => window.__recordsApp.service.getStatus().runId), failedRun);
+    await closeBoard();
+    await page.waitForTimeout(30);
+    assert.equal((await reviewState()).stops, 1);
+
+    // 유효 판정이 없어 저장 제외된 결과도 controller가 먼저 끝난 상태에서 재연주 준비로 돌아간다.
+    await complete('pro', 0); await status('excluded');
+    const preservedSettings = await page.evaluate(() => {
+      const app = window.__recordsApp, state = app.getState();
+      app.runtime().controller.stop();
+      return [state.practiceJudgeMode, state.activeTrackIds, state.gameSyncOffsetMs, state.gameDisplayOffsetMs];
+    });
+    await armReviewStop(); await closeResult(); await waitReady();
+    assert.deepEqual(await reviewState(), { stops: 1, game: 'ready', playback: 'stopped', seek: 0, board: false });
+    assert.deepEqual(await page.evaluate(() => {
+      const state = window.__recordsApp.getState();
+      return [state.practiceJudgeMode, state.activeTrackIds, state.gameSyncOffsetMs, state.gameDisplayOffsetMs];
+    }), preservedSettings);
+    await status('excluded');
+
+    // 모드 종료/악보 변경은 열람 초기화 대기를 취소한다. finished 상태가 남아 있어도 부활하지 않는다.
+    for (const boundary of ['leave', 'chart']) {
+      await complete(); await status('saved'); await armReviewStop();
+      await page.evaluate(boundary => {
+        const app = window.__recordsApp;
+        if (boundary === 'leave') app.service.leavePractice();
+        else { app.service.chartChanged(); app.ui.chartChanged(); }
+        document.querySelector('#practice-result').close();
+      }, boundary);
+      await page.waitForTimeout(30);
+      assert.equal((await reviewState()).stops, 0, `${boundary} must invalidate review reset`);
+    }
     assert.deepEqual(errors, []);
     await page.evaluate(async name => {
       window.__recordsApp.db.close();
       await new Promise((resolve, reject) => { const request = indexedDB.deleteDatabase(name); request.onsuccess = resolve; request.onerror = () => reject(request.error); });
     }, name);
-    console.log('Practice records UI passed: consent, reuse, saved details, query generations, retry, deletion confirmation, corrupt cleanup, persistence, reload, edits, 320/768/1280px.');
+    console.log('Practice records UI passed: consent, reuse, saved details, query generations, retry, deletion confirmation, corrupt cleanup, persistence, reload, edits, 320/768/1280px, completion review reset/replay/lifetime.');
   } finally { await browser.close(); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

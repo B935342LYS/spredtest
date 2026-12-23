@@ -91,6 +91,8 @@ export type PlaybackBindingSession = {
 /** playback binding이 외부 reset 흐름에 제공하는 control 객체. */
 export type PlaybackBindingControl = {
   stopPlaybackAnimation(): void;
+  resetCompletedPractice(): void;
+  preparePracticeEntry(): void;
 };
 
 /**
@@ -678,7 +680,7 @@ export function bindPlaybackControls(
   const pausePlaybackForManualSeek = (
     playbackRuntime: AppPlaybackRuntime,
   ): void => {
-    if (!playbackRuntime.controller.isPlaying()) {
+    if (!playbackRuntime.controller.isPlaying() && !playbackRuntime.controller.isStarting()) {
       return;
     }
 
@@ -992,7 +994,8 @@ export function bindPlaybackControls(
     const playbackRuntime = session.getPlaybackRuntime();
 
     try {
-      if (state.busy.kind !== "idle" || state.outputSyncError !== undefined) {
+      if (state.busy.kind !== "idle" || state.outputSyncError !== undefined ||
+          state.gameMode.kind === "preparing" || playbackRuntime.controller.isStarting()) {
         return;
       }
 
@@ -1083,6 +1086,7 @@ export function bindPlaybackControls(
       const playRequest = measurePerfAsync("playbackToggle.controllerPlayFromSeconds", () =>
         playbackRuntime.controller.playFromSeconds(playStartSeconds, loopState)
       );
+      syncPlaybackUi(dom, session.getState(), playbackRuntime);
 
       playRequest
         .then(() => {
@@ -1152,6 +1156,10 @@ export function bindPlaybackControls(
             endPerfSession(thenPerfSession);
           }
         })
+        .finally(() => {
+          // 성공·실패·취소 모두 현재 runtime의 진입 잠금을 다시 계산한다.
+          syncPlaybackUi(dom, session.getState(), session.getPlaybackRuntime());
+        })
         .catch((error: unknown) => {
         // 이전 runtime 또는 Sync 진입 이전의 요청은 현재 화면에 오류를 표시하지 않는다.
         if (playbackRequest !== playbackRequestGeneration ||
@@ -1212,7 +1220,12 @@ export function bindPlaybackControls(
 
   dom.playButton.addEventListener("click", togglePlayback);
 
-  dom.stopButton.addEventListener("click", () => {
+  /**
+   * Stop 버튼과 완료 결과 열람 종료에서 출력·위치·Practice 상태를 함께 초기화한다.
+   * - 인수 : 없음
+   * - 반환값 : 없음
+   */
+  const stopPlayback = (): void => {
     const state = session.getState();
     if (state.busy.kind !== "idle") return;
     const playbackRuntime = session.getPlaybackRuntime();
@@ -1221,7 +1234,7 @@ export function bindPlaybackControls(
     lastGameScoringSeconds = null;
     playbackRuntime.controller.stop();
     session.youtubeControl?.stop();
-    if (isGameModeLocked(state.gameMode)) {
+    if (isGameModeLocked(state.gameMode) && state.gameMode.kind !== "preparing") {
       session.setState({
         ...state,
         gameMode: {
@@ -1238,7 +1251,31 @@ export function bindPlaybackControls(
     }
     syncPlaybackUi(dom, session.getState(), playbackRuntime);
     scrollScoreAreaToSeconds(session.getState(), playbackRuntime, 0);
-  });
+  };
+
+  dom.stopButton.addEventListener("click", stopPlayback);
+
+  /**
+   * 일반 일시정지에서 신규 Practice 진입 시 출력·seek·화면을 처음으로 맞춘다.
+   * - 인수 : 없음
+   * - 반환값 : 없음
+   */
+  const preparePracticeEntry = (): void => {
+    if (session.getState().gameMode.kind === "off" &&
+        session.getPlaybackRuntime().controller.getState().kind === "paused") stopPlayback();
+  };
+
+  /**
+   * 완료 직후 열람이 끝난 경우 재연주 준비 상태로 복귀한다. 저장 결과 수명은 유지한다.
+   * - 인수 : 없음
+   * - 반환값 : 없음
+   */
+  const resetCompletedPractice = (): void => {
+    const state = session.getState();
+    if (state.gameMode.kind !== "finished" || state.busy.kind !== "idle") return;
+    stopPlayback();
+    dom.playButton.focus({ preventScroll: true });
+  };
 
   dom.seekInput.addEventListener("input", () => {
     const state = session.getState();
@@ -1246,7 +1283,7 @@ export function bindPlaybackControls(
     const playbackRuntime = session.getPlaybackRuntime();
     const scoreSeconds = Number(dom.seekInput.value);
 
-    if (isGameModeLocked(state.gameMode)) {
+    if (isGameModeLocked(state.gameMode) && state.gameMode.kind !== "ready") {
       syncPlaybackUi(dom, state, playbackRuntime);
       return;
     }
@@ -1260,7 +1297,7 @@ export function bindPlaybackControls(
   dom.seekInput.addEventListener("change", () => {
     if (session.getState().busy.kind !== "idle") return;
     if (session.getState().outputSyncError !== undefined) return;
-    if (isGameModeLocked(session.getState().gameMode)) {
+    if (isGameModeLocked(session.getState().gameMode) && session.getState().gameMode.kind !== "ready") {
       syncPlaybackUi(dom, session.getState(), session.getPlaybackRuntime());
       return;
     }
@@ -1311,6 +1348,8 @@ export function bindPlaybackControls(
 
   return {
     stopPlaybackAnimation,
+    resetCompletedPractice,
+    preparePracticeEntry,
   };
 }
 

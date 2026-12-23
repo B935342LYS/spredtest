@@ -1656,6 +1656,7 @@ for (const cancelKind of ["stop", "pause", "pauseAtSeconds", "newPlay", "dispose
       schedulerIntervalMs: 25,
     });
     const oldPlay = controller.playFromSeconds(0);
+    assert(controller.isStarting(), "Pending backend preparation must be observable.");
     let newPlay: Promise<void> | undefined;
     if (cancelKind === "newPlay") newPlay = controller.playFromSeconds(1);
     else if (cancelKind === "pauseAtSeconds") controller.pauseAtSeconds(0.5);
@@ -1663,10 +1664,12 @@ for (const cancelKind of ["stop", "pause", "pauseAtSeconds", "newPlay", "dispose
     if (outcome === "resolve") pending[0].resolve();
     else pending[0].reject(new Error("obsolete preparation failure"));
     await oldPlay;
+    assert(controller.isStarting() === (newPlay !== undefined), "Cancelled preparation must not mask the newest pending request.");
     assert(!controller.isPlaying() && scheduledCount === 0, `${cancelKind}/${outcome}: obsolete request must not start audio.`);
     if (newPlay !== undefined) {
       pending[1].resolve();
       await newPlay;
+      assert(!controller.isStarting(), "Completed preparation must clear the entry lock.");
       assert(controller.isPlaying(), "Newest play must still start.");
       assertNear(controller.getCurrentScoreSeconds(), 1, "Newest play origin must be preserved.");
     }
